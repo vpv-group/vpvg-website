@@ -2507,58 +2507,97 @@ document.getElementById('appleMenu').addEventListener('click', () => {
 // WELCOME TOUR
 // ============================================================
 const tourSteps = [
-  { target: '.dock', title: 'This is the Dock.', body: 'Brand apps in the center. Utilities on either side — Hire the team, Files, Terminal. Click any app to open it.', pos: 'top' },
-  { target: '#spotlightTrigger', title: 'Search with Spotlight.', body: 'Press ⌘K (or click this icon) to jump to any brand or command.', pos: 'bottom' },
-  { target: '#wgTodo', title: 'Widgets.', body: "Today's date, your local weather and the team's clocks; drag any widget to rearrange them. Click the to-do to open Vincent's Substack, or scan the code with your phone.", pos: 'right' },
-  { target: '#ccTrigger', title: 'Control Center.', body: 'Toggle dark mode, pick a wallpaper, restart this tour anytime.', pos: 'bottom' }
+  { target: ['.dock'], title: 'This is the Dock.', body: 'Every app opens right here in the laptop: our brands in the middle, with Hire the team, Files and Terminal on either side.', pos: 'top' },
+  { target: ['#spotlightTrigger'], title: 'Search with Spotlight.', body: 'Press ⌘K, or click the magnifying glass, to jump to any brand or command.', pos: 'bottom' },
+  { target: ['#wgTodo', '#wgNews'], title: "Vincent's Substack.", body: 'Click the latest post to read it here in the browser, or scan the code to subscribe on your phone.', pos: 'right' }
 ];
-let tourIdx = 0;
+const tourScreen = document.querySelector('.desktop-view .screen');
+const tourOverlay = document.getElementById('tourOverlay');
+// The overlay sits on the whole screen (not just the desktop under the menu bar), so menu bar
+// items such as Spotlight can be highlighted too
+if (tourScreen && tourOverlay) tourScreen.appendChild(tourOverlay);
+let tourIdx = 0, tourMode = null;   // 'click' (Next/Skip buttons) or 'scroll' (follows the scroll intro)
+// The area to highlight: the target, or the to-do and latest post together while they're stacked
+function tourRect(step) {
+  const rs = step.target.map(s => document.querySelector(s)).filter(el => el && !el.hidden && el.offsetParent).map(el => el.getBoundingClientRect());
+  if (!rs.length) return null;
+  if (rs.length === 2 && Math.abs(rs[0].left - rs[1].left) < 2 && Math.abs(rs[1].top - rs[0].bottom) < 40) {
+    return { left: rs[0].left, top: Math.min(rs[0].top, rs[1].top), right: Math.max(rs[0].right, rs[1].right), bottom: Math.max(rs[0].bottom, rs[1].bottom) };
+  }
+  return rs[rs.length - 1];
+}
 function startTour() {
-  tourIdx = 0;
-  document.getElementById('tourOverlay').classList.add('active');
+  tourIdx = 0; tourMode = 'click';
   showTourStep();
 }
 function showTourStep() {
   const step = tourSteps[tourIdx];
   if (!step) { endTour(); return; }
-  const target = document.querySelector(step.target);
-  if (!target) { tourIdx++; showTourStep(); return; }
-  const rect = target.getBoundingClientRect();
-  const sRect = document.getElementById('desktopSurface').getBoundingClientRect();
+  const rect = tourRect(step);
+  if (!rect) { if (tourMode === 'click') { tourIdx++; showTourStep(); } else endTour(); return; }
+  tourOverlay.classList.add('active');
+  tourOverlay.classList.toggle('is-scroll', tourMode === 'scroll');
+  const sRect = tourScreen.getBoundingClientRect();
+  const k = tourScreen.clientWidth / sRect.width;   // screen px per window px (the laptop can be scaled a hair)
   const highlight = document.getElementById('tourHighlight');
   const tooltip = document.getElementById('tourTooltip');
-  highlight.style.left = (rect.left - sRect.left - 4) + 'px';
-  highlight.style.top = (rect.top - sRect.top - 4) + 'px';
-  highlight.style.width = (rect.width + 8) + 'px';
-  highlight.style.height = (rect.height + 8) + 'px';
+  const L = (rect.left - sRect.left) * k, T = (rect.top - sRect.top) * k, R = (rect.right - sRect.left) * k, B = (rect.bottom - sRect.top) * k;
+  highlight.style.left = (L - 4) + 'px';
+  highlight.style.top = (T - 4) + 'px';
+  highlight.style.width = (R - L + 8) + 'px';
+  highlight.style.height = (B - T + 8) + 'px';
+  const last = tourIdx === tourSteps.length - 1;
   tooltip.innerHTML = `
     <h3>${step.title}</h3>
     <p>${step.body}</p>
     <div class="tour-footer">
-      <div class="tour-step">${tourIdx + 1} of ${tourSteps.length}</div>
+      <div class="tour-step">${tourIdx + 1} of ${tourSteps.length}${tourMode === 'scroll' ? ' · Scroll to continue' : ''}</div>
       <div class="tour-actions">
         <button class="tour-btn" id="tourSkip">Skip</button>
-        <button class="tour-btn primary" id="tourNext">${tourIdx === tourSteps.length - 1 ? 'Done' : 'Next'}</button>
+        ${tourMode === 'scroll' ? '' : `<button class="tour-btn primary" id="tourNext">${last ? 'Done' : 'Next'}</button>`}
       </div>
     </div>
   `;
-  // Position tooltip
-  let tLeft = rect.left - sRect.left;
-  let tTop = rect.bottom - sRect.top + 14;
-  if (step.pos === 'top') { tTop = rect.top - sRect.top - 160; }
-  if (step.pos === 'right') { tLeft = rect.right - sRect.left + 14; tTop = rect.top - sRect.top; }
-  // Clamp
-  tLeft = Math.max(20, Math.min(sRect.width - 340, tLeft));
-  tTop = Math.max(40, Math.min(sRect.height - 180, tTop));
-  tooltip.style.left = tLeft + 'px';
-  tooltip.style.top = tTop + 'px';
-  
-  document.getElementById('tourSkip').addEventListener('click', endTour);
-  document.getElementById('tourNext').addEventListener('click', () => { tourIdx++; showTourStep(); });
+  // Beside the target, kept on the screen
+  const W = tourScreen.clientWidth, H = tourScreen.clientHeight, tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+  let tLeft = L, tTop = B + 14;
+  if (step.pos === 'top') { tLeft = (L + R) / 2 - tw / 2; tTop = T - th - 14; }
+  if (step.pos === 'right') { tLeft = R + 14; tTop = T; }
+  if (step.pos === 'bottom') { tLeft = Math.min(L, R - tw + 40); }
+  tooltip.style.left = Math.max(12, Math.min(W - tw - 12, tLeft)) + 'px';
+  tooltip.style.top = Math.max(32, Math.min(H - th - 12, tTop)) + 'px';
+  document.getElementById('tourSkip').addEventListener('click', () => {
+    if (tourMode === 'scroll') { scrollTourOff = true; endTour(); if (window.vpvIntroSkipTour) window.vpvIntroSkipTour(); }
+    else endTour();
+  });
+  const next = document.getElementById('tourNext');
+  if (next) next.addEventListener('click', () => { tourIdx++; showTourStep(); });
 }
 function endTour() {
-  document.getElementById('tourOverlay').classList.remove('active');
+  tourOverlay.classList.remove('active', 'is-scroll');
+  tourMode = null;
 }
+// Scroll intro (index.html): once the laptop has landed and is pinned, the tour follows the scroll,
+// one step per stretch. Using the laptop, or opening an app, ends it for the rest of the visit.
+let scrollTourOff = false;
+function laptopBusy() {
+  const bw = document.getElementById('browserWindow');
+  return windowManager.windows.length > 0 || (bw && bw.classList.contains('open') && !bw.classList.contains('minimized'));
+}
+function syncScrollTour() {
+  const s = window.vpvIntro;
+  if (tourMode === 'click') return;   // a tour started from the Help menu runs on its own
+  if (!s || s.phase !== 'tour' || scrollTourOff || laptopBusy()) { if (tourMode === 'scroll') endTour(); return; }
+  if (tourMode === 'scroll' && tourIdx === s.step) return;
+  tourMode = 'scroll'; tourIdx = s.step;
+  showTourStep();
+}
+document.addEventListener('vpv-intro', syncScrollTour);
+if (tourScreen) tourScreen.addEventListener('pointerdown', (e) => {
+  if (tourMode === 'scroll' && !e.target.closest('#tourTooltip')) { scrollTourOff = true; endTour(); }
+}, true);
+window.addEventListener('resize', () => { if (tourMode) showTourStep(); });
+syncScrollTour();
 
 
 // ============================================================
@@ -3920,31 +3959,48 @@ boot();
     '<div class="screen-tip-text">Click an app in the dock to open it.</div></span>';
   screen.appendChild(tip);
 
-  const GAP = 18;   // distance from the pointer to the tip's arrow
+  // Distance from the pointer to the tip's arrow: more below it, where the cursor itself hangs
+  const GAP_ABOVE = 18, GAP_BELOW = 34;
   let x = 0, y = 0, frame = 0, done = false;
+  // During the scroll intro the tip waits until the laptop is free to use (not moving, no tour)
+  const allowed = () => !window.vpvIntro || window.vpvIntro.phase === 'try' || window.vpvIntro.phase === 'after';
+  let px = -1, py = -1;   // last pointer position in the window, to show the tip where it already is
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; } }, { passive: true });
+  function moveTo(cx, cy) {
+    const r = screen.getBoundingClientRect();
+    if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return false;
+    // The screen can be scaled a hair (laptop hover); map back to its own pixels
+    x = (cx - r.left) * (screen.clientWidth / r.width);
+    y = (cy - r.top) * (screen.clientHeight / r.height);
+    return true;
+  }
   function place() {
     frame = 0;
     const W = screen.clientWidth, H = screen.clientHeight;
     const w = tip.offsetWidth, h = tip.offsetHeight;
     // Below and to the right of the pointer; flip above near the dock, left near the right edge
-    const above = y + GAP + h > H - 8 || y > H * 0.62;
+    const above = y + GAP_BELOW + h > H - 8 || y > H * 0.62;
     const left = x + w - 21 > W - 8;
     const tx = left ? x - w + 21 : x - 21;
-    const ty = above ? y - GAP - h : y + GAP;
+    const ty = above ? y - GAP_ABOVE - h : y + GAP_BELOW;
     tip.classList.toggle('is-above', above);
     tip.classList.toggle('is-left', left);
     tip.style.transform = `translate3d(${Math.round(Math.max(8, Math.min(W - w - 8, tx)))}px, ${Math.round(ty)}px, 0)`;
   }
   screen.addEventListener('pointermove', (e) => {
-    if (done || e.pointerType !== 'mouse') return;
-    const r = screen.getBoundingClientRect();
-    // The screen can be scaled a hair (laptop hover); map back to its own pixels
-    x = (e.clientX - r.left) * (screen.clientWidth / r.width);
-    y = (e.clientY - r.top) * (screen.clientHeight / r.height);
+    if (done || e.pointerType !== 'mouse' || !allowed()) return;
+    if (!moveTo(e.clientX, e.clientY)) return;
     if (!frame) frame = requestAnimationFrame(place);
     if (!tip.classList.contains('is-visible')) { place(); tip.classList.add('is-visible'); }
   });
   screen.addEventListener('pointerleave', () => { if (!done) tip.classList.remove('is-visible'); });
+  // Scroll intro: hide while the laptop moves or the tour runs; when it's time to try the laptop,
+  // show it right away if the pointer is already over the screen (scrolling doesn't move the pointer)
+  document.addEventListener('vpv-intro', () => {
+    if (done) return;
+    if (!allowed()) { tip.classList.remove('is-visible'); return; }
+    if (window.vpvIntro.phase === 'try' && moveTo(px, py)) { place(); tip.classList.add('is-visible'); }
+  });
   // First click anywhere on the screen: fade out, and don't show it again on later visits
   screen.addEventListener('pointerdown', () => {
     if (done) return;

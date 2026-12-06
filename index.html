@@ -391,19 +391,33 @@ input, textarea { user-select: text; }
    The inline script after the markup scales .macbook so its screen covers the window, then
    back to its own size, and brings the desktop up through .screen's xdr-dark / xdr-boot states.
    ============================================================ */
-.xdr-scrim, .xdr-text, .xdr-hint { display: none; }
+.xdr-scrim, .xdr-text, .xdr-hint, .xdr-cursor { display: none; }
 @media (min-width: 768px) {
   .xdr-js .xdr {
-    --lh: calc(min(94vw, 1200px) * 0.625);                 /* laptop height (16:10 below 900px) */
-    /* 180vh of scrolling for the intro, then the stage's own height */
-    height: calc(180vh + 72px + var(--header-height, 64px) + var(--lh));
+    /* Scrolling: 180vh intro, then 295vh with the laptop pinned (pause, three tour steps, time to
+       try it; the script's INTRO, HOLD, STEP and TRY), then the stage's own 100vh */
+    height: 575vh;
     margin-top: calc(-1 * var(--header-height, 64px));     /* the picture runs under the header */
   }
   /* Light theme: dark header text can't sit on the photo, so the bar is solid from the start */
   .xdr-js[data-theme="light"] .site-header { background: var(--ds-background-200); box-shadow: 0 1px 0 0 var(--ds-gray-alpha-400); }
   .xdr-js .xdr-stage { position: sticky; top: 0; }
-  .xdr-js .xdr-stage > .desktop-view { padding-top: calc(72px + var(--header-height, 64px)); }
-  .xdr-js .macbook { transition: none; will-change: auto; }
+  /* The stage is one window tall, the laptop centred under the header and sized so all of it fits:
+     it stays pinned there for the tour */
+  .xdr-js .xdr-stage > .desktop-view { box-sizing: border-box; min-height: 100vh; padding: var(--header-height, 64px) 20px 12px; }
+  .xdr-js .macbook { width: min(94vw, 1200px, calc((100vh - var(--header-height, 64px) - 24px) / 0.625)); }
+  /* Clicking the picture before the laptop lands goes to the laptop; say so by the pointer */
+  .xdr-js .xdr-stage.xdr-moving { cursor: pointer; }
+  .xdr-js .xdr-cursor {
+    display: block; position: fixed; z-index: 80; top: 0; left: 0; pointer-events: none;
+    padding: 7px 12px; border-radius: 999px; background: rgba(18,18,20,0.62);
+    backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    color: #fff; font-family: var(--font-geist-sans); font-size: 12.5px; font-weight: 500; line-height: 1.2; white-space: nowrap;
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  .xdr-js .xdr-cursor.show { opacity: 1; }
+  .xdr-js .xdr .macbook { transition: none; will-change: auto; }
   .xdr-js .macbook:not(.xdr-done) { pointer-events: none; }
   .xdr-js .macbook.xdr-done { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
   .xdr-js .xdr-scrim, .xdr-js .xdr-text { display: block; position: absolute; top: 0; left: 0; right: 0; height: 100vh; pointer-events: none; }
@@ -434,7 +448,7 @@ input, textarea { user-select: text; }
   .xdr-js .screen.xdr-boot .dock { opacity: var(--b-dock, 0); translate: 0 calc((1 - var(--b-dock, 0)) * 18px); }
   .xdr-js .screen.xdr-boot .desk-widgets { opacity: var(--b-wg, 0); }
 }
-@media (min-width: 900px) { .xdr-js .xdr { --lh: calc(min(94vw, 1200px) * 0.61004); } }   /* 1036:632 frame */
+@media (min-width: 900px) { .xdr-js .macbook { width: min(94vw, 1200px, calc((100vh - var(--header-height, 64px) - 24px) / 0.61004)); } }   /* 1036:632 frame */
 @keyframes xdrNudge { 0%, 100% { transform: translateY(0); opacity: 0.95; } 50% { transform: translateY(4px); opacity: 0.6; } }
 
 /* ============================================================
@@ -1445,6 +1459,9 @@ input, textarea { user-select: text; }
   display: none;
 }
 .tour-overlay.active { display: block; pointer-events: auto; }
+/* Tour that follows the scroll intro: the laptop stays usable underneath (using it ends the tour) */
+.tour-overlay.is-scroll { pointer-events: none; }
+.tour-overlay.is-scroll .tour-tooltip { pointer-events: auto; }
 .tour-highlight {
   position: absolute;
   border: 2px solid rgba(10, 132, 255, 0.9);
@@ -3977,6 +3994,7 @@ a.site-dropdown-item { text-decoration: none; }
   <p class="xdr-line xdr-line-2">VPV Group builds and runs focused software brands.</p>
 </div>
 <!-- Scroll cue over the opening picture; fades as soon as the page moves. Click scrolls to the laptop. -->
+<div class="xdr-cursor" id="xdrCursor" aria-hidden="true">Click to skip to the laptop</div>
 <button type="button" class="xdr-hint" id="xdrHint" aria-label="Scroll down"><span>Scroll down</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 </div>
 </div>
@@ -3988,8 +4006,12 @@ a.site-dropdown-item { text-decoration: none; }
   var sec = document.getElementById('xdr'), stage = sec.firstElementChild;
   var mac = sec.querySelector('.macbook'), screen = mac.querySelector('.screen');
   var scrim = sec.querySelector('.xdr-scrim'), l1 = sec.querySelector('.xdr-line-1'), l2 = sec.querySelector('.xdr-line-2');
-  var hint = document.getElementById('xdrHint');
-  var g = null, raf = 0;
+  var hint = document.getElementById('xdrHint'), cur = document.getElementById('xdrCursor');
+  // Scroll lengths, in window heights: the intro (zoom lands at 96% of it), then with the laptop
+  // pinned in place: a pause, the three tour steps, and time to try the laptop
+  var INTRO = 1.8, HOLD = 0.35, STEP = 0.6, STEPS = 3, TRY = 0.8;
+  var g = null, raf = 0, landed = false, state = { phase: '', step: -1 };
+  window.vpvIntro = state;
   function off(el, stop) { var x = 0, y = 0; while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
   // Where the screen sits (layout px, transforms ignored) and how far to scale it to cover the window
   function measure() {
@@ -3997,7 +4019,7 @@ a.site-dropdown-item { text-decoration: none; }
     var vw = stage.clientWidth, vh = window.innerHeight;
     var sw = screen.offsetWidth, sh = screen.offsetHeight, inMac = off(screen, mac), inStage = off(screen, stage);
     var r = Math.max(14, sh * 0.0244) + 2;        // rounded top corners must end up off screen
-    g = { S: Math.max(vw / sw, vh / (sh - 2 * r)) * 1.005,
+    g = { S: Math.max(vw / sw, vh / (sh - 2 * r)) * 1.005, vh: vh,
           tx: vw / 2 - (inStage[0] + sw / 2), ty: vh / 2 - (inStage[1] + sh / 2),
           top: sec.getBoundingClientRect().top + window.scrollY, D: sec.offsetHeight - stage.offsetHeight };
     mac.style.transformOrigin = (inMac[0] + sw / 2) + 'px ' + (inMac[1] + sh / 2) + 'px';
@@ -4009,23 +4031,33 @@ a.site-dropdown-item { text-decoration: none; }
     el.style.opacity = (1 - tout).toFixed(3);
     el.style.transform = 'translate3d(0,' + (-tout * 36).toFixed(1) + 'px,0)';
   }
-  // The lines and the scroll cue are there from the start. Scrolling dims the picture (to 18%),
-  // the lines fade as it brightens again (34-50%), then the laptop zooms out (50-96%) while the
-  // desktop comes up like macOS after login: menu bar, dock, widgets, done just before it lands.
+  // Tell app.js (tour, laptop tooltip) when the phase changes: intro, hold, tour (step 0-2), try, after
+  function setPhase(phase, step) {
+    if (phase === state.phase && step === state.step) return;
+    state.phase = phase; state.step = step;
+    document.dispatchEvent(new CustomEvent('vpv-intro', { detail: state }));
+  }
+  // The lines and the scroll cue are there from the start. Scrolling dims the picture (to 18% of
+  // the intro), the lines fade as it brightens again (34-50%), then the laptop zooms out (50-96%)
+  // while the desktop comes up like macOS after login: menu bar, dock, widgets.
   function update() {
     raf = 0;
-    if (!g) { mac.style.transform = ''; mac.classList.add('xdr-done'); screen.classList.remove('xdr-boot', 'xdr-dark'); return; }
-    var p = clamp((window.scrollY - g.top) / g.D), out = seg(p, 0.34, 0.48);
+    if (!g) { mac.style.transform = ''; mac.classList.add('xdr-done'); screen.classList.remove('xdr-boot', 'xdr-dark'); landed = true; setPhase('after', -1); return; }
+    var y = (window.scrollY - g.top) / g.vh;   // window heights scrolled into the section
+    var p = clamp(y / INTRO), out = seg(p, 0.34, 0.48);
     var h = 1 - seg(p, 0, 0.06);
     hint.style.opacity = h.toFixed(3); hint.style.visibility = h ? '' : 'hidden';
     line(l1, out); line(l2, out);
     scrim.style.opacity = (seg(p, 0, 0.18) * (1 - seg(p, 0.36, 0.50))).toFixed(3);
     var e = ease(seg(p, 0.50, 0.96));
-    if (e >= 1) { mac.style.transform = ''; mac.classList.add('xdr-done'); }   // landed: usable again
+    landed = e >= 1;
+    if (landed) { mac.style.transform = ''; mac.classList.add('xdr-done'); }   // landed: usable again
     else {
       mac.classList.remove('xdr-done');
       mac.style.transform = 'translate(' + (g.tx * (1 - e)).toFixed(2) + 'px,' + (g.ty * (1 - e)).toFixed(2) + 'px) scale(' + (g.S + (1 - g.S) * e).toFixed(4) + ')';
     }
+    stage.classList.toggle('xdr-moving', !landed);
+    if (landed) cur.classList.remove('show');
     var up = p >= 0.94;
     screen.classList.toggle('xdr-boot', !up);
     screen.classList.toggle('xdr-dark', p < 0.66);   // nothing but wallpaper: skip painting the rest
@@ -4034,13 +4066,31 @@ a.site-dropdown-item { text-decoration: none; }
       screen.style.setProperty('--b-dock', seg(p, 0.72, 0.88).toFixed(3));
       screen.style.setProperty('--b-wg', seg(p, 0.78, 0.94).toFixed(3));
     }
+    var t = y - INTRO;   // window heights since the laptop landed
+    if (!landed) setPhase('intro', -1);
+    else if (t < HOLD) setPhase('hold', -1);
+    else if (t < HOLD + STEPS * STEP) setPhase('tour', Math.floor((t - HOLD) / STEP));
+    else if (t < HOLD + STEPS * STEP + TRY) setPhase('try', -1);
+    else setPhase('after', -1);
   }
   function queue() { if (!raf) raf = requestAnimationFrame(update); }
   measure(); update();
-  hint.addEventListener('click', function () { if (g) window.scrollTo({ top: g.top + g.D, behavior: 'smooth' }); });
+  function to(vhs) { if (g) window.scrollTo({ top: Math.ceil(g.top + vhs * g.vh), behavior: 'smooth' }); }
+  // Scroll cue, and any click on the picture before the laptop has landed: go to the laptop
+  hint.addEventListener('click', function (e) { e.stopPropagation(); to(INTRO); });
+  stage.addEventListener('click', function () { if (g && !landed) to(INTRO); });
+  // While it's still moving, a label by the pointer says what a click does (mouse only)
+  stage.addEventListener('pointermove', function (e) {
+    if (landed || e.pointerType !== 'mouse' || e.target === hint || hint.contains(e.target)) { cur.classList.remove('show'); return; }
+    cur.style.transform = 'translate3d(' + Math.round(e.clientX + 16) + 'px,' + Math.round(e.clientY + 28) + 'px,0)';
+    cur.classList.add('show');
+  });
+  stage.addEventListener('pointerleave', function () { cur.classList.remove('show'); });
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', function () { measure(); queue(); });
   window.addEventListener('load', function () { measure(); queue(); });
+  // Where the tour ends and the laptop is free to use (the tour's Skip goes here)
+  window.vpvIntroSkipTour = function () { to(INTRO + HOLD + STEPS * STEP); };
   // Where to scroll so the laptop is settled and in view (used when an app is opened from the page)
   window.vpvLaptopTop = function () { return g ? Math.ceil(g.top + g.D) : 0; };
 })();
@@ -4245,7 +4295,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=d2f6d5359c';
+    s.src = '/app.js?v=f43243d89e';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
