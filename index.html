@@ -329,7 +329,7 @@ input, textarea { user-select: text; }
     aspect-ratio: 1036 / 632;
     /* PNG with transparent background so the page's dark backdrop
        (and the radial spotlight behind it) shows through cleanly. */
-    background: url('laptop-frame.svg') center / 100% 100% no-repeat;  /* vector: sharp at any size */
+    background: url('laptop-frame.svg?v=2') center / 100% 100% no-repeat;  /* vector: sharp at any size */
   }
   .macbook .mac-body {
     background: transparent !important;
@@ -343,17 +343,15 @@ input, textarea { user-select: text; }
   .macbook .mac-body::after { display: none !important; }
   .macbook .screen {
     position: absolute;
-    /* Pixel-measured screen crop: image bezel inner edges at
-       x=99..937, y=11..584 of 1036×632. */
-    left: 9.556%;
-    top: 1.741%;
-    width: 80.985%;
-    height: 90.823%;
-    /* Apple Liquid Retina display has rounded top corners.
-       Measured corner curve in the source image spans ~14 pixels,
-       so with a screen area of 839×574 that's 1.67% × 2.44%.
-       Bottom stays straight because the hinge/bezel meets the keyboard. */
-    border-radius: 1.67% 1.67% 0 0 / 2.44% 2.44% 0 0;
+    /* Display area in laptop-frame.svg (1036×632): x 104..932, y 17..552, the 14-inch panel's
+       1.547:1. Below it the frame draws a black border, then the lid's bottom bar. */
+    left: 10.039%;
+    top: 2.690%;
+    width: 79.923%;
+    height: 84.652%;
+    /* Liquid Retina display: rounded top corners (about 10px on the 828×535 panel), square at
+       the bottom */
+    border-radius: 1.21% 1.21% 0 0 / 1.87% 1.87% 0 0;
     overflow: hidden;
     box-shadow: none;
   }
@@ -391,14 +389,14 @@ input, textarea { user-select: text; }
    SCROLL INTRO (after Apple's Liquid Retina XDR page). Laptop layouts with html.xdr-js only.
    .xdr is tall; .xdr-stage sticks to the top of the window while the page scrolls through it.
    The inline script after the markup scales .macbook so its screen covers the window, then
-   back to its own size, and switches .screen from xdr-boot (wallpaper only) to xdr-booted.
+   back to its own size, and brings the desktop up through .screen's xdr-dark / xdr-boot states.
    ============================================================ */
-.xdr-scrim, .xdr-text { display: none; }
+.xdr-scrim, .xdr-text, .xdr-hint { display: none; }
 @media (min-width: 768px) {
   .xdr-js .xdr {
     --lh: calc(min(94vw, 1200px) * 0.625);                 /* laptop height (16:10 below 900px) */
-    /* 240vh of scrolling for the intro, then the stage's own height */
-    height: calc(240vh + 72px + var(--header-height, 64px) + var(--lh));
+    /* 180vh of scrolling for the intro, then the stage's own height */
+    height: calc(180vh + 72px + var(--header-height, 64px) + var(--lh));
     margin-top: calc(-1 * var(--header-height, 64px));     /* the picture runs under the header */
   }
   /* Light theme: dark header text can't sit on the photo, so the bar is solid from the start */
@@ -409,21 +407,35 @@ input, textarea { user-select: text; }
   .xdr-js .macbook:not(.xdr-done) { pointer-events: none; }
   .xdr-js .macbook.xdr-done { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
   .xdr-js .xdr-scrim, .xdr-js .xdr-text { display: block; position: absolute; top: 0; left: 0; right: 0; height: 100vh; pointer-events: none; }
-  .xdr-js .xdr-scrim { z-index: 2; background: #000; opacity: 0; }
+  .xdr-js .xdr-scrim { z-index: 2; background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.42) 100%); opacity: 0; }
   .xdr-js .xdr-text { z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 32px; text-align: center; color: #fff; font-family: var(--font-geist-sans); }
-  .xdr-js .xdr-line { margin: 0; opacity: 0; will-change: transform, opacity; text-shadow: 0 1px 24px rgba(0,0,0,0.35); }
+  .xdr-js .xdr-line { margin: 0; will-change: transform, opacity; text-shadow: 0 2px 28px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.3); }
   .xdr-js .xdr-line-1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
   .xdr-js .xdr-line-2 { font-size: clamp(20px, 2.5vw, 34px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
-  /* Wallpaper only until the laptop has landed... */
-  .xdr-js .screen.xdr-boot > :not(.wallpaper) { opacity: 0 !important; visibility: hidden !important; }
-  /* ...then the desktop comes up like macOS after login: menu bar, dock, widgets */
-  .xdr-js .screen.xdr-booted .menubar { animation: xdrFade 0.6s ease both; }
-  .xdr-js .screen.xdr-booted .dock { animation: xdrDock 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
-  .xdr-js .screen.xdr-booted .desk-widgets { animation: xdrFade 0.9s ease 0.85s both; }
+  .xdr-js .xdr-hint {
+    display: flex; align-items: center; gap: 8px;
+    position: absolute; z-index: 4; top: calc(100vh - 88px); left: 50%; translate: -50% 0;
+    padding: 10px 16px 10px 20px; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+    background: rgba(18,18,20,0.5); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.3); cursor: pointer;
+    color: #fff; font-family: var(--font-geist-sans); font-size: 14px; font-weight: 500; line-height: 1;
+  }
+  .xdr-js .xdr-hint svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: xdrNudge 1.6s ease-in-out infinite; }
+  .xdr-js .xdr-hint:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* Wallpaper only at first (xdr-dark: nothing else is painted)... */
+  .xdr-js .screen.xdr-dark > :not(.wallpaper) { visibility: hidden !important; }
+  /* ...then, during the zoom, the script raises --b-menu, --b-dock and --b-wg from 0 to 1 and the
+     desktop comes up like macOS after login. Anything else on the desktop waits for the end. */
+  .xdr-js .screen.xdr-boot > .control-center-panel,
+  .xdr-js .screen.xdr-boot .desktop-surface > * { visibility: hidden !important; }
+  .xdr-js .screen.xdr-boot:not(.xdr-dark) .dock,
+  .xdr-js .screen.xdr-boot:not(.xdr-dark) .desktop-surface > .desk-widgets.is-placed { visibility: visible !important; }
+  .xdr-js .screen.xdr-boot .menubar { opacity: var(--b-menu, 0); }
+  .xdr-js .screen.xdr-boot .dock { opacity: var(--b-dock, 0); translate: 0 calc((1 - var(--b-dock, 0)) * 18px); }
+  .xdr-js .screen.xdr-boot .desk-widgets { opacity: var(--b-wg, 0); }
 }
 @media (min-width: 900px) { .xdr-js .xdr { --lh: calc(min(94vw, 1200px) * 0.61004); } }   /* 1036:632 frame */
-@keyframes xdrFade { from { opacity: 0; } }
-@keyframes xdrDock { from { opacity: 0; translate: 0 18px; } }
+@keyframes xdrNudge { 0%, 100% { transform: translateY(0); opacity: 0.95; } 50% { transform: translateY(4px); opacity: 0.6; } }
 
 /* ============================================================
    MENU BAR — macOS HIG spec
@@ -3714,8 +3726,8 @@ a.site-dropdown-item { text-decoration: none; }
 <main id="main">
 <!-- ============ DESKTOP VIEW ============ -->
 <!-- Scroll intro, after Apple's Liquid Retina XDR page: the laptop starts zoomed in so its
-     wallpaper fills the window, two lines rise over it and fade, then it zooms out to the
-     laptop and the menu bar, dock and widgets fade in. Only with html.xdr-js (set in <head>);
+     wallpaper fills the window with two lines over it; they fade, then it zooms out to the
+     laptop while the menu bar, dock and widgets fade in. Only with html.xdr-js (set in <head>);
      without it this wrapper does nothing. Driven by the inline script after it. -->
 <div class="xdr" id="xdr">
 <div class="xdr-stage">
@@ -3723,7 +3735,7 @@ a.site-dropdown-item { text-decoration: none; }
   <div class="macbook">
     <div class="mac-body">
       <div class="notch"><div class="camera"></div></div>
-      <div class="screen xdr-boot">
+      <div class="screen xdr-boot xdr-dark">
 
         <div class="wallpaper">
           <div class="wallpaper-base"></div>
@@ -3964,6 +3976,8 @@ a.site-dropdown-item { text-decoration: none; }
   <p class="xdr-line xdr-line-1">Software built to last.</p>
   <p class="xdr-line xdr-line-2">VPV Group builds and runs focused software brands.</p>
 </div>
+<!-- Scroll cue over the opening picture; fades as soon as the page moves. Click scrolls to the laptop. -->
+<button type="button" class="xdr-hint" id="xdrHint" aria-label="Scroll down"><span>Scroll down</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 </div>
 </div>
 <script>
@@ -3974,7 +3988,8 @@ a.site-dropdown-item { text-decoration: none; }
   var sec = document.getElementById('xdr'), stage = sec.firstElementChild;
   var mac = sec.querySelector('.macbook'), screen = mac.querySelector('.screen');
   var scrim = sec.querySelector('.xdr-scrim'), l1 = sec.querySelector('.xdr-line-1'), l2 = sec.querySelector('.xdr-line-2');
-  var g = null, booted = false, raf = 0, bootTimer = 0;
+  var hint = document.getElementById('xdrHint');
+  var g = null, raf = 0;
   function off(el, stop) { var x = 0, y = 0; while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
   // Where the screen sits (layout px, transforms ignored) and how far to scale it to cover the window
   function measure() {
@@ -3990,37 +4005,39 @@ a.site-dropdown-item { text-decoration: none; }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function seg(p, a, b) { return clamp((p - a) / (b - a)); }
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2; }
-  function line(el, tin, tout) {
-    el.style.opacity = (tin * (1 - tout)).toFixed(3);
-    el.style.transform = 'translate3d(0,' + ((1 - tin) * 110 - tout * 36).toFixed(1) + 'px,0)';
+  function line(el, tout) {
+    el.style.opacity = (1 - tout).toFixed(3);
+    el.style.transform = 'translate3d(0,' + (-tout * 36).toFixed(1) + 'px,0)';
   }
-  function boot(on) {
-    if (on === booted) return;
-    booted = on;
-    clearTimeout(bootTimer);
-    screen.classList.toggle('xdr-boot', !on);
-    screen.classList.toggle('xdr-booted', on);
-    if (on) bootTimer = setTimeout(function () { screen.classList.remove('xdr-booted'); }, 2200);
-  }
-  // 0-6% wallpaper alone; lines rise and the picture dims to 38%; held to 48%; lines fade and the
-  // picture brightens by 62%; zoom out to 96%; then the desktop "starts up"
+  // The lines and the scroll cue are there from the start. Scrolling dims the picture (to 18%),
+  // the lines fade as it brightens again (34-50%), then the laptop zooms out (50-96%) while the
+  // desktop comes up like macOS after login: menu bar, dock, widgets, done just before it lands.
   function update() {
     raf = 0;
-    if (!g) { mac.style.transform = ''; mac.classList.add('xdr-done'); boot(true); return; }
-    var p = clamp((window.scrollY - g.top) / g.D), out = seg(p, 0.48, 0.60);
-    line(l1, seg(p, 0.06, 0.30), out);
-    line(l2, seg(p, 0.14, 0.38), out);
-    scrim.style.opacity = (0.5 * seg(p, 0.04, 0.30) * (1 - seg(p, 0.50, 0.62))).toFixed(3);
-    var e = ease(seg(p, 0.62, 0.96));
+    if (!g) { mac.style.transform = ''; mac.classList.add('xdr-done'); screen.classList.remove('xdr-boot', 'xdr-dark'); return; }
+    var p = clamp((window.scrollY - g.top) / g.D), out = seg(p, 0.34, 0.48);
+    var h = 1 - seg(p, 0, 0.06);
+    hint.style.opacity = h.toFixed(3); hint.style.visibility = h ? '' : 'hidden';
+    line(l1, out); line(l2, out);
+    scrim.style.opacity = (seg(p, 0, 0.18) * (1 - seg(p, 0.36, 0.50))).toFixed(3);
+    var e = ease(seg(p, 0.50, 0.96));
     if (e >= 1) { mac.style.transform = ''; mac.classList.add('xdr-done'); }   // landed: usable again
     else {
       mac.classList.remove('xdr-done');
       mac.style.transform = 'translate(' + (g.tx * (1 - e)).toFixed(2) + 'px,' + (g.ty * (1 - e)).toFixed(2) + 'px) scale(' + (g.S + (1 - g.S) * e).toFixed(4) + ')';
     }
-    if (p >= 0.97) boot(true); else if (p < 0.85) boot(false);
+    var up = p >= 0.94;
+    screen.classList.toggle('xdr-boot', !up);
+    screen.classList.toggle('xdr-dark', p < 0.66);   // nothing but wallpaper: skip painting the rest
+    if (!up) {
+      screen.style.setProperty('--b-menu', seg(p, 0.66, 0.80).toFixed(3));
+      screen.style.setProperty('--b-dock', seg(p, 0.72, 0.88).toFixed(3));
+      screen.style.setProperty('--b-wg', seg(p, 0.78, 0.94).toFixed(3));
+    }
   }
   function queue() { if (!raf) raf = requestAnimationFrame(update); }
   measure(); update();
+  hint.addEventListener('click', function () { if (g) window.scrollTo({ top: g.top + g.D, behavior: 'smooth' }); });
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', function () { measure(); queue(); });
   window.addEventListener('load', function () { measure(); queue(); });

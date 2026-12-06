@@ -93,12 +93,17 @@ bar keeps the post's real URL.
 
 ## Scroll intro
 
-On laptop-sized screens the page opens with the desktop wallpaper filling the window. Scrolling
-brings in two lines over it, fades them, then zooms out to the laptop, and the menu bar, dock and
-widgets fade in like macOS starting up (after Apple's Liquid Retina XDR page). It is the real
-laptop scaled up, not a second image: `.xdr` in `index.html` is a tall wrapper, `.xdr-stage` sticks
-to the top, and the inline script right after the markup sets the scale before first paint and
-updates it on scroll. The `<head>` script turns it on (`html.xdr-js`) only at 768px and wider,
-without reduced motion, and not when returning from the Hire form; otherwise the page is as
-before. Code that brings the laptop into view scrolls to `laptopTop()` (app.js), the end of the
-intro, rather than to the top of the page.
+On laptop-sized screens the page opens with the desktop wallpaper filling the window, two lines of
+text over it and a "Scroll down" cue. Scrolling dims the picture, fades the lines, then zooms out
+to the laptop while the menu bar, dock and widgets fade in like macOS starting up, finishing just
+before the laptop lands (after Apple's Liquid Retina XDR page). It is the real laptop scaled up,
+not a second image: `.xdr` in `index.html` is a tall wrapper, `.xdr-stage` sticks to the top, and
+the inline script right after the markup sets the scale before first paint and updates everything
+on scroll. The `<head>` script turns it on (`html.xdr-js`) only at 768px and wider, without reduced
+motion, and not when returning from the Hire form; otherwise the page is as before. Code that
+brings the laptop into view scrolls to `laptopTop()` (app.js), the end of the intro, rather than
+to the top of the page.
+
+The laptop frame is `laptop-frame.svg` (referenced with `?v=` in the CSS; bump it when the file
+changes). The display area in `.macbook .screen` must match the frame: the 14-inch panel's
+proportions, with a black border and the lid's bottom bar drawn under it.
