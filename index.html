@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<!-- Before the script below: its width check needs the real viewport on phones -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
 (function () {
   var mode = 'dark';
@@ -10,9 +12,11 @@
   if (mode === 'system') { try { t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'dark'; } }
   document.documentElement.setAttribute('data-theme', t);
   document.documentElement.setAttribute('data-theme-source', mode);
+  // Scroll intro (wallpaper full screen, then zooming out to the laptop): laptop layouts only,
+  // never with reduced motion, and skipped when returning from the Hire form
+  try { if (location.hash !== '#form-success' && matchMedia('(min-width: 768px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('xdr-js'); } catch (e) {}
 })();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VPV Group | Software built to last</title>
 <meta name="description" content="Most software is built for someone else&#39;s business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so you get tools your team and customers actually use.">
 <link rel="canonical" href="https://vpvg.com/">
@@ -382,6 +386,44 @@ input, textarea { user-select: text; }
   flex-direction: column;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
 }
+
+/* ============================================================
+   SCROLL INTRO (after Apple's Liquid Retina XDR page). Laptop layouts with html.xdr-js only.
+   .xdr is tall; .xdr-stage sticks to the top of the window while the page scrolls through it.
+   The inline script after the markup scales .macbook so its screen covers the window, then
+   back to its own size, and switches .screen from xdr-boot (wallpaper only) to xdr-booted.
+   ============================================================ */
+.xdr-scrim, .xdr-text { display: none; }
+@media (min-width: 768px) {
+  .xdr-js .xdr {
+    --lh: calc(min(94vw, 1200px) * 0.625);                 /* laptop height (16:10 below 900px) */
+    /* 240vh of scrolling for the intro, then the stage's own height */
+    height: calc(240vh + 72px + var(--header-height, 64px) + var(--lh));
+    margin-top: calc(-1 * var(--header-height, 64px));     /* the picture runs under the header */
+  }
+  /* Light theme: dark header text can't sit on the photo, so the bar is solid from the start */
+  .xdr-js[data-theme="light"] .site-header { background: var(--ds-background-200); box-shadow: 0 1px 0 0 var(--ds-gray-alpha-400); }
+  .xdr-js .xdr-stage { position: sticky; top: 0; }
+  .xdr-js .xdr-stage > .desktop-view { padding-top: calc(72px + var(--header-height, 64px)); }
+  .xdr-js .macbook { transition: none; will-change: auto; }
+  .xdr-js .macbook:not(.xdr-done) { pointer-events: none; }
+  .xdr-js .macbook.xdr-done { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .xdr-js .xdr-scrim, .xdr-js .xdr-text { display: block; position: absolute; top: 0; left: 0; right: 0; height: 100vh; pointer-events: none; }
+  .xdr-js .xdr-scrim { z-index: 2; background: #000; opacity: 0; }
+  .xdr-js .xdr-text { z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 32px; text-align: center; color: #fff; font-family: var(--font-geist-sans); }
+  .xdr-js .xdr-line { margin: 0; opacity: 0; will-change: transform, opacity; text-shadow: 0 1px 24px rgba(0,0,0,0.35); }
+  .xdr-js .xdr-line-1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  .xdr-js .xdr-line-2 { font-size: clamp(20px, 2.5vw, 34px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+  /* Wallpaper only until the laptop has landed... */
+  .xdr-js .screen.xdr-boot > :not(.wallpaper) { opacity: 0 !important; visibility: hidden !important; }
+  /* ...then the desktop comes up like macOS after login: menu bar, dock, widgets */
+  .xdr-js .screen.xdr-booted .menubar { animation: xdrFade 0.6s ease both; }
+  .xdr-js .screen.xdr-booted .dock { animation: xdrDock 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+  .xdr-js .screen.xdr-booted .desk-widgets { animation: xdrFade 0.9s ease 0.85s both; }
+}
+@media (min-width: 900px) { .xdr-js .xdr { --lh: calc(min(94vw, 1200px) * 0.61004); } }   /* 1036:632 frame */
+@keyframes xdrFade { from { opacity: 0; } }
+@keyframes xdrDock { from { opacity: 0; translate: 0 18px; } }
 
 /* ============================================================
    MENU BAR — macOS HIG spec
@@ -3671,11 +3713,17 @@ a.site-dropdown-item { text-decoration: none; }
 
 <main id="main">
 <!-- ============ DESKTOP VIEW ============ -->
+<!-- Scroll intro, after Apple's Liquid Retina XDR page: the laptop starts zoomed in so its
+     wallpaper fills the window, two lines rise over it and fade, then it zooms out to the
+     laptop and the menu bar, dock and widgets fade in. Only with html.xdr-js (set in <head>);
+     without it this wrapper does nothing. Driven by the inline script after it. -->
+<div class="xdr" id="xdr">
+<div class="xdr-stage">
 <div class="desktop-view">
   <div class="macbook">
     <div class="mac-body">
       <div class="notch"><div class="camera"></div></div>
-      <div class="screen">
+      <div class="screen xdr-boot">
 
         <div class="wallpaper">
           <div class="wallpaper-base"></div>
@@ -3911,6 +3959,75 @@ a.site-dropdown-item { text-decoration: none; }
     </div>
   </div>
 </div>
+<div class="xdr-scrim" aria-hidden="true"></div>
+<div class="xdr-text" aria-hidden="true">
+  <p class="xdr-line xdr-line-1">Software built to last.</p>
+  <p class="xdr-line xdr-line-2">VPV Group builds and runs focused software brands.</p>
+</div>
+</div>
+</div>
+<script>
+// Scroll intro: runs right after its markup so the zoomed-in state is set before first paint
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('xdr-js')) return;
+  var sec = document.getElementById('xdr'), stage = sec.firstElementChild;
+  var mac = sec.querySelector('.macbook'), screen = mac.querySelector('.screen');
+  var scrim = sec.querySelector('.xdr-scrim'), l1 = sec.querySelector('.xdr-line-1'), l2 = sec.querySelector('.xdr-line-2');
+  var g = null, booted = false, raf = 0, bootTimer = 0;
+  function off(el, stop) { var x = 0, y = 0; while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
+  // Where the screen sits (layout px, transforms ignored) and how far to scale it to cover the window
+  function measure() {
+    if (!mac.offsetWidth) { g = null; return; }   // phone layout: no laptop
+    var vw = stage.clientWidth, vh = window.innerHeight;
+    var sw = screen.offsetWidth, sh = screen.offsetHeight, inMac = off(screen, mac), inStage = off(screen, stage);
+    var r = Math.max(14, sh * 0.0244) + 2;        // rounded top corners must end up off screen
+    g = { S: Math.max(vw / sw, vh / (sh - 2 * r)) * 1.005,
+          tx: vw / 2 - (inStage[0] + sw / 2), ty: vh / 2 - (inStage[1] + sh / 2),
+          top: sec.getBoundingClientRect().top + window.scrollY, D: sec.offsetHeight - stage.offsetHeight };
+    mac.style.transformOrigin = (inMac[0] + sw / 2) + 'px ' + (inMac[1] + sh / 2) + 'px';
+  }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, a, b) { return clamp((p - a) / (b - a)); }
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2; }
+  function line(el, tin, tout) {
+    el.style.opacity = (tin * (1 - tout)).toFixed(3);
+    el.style.transform = 'translate3d(0,' + ((1 - tin) * 110 - tout * 36).toFixed(1) + 'px,0)';
+  }
+  function boot(on) {
+    if (on === booted) return;
+    booted = on;
+    clearTimeout(bootTimer);
+    screen.classList.toggle('xdr-boot', !on);
+    screen.classList.toggle('xdr-booted', on);
+    if (on) bootTimer = setTimeout(function () { screen.classList.remove('xdr-booted'); }, 2200);
+  }
+  // 0-6% wallpaper alone; lines rise and the picture dims to 38%; held to 48%; lines fade and the
+  // picture brightens by 62%; zoom out to 96%; then the desktop "starts up"
+  function update() {
+    raf = 0;
+    if (!g) { mac.style.transform = ''; mac.classList.add('xdr-done'); boot(true); return; }
+    var p = clamp((window.scrollY - g.top) / g.D), out = seg(p, 0.48, 0.60);
+    line(l1, seg(p, 0.06, 0.30), out);
+    line(l2, seg(p, 0.14, 0.38), out);
+    scrim.style.opacity = (0.5 * seg(p, 0.04, 0.30) * (1 - seg(p, 0.50, 0.62))).toFixed(3);
+    var e = ease(seg(p, 0.62, 0.96));
+    if (e >= 1) { mac.style.transform = ''; mac.classList.add('xdr-done'); }   // landed: usable again
+    else {
+      mac.classList.remove('xdr-done');
+      mac.style.transform = 'translate(' + (g.tx * (1 - e)).toFixed(2) + 'px,' + (g.ty * (1 - e)).toFixed(2) + 'px) scale(' + (g.S + (1 - g.S) * e).toFixed(4) + ')';
+    }
+    if (p >= 0.97) boot(true); else if (p < 0.85) boot(false);
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(update); }
+  measure(); update();
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', function () { measure(); queue(); });
+  window.addEventListener('load', function () { measure(); queue(); });
+  // Where to scroll so the laptop is settled and in view (used when an app is opened from the page)
+  window.vpvLaptopTop = function () { return g ? Math.ceil(g.top + g.D) : 0; };
+})();
+</script>
 
 <!-- ============ MOBILE VIEW (phones: shown here, in place of the laptop) ============ -->
 <div class="mobile-view" id="mobileView">
@@ -4111,7 +4228,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=6aaa4835e6';
+    s.src = '/app.js?v=d2f6d5359c';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

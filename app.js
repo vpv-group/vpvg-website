@@ -1,3 +1,7 @@
+// Scroll position where the laptop is settled and in view. With the scroll intro (index.html)
+// that is the end of the intro; without it, the top of the page.
+const laptopTop = () => (typeof window.vpvLaptopTop === 'function' ? window.vpvLaptopTop() : 0);
+
 // ============================================================
 // BRAND + UTILITY APP DATA
 // ============================================================
@@ -427,7 +431,7 @@ function openFilesAt(path) {
     return;
   }
   const insideLaptop = document.activeElement && document.activeElement.closest && document.activeElement.closest('.macbook');
-  if (!insideLaptop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!insideLaptop) window.scrollTo({ top: laptopTop(), behavior: 'smooth' });
   const existing = windowManager.windows.find(w => w.app === 'files');
   if (existing) {
     window.__filesStartPath = null;
@@ -3362,7 +3366,7 @@ boot();
       const pill = document.getElementById('browserRestorePill');
       if (pill) pill.classList.remove('show');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: laptopTop(), behavior: 'smooth' });
   }
 
   function closeBrowser() {
@@ -3543,7 +3547,7 @@ boot();
       e.preventDefault();
       if (isPhone()) { openExternal(el.dataset.navUrl); return; }
       // From further down the page, bring the laptop back into view first
-      if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.scrollY !== laptopTop()) window.scrollTo({ top: laptopTop(), behavior: 'smooth' });
       openUrl(el.dataset.navUrl, el.dataset.navHost);
       const dd = el.closest('.site-nav-item.has-dropdown');
       if (dd) dd.classList.remove('open');
@@ -3769,7 +3773,7 @@ boot();
       if (el.tagName === 'A') e.preventDefault();
       const key = el.dataset.navApp;
       if (isPhone()) { openPhoneApp(key); return; }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: laptopTop(), behavior: 'smooth' });
       const dockIcon = document.querySelector(`.dock-icon[data-app="${key}"]`);
       const anchor = dockIcon || el;
       if (typeof openDesktopApp === 'function') openDesktopApp(key, anchor);

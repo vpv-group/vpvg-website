@@ -90,3 +90,15 @@ commit `posts.json` and `news-cover.webp`; Substack refuses GitHub Actions runne
 scheduled there. Clicking the widget opens the post in the laptop's browser. Post pages can't load
 in frames, so the browser shows Substack's embeddable card (`/embed/p/<slug>`) while the address
 bar keeps the post's real URL.
+
+## Scroll intro
+
+On laptop-sized screens the page opens with the desktop wallpaper filling the window. Scrolling
+brings in two lines over it, fades them, then zooms out to the laptop, and the menu bar, dock and
+widgets fade in like macOS starting up (after Apple's Liquid Retina XDR page). It is the real
+laptop scaled up, not a second image: `.xdr` in `index.html` is a tall wrapper, `.xdr-stage` sticks
+to the top, and the inline script right after the markup sets the scale before first paint and
+updates it on scroll. The `<head>` script turns it on (`html.xdr-js`) only at 768px and wider,
+without reduced motion, and not when returning from the Hire form; otherwise the page is as
+before. Code that brings the laptop into view scrolls to `laptopTop()` (app.js), the end of the
+intro, rather than to the top of the page.
