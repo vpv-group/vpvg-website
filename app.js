@@ -2084,7 +2084,7 @@ function toggleTheme() {
     if (/clear|fair|sunny/.test(t)) return night ? 'moon' : 'sun';
     return 'cloud';
   }
-  const STORE_WX = 'vpvg.weather.v2';
+  const STORE_WX = 'vpvg.weather.v3';   // v3: drops locations looked up over IPv6
   const LOC_TTL = 6 * 3600 * 1000, WX_TTL = 30 * 60 * 1000;
   const NASHVILLE = { city: 'Nashville', cc: 'US', tz: 'America/Chicago', stations: ['KBNA'] };
   const readStore = () => { try { return JSON.parse(localStorage.getItem(STORE_WX) || '{}') || {}; } catch (e) { return {}; } };
@@ -2104,7 +2104,11 @@ function toggleTheme() {
   // Visitor's location from their IP address
   async function getLocation(store) {
     if (store.loc && Date.now() - store.locTs < LOC_TTL) return store.loc;
-    const g = await getJSON('https://get.geojs.io/v1/ip/geo.json', 4000);
+    // IPv4 first: on dual-stack connections the IPv6 address often maps to a different (less
+    // precise) city than the IPv4 one. get.geojs.io answers over either, for IPv6-only visitors.
+    let g;
+    try { g = await getJSON('https://ipv4.geojs.io/v1/ip/geo.json', 3000); }
+    catch (e) { g = await getJSON('https://get.geojs.io/v1/ip/geo.json', 4000); }
     const lat = parseFloat(g.latitude), lon = parseFloat(g.longitude);
     if (!isFinite(lat) || !isFinite(lon)) throw new Error('no coordinates');
     const loc = {
