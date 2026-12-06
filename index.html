@@ -11,6 +11,8 @@
   document.documentElement.setAttribute('data-theme', t);
   document.documentElement.setAttribute('data-theme-source', mode);
 })();
+// Back from the hire form (Salesforce returns to /#form-success): skip the boot screen before it paints
+if (location.hash === '#form-success') document.documentElement.setAttribute('data-form-success', '');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VPV Group | Software built to last</title>
@@ -1304,6 +1306,8 @@ input, textarea { user-select: text; }
   pointer-events: none;
   visibility: hidden;
 }
+/* Back from the hire form: no boot screen, the confirmation opens straight away */
+html[data-form-success] .boot-screen { display: none; }
 /* Static logo — Apple does not pulse the logo during boot */
 .boot-logo {
   width: 88px;
@@ -4952,13 +4956,11 @@ setInterval(() => {
 if (location.hash === '#form-success') {
   window.__hireSuccess = true;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  const openHireWhenReady = (tries = 0) => {
-    const boot = document.getElementById('bootScreen');
-    const cs = boot && boot.isConnected ? getComputedStyle(boot) : null;
-    if (cs && cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0' && tries < 30) return setTimeout(() => openHireWhenReady(tries + 1), 300);
+  // The boot screen is skipped for this visit (data-form-success, set in <head>), so open the
+  // confirmation as soon as this script has finished wiring up the app buttons
+  setTimeout(() => {
     const t = document.querySelector('.site-hero [data-nav-app="hire"]') || document.querySelector('[data-nav-app="hire"]'); if (t) t.click();
-  };
-  setTimeout(openHireWhenReady, 600);
+  }, 0);
 }
 
 const HIRE_SUCCESS = `
