@@ -2714,7 +2714,15 @@ function showTourStep() {
   const next = document.getElementById('tourNext');
   if (next) next.addEventListener('click', () => {
     // Scroll tour: Next scrolls on to the next stretch (scrolling still works too); Done goes on to "try it"
-    if (tourMode === 'scroll' && window.vpvIntroTourStep) { window.vpvIntroTourStep(tourIdx + 1); return; }
+    // Scroll tour: the page is held while the tour shows, so Next moves it on (and scrolls the page to
+    // match); Done goes on to "try it" and retires the scroll tour for the visit
+    if (tourMode === 'scroll' && window.vpvIntroTourStep) {
+      const nextIdx = tourIdx + 1;
+      if (nextIdx >= tourSteps.length) { scrollTourOff = true; endTour(); }
+      else { tourIdx = nextIdx; showTourStep(); }
+      window.vpvIntroTourStep(nextIdx);
+      return;
+    }
     tourIdx++; showTourStep();
   });
 }
@@ -2722,8 +2730,9 @@ function endTour() {
   tourOverlay.classList.remove('active', 'is-scroll');
   tourMode = null;
 }
-// Scroll intro (index.html): once the laptop has landed and is pinned, the tour follows the scroll,
-// one step per stretch. Using the laptop, or opening an app, ends it for the rest of the visit.
+// Scroll intro (index.html): once the laptop has landed and is pinned, scrolling into the tour shows its
+// first step and holds the page there; Next and Skip move it on. Finishing or skipping it, using the
+// laptop, or opening an app ends it for the rest of the visit.
 let scrollTourOff = false;
 function laptopBusy() {
   const bw = document.getElementById('browserWindow');
@@ -2733,10 +2742,23 @@ function syncScrollTour() {
   const s = window.vpvIntro;
   if (tourMode === 'click') return;   // a tour started from the Help menu runs on its own
   if (!s || s.phase !== 'tour' || scrollTourOff || laptopBusy()) { if (tourMode === 'scroll') endTour(); return; }
-  if (tourMode === 'scroll' && tourIdx === s.step) return;
+  if (tourMode === 'scroll') return;   // once it shows, only Next / Skip move the tour on
   tourMode = 'scroll'; tourIdx = s.step;
   showTourStep();
 }
+// While the scroll tour shows, wheel, touch and keyboard scrolling are held: the visitor clicks Next or
+// Skip to go on. Scrolling the page from script (Next, Skip, the menus) still works.
+(function holdScrollDuringTour() {
+  const held = () => tourMode === 'scroll';
+  const KEYS = new Set([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End']);
+  window.addEventListener('wheel', (e) => { if (held()) e.preventDefault(); }, { passive: false });
+  window.addEventListener('touchmove', (e) => { if (held()) e.preventDefault(); }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    if (!held() || !KEYS.has(e.key)) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault();
+  });
+})();
 document.addEventListener('vpv-intro', syncScrollTour);
 if (tourScreen) tourScreen.addEventListener('pointerdown', (e) => {
   if (tourMode === 'scroll' && !e.target.closest('#tourTooltip')) { scrollTourOff = true; endTour(); }
