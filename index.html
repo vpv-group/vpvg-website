@@ -599,7 +599,10 @@ input, textarea { user-select: text; }
 .wg-date-day { font-size: 80px; font-weight: 700; line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 /* Weather */
 .wg-weather { display: flex; flex-direction: column; }
-.wg-w-city { font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* visitor's city: can be long */
+.wg-w-city { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.wg-w-city-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* visitor's city: can be long */
+/* Location arrow: shown when the city comes from the visitor's location, not the Nashville fallback */
+.wg-w-loc { flex-shrink: 0; width: 11px; height: 11px; fill: currentColor; }
 .wg-w-temp { font-size: 42px; font-weight: 300; line-height: 1.08; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .wg-w-foot { margin-top: auto; }
 .wg-w-icon { display: block; width: 19px; height: 19px; margin-bottom: 3px; fill: #fff; }
@@ -4073,7 +4076,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=06651eec6d';
+    s.src = '/app.js?v=c42b3c4eff';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

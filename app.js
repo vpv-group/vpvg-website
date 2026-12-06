@@ -2084,7 +2084,7 @@ function toggleTheme() {
     if (/clear|fair|sunny/.test(t)) return night ? 'moon' : 'sun';
     return 'cloud';
   }
-  const STORE_WX = 'vpvg.weather.v1';
+  const STORE_WX = 'vpvg.weather.v2';
   const LOC_TTL = 6 * 3600 * 1000, WX_TTL = 30 * 60 * 1000;
   const NASHVILLE = { city: 'Nashville', cc: 'US', tz: 'America/Chicago', stations: ['KBNA'] };
   const readStore = () => { try { return JSON.parse(localStorage.getItem(STORE_WX) || '{}') || {}; } catch (e) { return {}; } };
@@ -2183,8 +2183,16 @@ function toggleTheme() {
   }
 
   let hasWeather = false;
-  function showWeather(city, w) {
-    document.querySelector('#wgWeather .wg-w-city').textContent = city;
+  // located: the city came from the visitor's IP address (shows the location arrow, as iOS does);
+  // false for the Nashville fallback
+  function showWeather(city, w, located) {
+    const cityEl = document.querySelector('#wgWeather .wg-w-city');
+    cityEl.textContent = '';
+    const name = document.createElement('span');
+    name.className = 'wg-w-city-name';
+    name.textContent = city;
+    cityEl.appendChild(name);
+    if (located) cityEl.insertAdjacentHTML('beforeend', '<svg class="wg-w-loc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 3.1a.6.6 0 0 1 .5.8l-7.2 16.6a.6.6 0 0 1-1.1-.1l-1.9-6.6-6.6-1.9a.6.6 0 0 1-.1-1.1l16.6-7.2a.6.6 0 0 1 .3-.1Z"/></svg>');
     $('wgTemp').textContent = w.temp + '°';
     $('wgCond').textContent = w.desc;
     $('wgWIcon').innerHTML = ICONS[iconFor(w.desc, w.night)];
@@ -2193,8 +2201,8 @@ function toggleTheme() {
   }
   async function loadWeather() {
     const store = readStore();
-    if (store.wx && Date.now() - store.wxTs < WX_TTL && store.wxCity) { showWeather(store.wxCity, store.wx); return; }
-    let city, w;
+    if (store.wx && Date.now() - store.wxTs < WX_TTL && store.wxCity) { showWeather(store.wxCity, store.wx, !!store.wxLocated); return; }
+    let city, w, located = false;
     try {
       const loc = await getLocation(store);
       if (loc.cc === 'US') {
@@ -2202,14 +2210,15 @@ function toggleTheme() {
         // No station nearby reported conditions (or none answered): MET Norway covers the US too
         if (!w || !w.descKnown) { try { w = await metWeather(loc); } catch (e) { if (!w) throw e; } }
       } else w = await metWeather(loc);
-      city = loc.city;
+      city = loc.city; located = true;
     } catch (e) {
       // Fall back to Nashville
+      w = null; located = false;
       try { w = await nwsWeather({ ...NASHVILLE }); city = NASHVILLE.city; } catch (e2) {}
     }
     if (w) {
-      showWeather(city, w);
-      store.wx = w; store.wxCity = city; store.wxTs = Date.now();
+      showWeather(city, w, located);
+      store.wx = w; store.wxCity = city; store.wxLocated = located; store.wxTs = Date.now();
       writeStore(store);
     } else if (!hasWeather) {   // keep the last good reading on a failed refresh
       $('wgTemp').textContent = '--°';
