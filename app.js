@@ -2507,7 +2507,7 @@ document.getElementById('appleMenu').addEventListener('click', () => {
 // WELCOME TOUR
 // ============================================================
 const tourSteps = [
-  { target: ['.dock'], title: 'This is the Dock.', body: 'Every app opens right here in the laptop: our brands in the middle, with Hire the team, Files and Terminal on either side.', pos: 'top' },
+  { target: ['.dock-bg', '.dock'], one: true, pad: 9, title: 'This is the Dock.', body: 'Every app opens right here in the laptop: our brands in the middle, with Hire the team, Files and Terminal on either side.', pos: 'top' },
   { target: ['#spotlightTrigger'], title: 'Search with Spotlight.', body: 'Press ⌘K, or click the magnifying glass, to jump to any brand or command.', pos: 'bottom' },
   { target: ['#wgTodo', '#wgNews'], title: "Vincent's Substack.", body: 'Click the latest post to read it here in the browser, or scan the code to subscribe on your phone.', pos: 'right' }
 ];
@@ -2519,8 +2519,9 @@ if (tourScreen && tourOverlay) tourScreen.appendChild(tourOverlay);
 let tourIdx = 0, tourMode = null;   // 'click' (Next/Skip buttons) or 'scroll' (follows the scroll intro)
 // The area to highlight: the target, or the to-do and latest post together while they're stacked
 function tourRect(step) {
-  const rs = step.target.map(s => document.querySelector(s)).filter(el => el && !el.hidden && el.offsetParent).map(el => el.getBoundingClientRect());
+  const rs = step.target.map(s => document.querySelector(s)).filter(el => el && !el.hidden && el.offsetParent).map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
   if (!rs.length) return null;
+  if (step.one) return rs[0];   // the first of the targets that is showing (the dock's backdrop, else the dock)
   if (rs.length === 2 && Math.abs(rs[0].left - rs[1].left) < 2 && Math.abs(rs[1].top - rs[0].bottom) < 40) {
     return { left: rs[0].left, top: Math.min(rs[0].top, rs[1].top), right: Math.max(rs[0].right, rs[1].right), bottom: Math.max(rs[0].bottom, rs[1].bottom) };
   }
@@ -2542,10 +2543,11 @@ function showTourStep() {
   const highlight = document.getElementById('tourHighlight');
   const tooltip = document.getElementById('tourTooltip');
   const L = (rect.left - sRect.left) * k, T = (rect.top - sRect.top) * k, R = (rect.right - sRect.left) * k, B = (rect.bottom - sRect.top) * k;
-  highlight.style.left = (L - 4) + 'px';
-  highlight.style.top = (T - 4) + 'px';
-  highlight.style.width = (R - L + 8) + 'px';
-  highlight.style.height = (B - T + 8) + 'px';
+  const pad = step.pad || 4;   // the dock's glass rim reaches past its box
+  highlight.style.left = (L - pad) + 'px';
+  highlight.style.top = (T - pad) + 'px';
+  highlight.style.width = (R - L + 2 * pad) + 'px';
+  highlight.style.height = (B - T + 2 * pad) + 'px';
   const last = tourIdx === tourSteps.length - 1;
   tooltip.innerHTML = `
     <h3>${step.title}</h3>
