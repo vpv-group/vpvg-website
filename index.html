@@ -410,7 +410,10 @@ input, textarea { user-select: text; }
   .xdr-js .xdr-stage.xdr-moving { cursor: pointer; }
   .xdr-js .xdr .macbook { transition: none; will-change: auto; }
   .xdr-js .macbook:not(.xdr-done) { pointer-events: none; }
-  .xdr-js .macbook.xdr-done { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  /* No hover zoom here: once landed under the pointer, a transform transition would lift the whole
+     laptop onto a fresh compositor layer, and until it rasters the screen flashes blank except
+     for the widgets' glass (their own layers). Nothing may transform the laptop after landing. */
+  .xdr-js .macbook.xdr-done, .xdr-js .macbook.xdr-done:hover { transition: none; transform: none; }
   .xdr-js .xdr-scrim, .xdr-js .xdr-text { display: block; position: absolute; top: 0; left: 0; right: 0; height: 100vh; pointer-events: none; }
   .xdr-js .xdr-scrim { z-index: 2; background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.42) 100%); opacity: 0; }
   .xdr-js .xdr-text { z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 32px; text-align: center; color: #fff; font-family: var(--font-geist-sans); }
