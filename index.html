@@ -391,7 +391,7 @@ input, textarea { user-select: text; }
    The inline script after the markup scales .macbook so its screen covers the window, then
    back to its own size, and brings the desktop up through .screen's xdr-dark / xdr-boot states.
    ============================================================ */
-.xdr-scrim, .xdr-text, .xdr-hint, .xdr-cursor { display: none; }
+.xdr-scrim, .xdr-text, .xdr-hint { display: none; }
 @media (min-width: 768px) {
   .xdr-js .xdr {
     /* Scrolling: 180vh intro, then 295vh with the laptop pinned (pause, three tour steps, time to
@@ -406,17 +406,8 @@ input, textarea { user-select: text; }
      it stays pinned there for the tour */
   .xdr-js .xdr-stage > .desktop-view { box-sizing: border-box; min-height: 100vh; padding: var(--header-height, 64px) 20px 12px; }
   .xdr-js .macbook { width: min(94vw, 1200px, calc((100vh - var(--header-height, 64px) - 24px) / 0.625)); }
-  /* Clicking the picture before the laptop lands goes to the laptop; say so by the pointer */
+  /* Clicking the picture before the laptop lands goes to the laptop */
   .xdr-js .xdr-stage.xdr-moving { cursor: pointer; }
-  .xdr-js .xdr-cursor {
-    display: block; position: fixed; z-index: 80; top: 0; left: 0; pointer-events: none;
-    padding: 7px 12px; border-radius: 999px; background: rgba(18,18,20,0.62);
-    backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-    color: #fff; font-family: var(--font-geist-sans); font-size: 12.5px; font-weight: 500; line-height: 1.2; white-space: nowrap;
-    opacity: 0; transition: opacity 0.2s ease;
-  }
-  .xdr-js .xdr-cursor.show { opacity: 1; }
   .xdr-js .xdr .macbook { transition: none; will-change: auto; }
   .xdr-js .macbook:not(.xdr-done) { pointer-events: none; }
   .xdr-js .macbook.xdr-done { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -623,7 +614,7 @@ input, textarea { user-select: text; }
   cursor: default;
   touch-action: none;
   /* the drop into place after a drag */
-  transition: left 0.32s var(--ease-spring), top 0.32s var(--ease-spring), transform 0.2s ease, box-shadow 0.2s ease, background 0.15s ease;
+  transition: left 0.32s var(--ease-spring), top 0.32s var(--ease-spring), transform 0.2s ease, box-shadow 0.2s ease, background 0.15s ease, filter 0.45s ease, opacity 0.45s ease;
 }
 /* Lifted while held: follows the pointer with no easing, above the other widgets */
 .wg.dragging {
@@ -751,8 +742,8 @@ input, textarea { user-select: text; }
    ============================================================ */
 .window {
   position: absolute;
-  min-width: 280px;
-  min-height: 200px;
+  min-width: min(280px, calc(100% - 20px));
+  min-height: min(200px, calc(100% - 20px));
   max-width: 98%;
   max-height: calc(100% - 4px);
   background: var(--mat-opaque);
@@ -781,6 +772,25 @@ input, textarea { user-select: text; }
   transform: scale(0.1);
   pointer-events: none;
 }
+/* Show Desktop: windows slide to the nearer side edge, leaving a sliver (offsets set by script) */
+.window.flown *, .browser-window.flown * { pointer-events: none !important; }
+.window.open.flown, .browser-window.open.flown {
+  transform: translate(var(--fly-x, 0), var(--fly-y, 0));
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.35s ease;
+}
+/* The sliver left at the edge reads as a plain grey bar, as in macOS, not window content */
+.window::after, .browser-window::after {
+  content: ''; position: absolute; inset: 0; z-index: 50; border-radius: inherit;
+  background: rgba(200, 200, 206, 0.92);
+  box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.window.flown::after, .browser-window.flown::after { opacity: 1; transition-delay: 0.1s; }
+/* With windows on screen the widgets sit back, faded and monochrome, as in macOS */
+.desk-widgets.wg-muted .wg { filter: saturate(0); opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .window.open.flown, .browser-window.open.flown { transition: opacity 0.2s ease; opacity: 0; } }
 .window.focused { box-shadow: 0 0 0 0.5px rgba(0,0,0,0.4), 0 32px 70px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.5) inset; }
 
 /* Resize handles — 8 edges/corners, macOS-style cursor changes */
@@ -2554,8 +2564,8 @@ a.site-dropdown-item { text-decoration: none; }
 .browser-window {
   position: absolute;
   /* Default position + size set by JS when the window opens */
-  min-width: 540px;
-  min-height: 360px;
+  min-width: min(540px, calc(100% - 20px));
+  min-height: min(360px, calc(100% - 20px));
   background: #202124;
   border-radius: 12px;
   overflow: hidden;
@@ -3994,7 +4004,6 @@ a.site-dropdown-item { text-decoration: none; }
   <p class="xdr-line xdr-line-2">VPV Group builds and runs focused software brands.</p>
 </div>
 <!-- Scroll cue over the opening picture; fades as soon as the page moves. Click scrolls to the laptop. -->
-<div class="xdr-cursor" id="xdrCursor" aria-hidden="true">Click to skip to the laptop</div>
 <button type="button" class="xdr-hint" id="xdrHint" aria-label="Scroll down"><span>Scroll down</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 </div>
 </div>
@@ -4006,7 +4015,7 @@ a.site-dropdown-item { text-decoration: none; }
   var sec = document.getElementById('xdr'), stage = sec.firstElementChild;
   var mac = sec.querySelector('.macbook'), screen = mac.querySelector('.screen');
   var scrim = sec.querySelector('.xdr-scrim'), l1 = sec.querySelector('.xdr-line-1'), l2 = sec.querySelector('.xdr-line-2');
-  var hint = document.getElementById('xdrHint'), cur = document.getElementById('xdrCursor');
+  var hint = document.getElementById('xdrHint');
   // Scroll lengths, in window heights: the intro (zoom lands at 96% of it), then with the laptop
   // pinned in place: a pause, the three tour steps, and time to try the laptop
   var INTRO = 1.8, HOLD = 0.35, STEP = 0.6, STEPS = 3, TRY = 0.8;
@@ -4057,7 +4066,6 @@ a.site-dropdown-item { text-decoration: none; }
       mac.style.transform = 'translate(' + (g.tx * (1 - e)).toFixed(2) + 'px,' + (g.ty * (1 - e)).toFixed(2) + 'px) scale(' + (g.S + (1 - g.S) * e).toFixed(4) + ')';
     }
     stage.classList.toggle('xdr-moving', !landed);
-    if (landed) cur.classList.remove('show');
     var up = p >= 0.94;
     screen.classList.toggle('xdr-boot', !up);
     screen.classList.toggle('xdr-dark', p < 0.66);   // nothing but wallpaper: skip painting the rest
@@ -4080,13 +4088,6 @@ a.site-dropdown-item { text-decoration: none; }
   // first tour step, so the tour (and then the tooltip) still follow
   hint.addEventListener('click', function (e) { e.stopPropagation(); to(INTRO + HOLD + 0.05); });
   stage.addEventListener('click', function () { if (g && !landed) to(INTRO + HOLD + 0.05); });
-  // While it's still moving, a label by the pointer says what a click does (mouse only)
-  stage.addEventListener('pointermove', function (e) {
-    if (landed || e.pointerType !== 'mouse' || e.target === hint || hint.contains(e.target)) { cur.classList.remove('show'); return; }
-    cur.style.transform = 'translate3d(' + Math.round(e.clientX + 16) + 'px,' + Math.round(e.clientY + 28) + 'px,0)';
-    cur.classList.add('show');
-  });
-  stage.addEventListener('pointerleave', function () { cur.classList.remove('show'); });
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', function () { measure(); queue(); });
   window.addEventListener('load', function () { measure(); queue(); });
@@ -4227,9 +4228,9 @@ a.site-dropdown-item { text-decoration: none; }
       <div class="site-footer-col">
         <h4>Brands</h4>
         <ul>
-          <li><a href="https://www.future.dev" target="_blank" rel="noopener">Future.dev ↗</a></li>
-          <li><a href="https://meetdream.com" target="_blank" rel="noopener">Meet Dream ↗</a></li>
-          <li><a href="https://roofcloud.io" target="_blank" rel="noopener">Roofcloud ↗</a><span class="site-footer-tag">Beta</span></li>
+          <li><a href="https://www.future.dev" data-nav-url="https://future.dev" data-nav-host="future.dev">Future.dev</a></li>
+          <li><a href="https://meetdream.com" data-nav-url="https://meetdream.com" data-nav-host="meetdream.com">Meet Dream</a></li>
+          <li><a href="https://roofcloud.io" data-nav-url="https://roofcloud.io" data-nav-host="roofcloud.io">Roofcloud</a><span class="site-footer-tag">Beta</span></li>
           <li><span class="site-footer-text">Gut Check</span><span class="site-footer-tag">Stealth</span></li>
           <li><span class="site-footer-text">Trip Bingo</span><span class="site-footer-tag">Stealth</span></li>
           <li><span class="site-footer-text">Headache Day</span><span class="site-footer-tag">Stealth</span></li>
@@ -4296,7 +4297,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=2e5c4515ea';
+    s.src = '/app.js?v=7e2de88a52';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

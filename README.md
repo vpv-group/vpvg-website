@@ -104,7 +104,7 @@ motion, and not when returning from the Hire form; otherwise the page is as befo
 while the page scrolls on: a pause, the welcome tour (Dock, Spotlight, the Substack widgets) one
 step per stretch of scrolling, then time to try the laptop with the "This laptop really works"
 tooltip at the pointer. Using the laptop or opening an app ends the tour for the visit. Before the
-laptop lands, a label by the pointer says a click skips to it. The script reports each phase as
+laptop lands, a click on it skips to the first tour step. The script reports each phase as
 `window.vpvIntro` and a `vpv-intro` event, which the tour and tooltip in app.js follow. Code that
 brings the laptop into view scrolls to `laptopTop()` (app.js), the end of the pinned part, rather
 than to the top of the page.
@@ -112,3 +112,8 @@ than to the top of the page.
 The laptop frame is `laptop-frame.svg` (referenced with `?v=` in the CSS; bump it when the file
 changes). The display area in `.macbook .screen` must match the frame: the 14-inch panel's
 proportions, with a black border and the lid's bottom bar drawn under it.
+
+## Laptop windows
+
+- App windows and the browser size themselves from the laptop screen's layout size, so they always open inside the screen, even mid-intro when the laptop is zoomed in. If the screen shrinks they shrink and move back inside it.
+- Show Desktop: click an empty spot on the wallpaper and every open window slides to the nearer side edge, leaving a thin grey sliver, while the widgets come forward in full colour. Whenever windows are on screen the widgets are faded and monochrome, as in macOS. Click the wallpaper or a sliver again, or open anything, to bring the windows back.

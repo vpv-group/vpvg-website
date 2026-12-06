@@ -1316,6 +1316,42 @@ function initMessages(root) {
 
 
 // ============================================================
+// WINDOW FITTING — sizes come from the surface's layout box (clientWidth/Height), never its
+// on-screen rect: during the scroll intro the whole laptop is scaled up, so the visual rect
+// is several times bigger than the screen a window actually lives in.
+// ============================================================
+function surfaceBox(surface) {
+  const r = surface.getBoundingClientRect();
+  const width = surface.clientWidth, height = surface.clientHeight;
+  return { width, height, left: r.left, top: r.top, k: r.width ? width / r.width : 1 };
+}
+const WIN_MARGIN = 10, WIN_DOCK = 80;
+// Keep a window wholly inside the surface: shrink it if it is too big, then nudge it in.
+function clampWindow(el) {
+  if (!el || !el.style.width) return;
+  const surface = el.offsetParent || el.parentElement;
+  if (!surface) return;
+  const W = surface.clientWidth, H = surface.clientHeight;
+  if (!W || !H) return;
+  const maxW = W - WIN_MARGIN * 2, maxH = H - WIN_MARGIN - 8;
+  let w = parseFloat(el.style.width), h = parseFloat(el.style.height) || el.offsetHeight;
+  w = Math.min(w, maxW); h = Math.min(h, maxH);
+  let x = parseFloat(el.style.left) || 0, y = parseFloat(el.style.top) || 0;
+  x = Math.max(WIN_MARGIN, Math.min(W - w - WIN_MARGIN, x));
+  y = Math.max(8, Math.min(H - h - WIN_MARGIN, y));
+  el.style.width = w + 'px'; el.style.height = h + 'px';
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  if (el._winObj) { el._winObj.posX = x; el._winObj.posY = y; }
+}
+(function keepWindowsOnScreen() {
+  const surface = document.getElementById('desktopSurface');
+  if (!surface || typeof ResizeObserver === 'undefined') return;
+  new ResizeObserver(() => {
+    surface.querySelectorAll('.window, .browser-window.open').forEach(clampWindow);
+  }).observe(surface);
+})();
+
+// ============================================================
 // WINDOW MANAGER — multi-window, draggable
 // ============================================================
 const windowManager = {
@@ -1401,8 +1437,8 @@ class AppWindow {
 
     // Surface bounds (account for menubar/dock reserved space)
     const surface = document.getElementById('desktopSurface');
-    const sRect = surface.getBoundingClientRect();
-    const RESERVE_BOTTOM = 80; // dock area
+    const sRect = surfaceBox(surface);
+    const RESERVE_BOTTOM = WIN_DOCK; // dock area
     const RESERVE_TOP = 8;
     const availW = sRect.width - 20;
     const availH = sRect.height - RESERVE_TOP - RESERVE_BOTTOM;
@@ -1430,8 +1466,8 @@ class AppWindow {
 
     // Transform origin from icon (for the zoom-open animation)
     const iconRect = iconEl.getBoundingClientRect();
-    const originX = iconRect.left + iconRect.width / 2 - sRect.left - posX;
-    const originY = iconRect.top + iconRect.height / 2 - sRect.top - posY;
+    const originX = (iconRect.left + iconRect.width / 2 - sRect.left) * sRect.k - posX;
+    const originY = (iconRect.top + iconRect.height / 2 - sRect.top) * sRect.k - posY;
     this.el.style.transformOrigin = `${originX}px ${originY}px`;
     
     // Open animation
@@ -1596,9 +1632,9 @@ class AppWindow {
   close() {
     // Set transform origin back to icon
     const iconRect = this.iconEl.getBoundingClientRect();
-    const sRect = document.getElementById('desktopSurface').getBoundingClientRect();
-    const originX = iconRect.left + iconRect.width / 2 - sRect.left - this.posX;
-    const originY = iconRect.top + iconRect.height / 2 - sRect.top - this.posY;
+    const sRect = surfaceBox(document.getElementById('desktopSurface'));
+    const originX = (iconRect.left + iconRect.width / 2 - sRect.left) * sRect.k - this.posX;
+    const originY = (iconRect.top + iconRect.height / 2 - sRect.top) * sRect.k - this.posY;
     this.el.style.transformOrigin = `${originX}px ${originY}px`;
     this.el.classList.remove('open');
     this.el.classList.add('closing');
@@ -1608,9 +1644,9 @@ class AppWindow {
     if (this.minimized) return;
     // Animate down to dock icon (genie-like)
     const iconRect = this.iconEl.getBoundingClientRect();
-    const sRect = document.getElementById('desktopSurface').getBoundingClientRect();
-    const originX = iconRect.left + iconRect.width / 2 - sRect.left - this.posX;
-    const originY = iconRect.top + iconRect.height / 2 - sRect.top - this.posY;
+    const sRect = surfaceBox(document.getElementById('desktopSurface'));
+    const originX = (iconRect.left + iconRect.width / 2 - sRect.left) * sRect.k - this.posX;
+    const originY = (iconRect.top + iconRect.height / 2 - sRect.top) * sRect.k - this.posY;
     this.el.style.transformOrigin = `${originX}px ${originY}px`;
     this.el.classList.add('minimized');
     this.minimized = true;
@@ -1622,13 +1658,13 @@ class AppWindow {
   }
   toggleMax() {
     const surface = document.getElementById('desktopSurface');
-    const sRect = surface.getBoundingClientRect();
+    const sRect = surfaceBox(surface);
     if (!this._maxOrig) {
       this._maxOrig = { x: this.posX, y: this.posY, w: this.el.style.width, h: this.el.style.height };
       this.el.style.left = '10px';
       this.el.style.top = '10px';
       this.el.style.width = (sRect.width - 20) + 'px';
-      this.el.style.height = (sRect.height - 100) + 'px';
+      this.el.style.height = Math.max(200, sRect.height - 100) + 'px';
       this.el.style.maxWidth = 'none';
       this.el.style.maxHeight = 'none';
       this.posX = 10; this.posY = 10;
@@ -2507,9 +2543,9 @@ document.getElementById('appleMenu').addEventListener('click', () => {
 // WELCOME TOUR
 // ============================================================
 const tourSteps = [
-  { target: ['.dock-bg', '.dock'], one: true, pad: 9, title: 'This is the Dock.', body: 'Every app opens right here in the laptop: our brands in the middle, with Hire the team, Files and Terminal on either side.', pos: 'top' },
-  { target: ['#spotlightTrigger'], title: 'Search with Spotlight.', body: 'Press ⌘K, or click the magnifying glass, to jump to any brand or command.', pos: 'bottom' },
-  { target: ['#wgTodo', '#wgNews'], title: "Vincent's Substack.", body: 'Click the latest post to read it here in the browser, or scan the code to subscribe on your phone.', pos: 'right' }
+  { target: ['.dock-bg', '.dock'], one: true, pad: 9, title: 'This is the Dock.', body: 'Every app opens here: our brands in the middle, Hire the team and tools at the ends.', pos: 'top' },
+  { target: ['#spotlightTrigger'], title: 'Search with Spotlight.', body: 'Press ⌘K or click here to find any brand or command.', pos: 'bottom' },
+  { target: ['#wgTodo', '#wgNews'], title: "Vincent's Substack.", body: 'Read the latest post here, or scan the code to subscribe on your phone.', pos: 'right' }
 ];
 const tourScreen = document.querySelector('.desktop-view .screen');
 const tourOverlay = document.getElementById('tourOverlay');
@@ -3389,15 +3425,16 @@ boot();
 
   function ensureBrowserVisible() {
     const surface = win.offsetParent || win.parentElement;
-    const sRect = surface.getBoundingClientRect();
+    const W = surface.clientWidth, H = surface.clientHeight;
     if (!win.style.width) {
-      const w = Math.min(sRect.width - 40, 920);
-      const h = Math.min(sRect.height - 140, 580);
+      const w = Math.max(240, Math.min(W - 40, 920));
+      const h = Math.max(200, Math.min(H - WIN_DOCK - 24, 580));
       win.style.width = w + 'px';
       win.style.height = h + 'px';
-      win.style.left = Math.round((sRect.width - w) / 2) + 'px';
-      win.style.top = Math.max(16, Math.round((sRect.height - h) / 2 - 20)) + 'px';
+      win.style.left = Math.round((W - w) / 2) + 'px';
+      win.style.top = Math.max(12, Math.round((H - WIN_DOCK - h) / 2)) + 'px';
     }
+    clampWindow(win);
     if (!win.classList.contains('open')) {
       win.classList.add('open');
     }
@@ -3438,7 +3475,7 @@ boot();
   let bMaxOrig = null;
   function toggleMaxBrowser() {
     const surface = win.offsetParent || win.parentElement;
-    const sRect = surface.getBoundingClientRect();
+    const sRect = surfaceBox(surface);
     if (!bMaxOrig) {
       bMaxOrig = {
         left: win.style.left, top: win.style.top,
@@ -3447,7 +3484,7 @@ boot();
       win.style.left = '10px';
       win.style.top = '10px';
       win.style.width = (sRect.width - 20) + 'px';
-      win.style.height = (sRect.height - 100) + 'px';
+      win.style.height = Math.max(200, sRect.height - 100) + 'px';
     } else {
       win.style.left = bMaxOrig.left; win.style.top = bMaxOrig.top;
       win.style.width = bMaxOrig.width; win.style.height = bMaxOrig.height;
@@ -4050,7 +4087,76 @@ boot();
     });
   });
   const end = () => { start = null; if (box) { box.remove(); box = null; } };
-  surface.addEventListener('pointerup', end);
+  // A plain click (no selection box drawn) on the wallpaper toggles Show Desktop
+  surface.addEventListener('pointerup', () => {
+    if (start && !box && typeof window.vpvToggleShowDesktop === 'function') window.vpvToggleShowDesktop();
+    end();
+  });
   surface.addEventListener('pointercancel', end);
   surface.addEventListener('lostpointercapture', end);
+})();
+
+// ============================================================
+// SHOW DESKTOP — as in macOS Sonoma: with windows open the widgets sit back, faded and
+// monochrome; click the wallpaper and every window slides off the nearest edge while the
+// widgets come forward in full colour. Click the wallpaper again (or open anything) to return.
+// ============================================================
+(function setupShowDesktop() {
+  const surface = document.getElementById('desktopSurface');
+  const widgets = document.getElementById('deskWidgets');
+  if (!surface) return;
+  let showing = false;
+  const visibleWindows = () => [...surface.querySelectorAll('.window.open, .browser-window.open')]
+    .filter(el => !el.classList.contains('minimized') && !el.classList.contains('closing'));
+
+  function flyOff(el) {
+    const W = surface.clientWidth, H = surface.clientHeight;
+    const L = el.offsetLeft, T = el.offsetTop, w = el.offsetWidth, h = el.offsetHeight;
+    // As in macOS, windows slide to the nearer side edge and leave a thin sliver showing
+    const SLIVER = Math.max(5, Math.round(W * 0.006));
+    const x = (L + w / 2 >= W / 2) ? W - L - SLIVER : -(L + w - SLIVER);
+    el.style.setProperty('--fly-x', x + 'px');
+    el.style.setProperty('--fly-y', '0px');
+    el.classList.add('flown');
+  }
+  function sync() {
+    if (showing && !visibleWindows().length) showing = false;
+    if (widgets) widgets.classList.toggle('wg-muted', visibleWindows().length > 0 && !showing);
+  }
+  function enter() {
+    const wins = visibleWindows();
+    if (!wins.length) return;
+    showing = true;
+    wins.forEach(flyOff);
+    sync();
+  }
+  function exit() {
+    showing = false;
+    surface.querySelectorAll('.flown').forEach(el => el.classList.remove('flown'));
+    sync();
+  }
+  window.vpvToggleShowDesktop = () => {
+    // Not while the scroll intro is still zooming in
+    const ph = window.vpvIntro && window.vpvIntro.phase;
+    if (ph === 'intro' || ph === 'hold') return;
+    showing ? exit() : enter();
+  };
+  window.vpvShowingDesktop = () => showing;
+  // Clicking a window's sliver at the edge brings everything back (and does nothing else)
+  surface.addEventListener('pointerdown', (e) => {
+    if (!showing || !e.target.closest('.flown')) return;
+    e.preventDefault(); e.stopPropagation();
+    exit();
+  }, true);
+  // Opening any app or link brings everything back
+  document.addEventListener('click', (e) => {
+    if (showing && e.target.closest('.dock-icon, .menubar, .spotlight, [data-nav-url], [data-open-url], [data-brand-url], [data-bookmark], .browser-restore-pill')) setTimeout(exit, 0);
+  }, true);
+  // Track windows opening, closing and minimising: a window that appears while the desktop
+  // is showing brings the rest back, and the widgets' muted state follows what is on screen
+  new MutationObserver(() => {
+    if (showing && visibleWindows().some(el => !el.classList.contains('flown'))) exit();
+    else sync();
+  }).observe(surface, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  sync();
 })();
