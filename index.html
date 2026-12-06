@@ -615,7 +615,8 @@ input, textarea { user-select: text; }
 .wg-clock-sub { font-size: 10px; font-weight: 600; line-height: 1.3; color: rgba(255,255,255,0.6); white-space: nowrap; }
 /* To Do List */
 .wg-todo { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; cursor: pointer; }
-.wg-todo:hover { background: rgba(134, 134, 144, 0.42); }
+/* Every widget brightens under the pointer (the to-do's highlight, shared) */
+.wg:hover { background: rgba(134, 134, 144, 0.42); }
 .wg-todo:focus-visible { outline: 2px solid rgba(255,255,255,0.8); outline-offset: 2px; }
 .wg-todo-list { display: flex; flex-direction: column; justify-content: space-between; }
 .wg-todo-icon { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.2); display: grid; place-items: center; }
