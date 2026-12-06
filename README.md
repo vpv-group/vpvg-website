@@ -116,4 +116,6 @@ proportions, with a black border and the lid's bottom bar drawn under it.
 ## Laptop windows
 
 - App windows and the browser size themselves from the laptop screen's layout size, so they always open inside the screen, even mid-intro when the laptop is zoomed in. If the screen shrinks they shrink and move back inside it.
+- Full screen: the green button fills the whole laptop screen, over the menu bar and Dock, and shows a "press Esc" notice. Press Esc, or move the pointer to the top edge to slide the menu bar and toolbar down and click green again, to leave full screen.
+- The browser follows real Chrome's dark theme: the + button sits after the last tab, the address bar shows a short address ("vpvg.com") until it is clicked, and bookmarks are in the ⋮ menu.
 - Show Desktop: click an empty spot on the wallpaper and every open window slides to the nearer side edge, leaving a thin grey sliver, while the widgets come forward in full colour. Whenever windows are on screen the widgets are faded and monochrome, as in macOS. Click the wallpaper or a sliver again, or open anything, to bring the windows back.

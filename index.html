@@ -772,6 +772,36 @@ input, textarea { user-select: text; }
   transform: scale(0.1);
   pointer-events: none;
 }
+/* Full screen (green button): the window fills the laptop screen over the menu bar and Dock */
+.screen.has-fs .desktop-surface { overflow: visible; }
+.window.is-fs, .browser-window.is-fs { z-index: 9100 !important; border-radius: 0; box-shadow: none; min-width: 0; min-height: 0; }
+.is-fs .resize-handle { display: none; }
+.fs-anim { transition: left 0.45s var(--ease-emphasized), top 0.45s var(--ease-emphasized), width 0.45s var(--ease-emphasized), height 0.45s var(--ease-emphasized), border-radius 0.45s ease, opacity 0.35s ease, transform 0.45s ease !important; }
+/* In full screen the title bar / toolbar overlays the page and stays tucked away until revealed */
+.window.is-fs > .titlebar, .browser-window.is-fs > .browser-chrome {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 30; cursor: default;
+  transform: translateY(-100%); transition: transform 0.25s var(--ease-smooth);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.35);
+}
+.window.is-fs.fs-reveal > .titlebar, .browser-window.is-fs.fs-reveal > .browser-chrome { transform: translateY(var(--fs-mb, 24px)); }
+.window.is-fs > .window-content { margin-top: 0; }
+/* The menu bar slides down over the full-screen window, as in macOS */
+.screen.has-fs .menubar { z-index: 9200; transform: translateY(-100%); transition: transform 0.25s var(--ease-smooth); }
+.screen.has-fs.fs-reveal .menubar { transform: none; }
+.fs-hot { display: none; position: absolute; left: 0; right: 0; top: 0; height: 8px; z-index: 9150; }
+.screen.has-fs .fs-hot { display: block; }
+.screen.has-fs.fs-reveal .fs-hot { height: auto; bottom: 0; }
+/* Chrome's own full-screen notice */
+.fs-toast {
+  position: absolute; top: 18px; left: 50%; z-index: 9300;
+  transform: translate(-50%, -8px); opacity: 0; pointer-events: none;
+  background: rgba(32, 33, 36, 0.96); color: #e8eaed; border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px; padding: 9px 16px; font: 500 13px/20px system-ui, -apple-system, sans-serif;
+  white-space: nowrap; box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.fs-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.fs-toast kbd { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid rgba(255,255,255,0.7); border-radius: 4px; font: inherit; font-size: 12px; line-height: 18px; }
 /* Show Desktop: windows slide to the nearer side edge, leaving a sliver (offsets set by script) */
 .window.flown *, .browser-window.flown * { pointer-events: none !important; }
 .window.open.flown, .browser-window.open.flown {
@@ -1250,7 +1280,7 @@ input, textarea { user-select: text; }
   grid-template-columns: repeat(auto-fit, 110px);
   gap: 40px 30px;
   justify-content: center;
-  max-width: 820px;
+  max-width: min(820px, 100%);
 }
 .launchpad-app {
   display: flex;
@@ -1307,9 +1337,9 @@ input, textarea { user-select: text; }
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: none;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: 15%;
+  padding: 16px;
   z-index: 9600;
   opacity: 0;
   transition: opacity 0.2s var(--ease-smooth);
@@ -1317,6 +1347,9 @@ input, textarea { user-select: text; }
 .spotlight-overlay.open { display: flex; opacity: 1; }
 .spotlight {
   width: min(560px, 90%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
   background: var(--mat-opaque);
   backdrop-filter: blur(40px) saturate(1.8);
   -webkit-backdrop-filter: blur(40px) saturate(1.8);
@@ -1340,7 +1373,10 @@ input, textarea { user-select: text; }
 }
 .spotlight-input::placeholder { color: var(--text-tertiary); }
 .spotlight-results {
-  max-height: 340px;
+  /* A fixed height keeps the centred box still while results filter; it shrinks on short screens */
+  height: 340px;
+  min-height: 0;
+  flex: 0 1 auto;
   overflow-y: auto;
   border-top: 0.5px solid var(--separator);
 }
@@ -2625,10 +2661,10 @@ a.site-dropdown-item { text-decoration: none; }
 @keyframes brpIn { from { opacity: 0; transform: translateY(14px) scale(0.85); } to { opacity: 1; transform: translateY(0) scale(1); } }
 /* Chrome header: tab strip + URL bar */
 .browser-chrome {
-  background: #292a2d;
+  background: #1f1f1f;
   padding: 6px 8px 0 8px;
   flex-shrink: 0;
-  color: #e8eaed;
+  color: #e3e3e3;
   font-family: 'Roboto', 'Google Sans', system-ui, sans-serif;
   font-size: 13px;
 }
@@ -2636,9 +2672,10 @@ a.site-dropdown-item { text-decoration: none; }
 .browser-tabs-container {
   display: flex;
   gap: 2px;
-  flex: 1;
+  flex: 0 1 auto;   /* the + button follows the last tab, as in Chrome */
   overflow-x: auto;
   min-width: 0;
+  padding: 0 10px;
   scrollbar-width: none;
 }
 .browser-tabs-container::-webkit-scrollbar { display: none; }
@@ -2678,10 +2715,10 @@ a.site-dropdown-item { text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #292a2d;
-  color: #9aa0a6;
-  padding: 7px 14px 6px;
-  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #c7c7c7;
+  padding: 7px 12px 7px 14px;
+  border-radius: 10px 10px 0 0;
   font-size: 12px;
   max-width: 220px;
   min-width: 140px;
@@ -2690,8 +2727,12 @@ a.site-dropdown-item { text-decoration: none; }
   user-select: none;
   flex-shrink: 0;
 }
-.browser-tab:hover { background: #313235; color: #e8eaed; }
-.browser-tab.active { background: #35363a; color: #e8eaed; }
+.browser-tab:hover { background: #2b2b2b; color: #e3e3e3; }
+.browser-tab.active { background: #3d3d3d; color: #e3e3e3; }
+/* Chrome's active tab flares into the toolbar with curved feet */
+.browser-tab.active::before, .browser-tab.active::after { content: ''; position: absolute; bottom: 0; width: 10px; height: 10px; pointer-events: none; }
+.browser-tab.active::before { left: -10px; background: radial-gradient(circle at 0 0, transparent 9.5px, #3d3d3d 10px); }
+.browser-tab.active::after { right: -10px; background: radial-gradient(circle at 100% 0, transparent 9.5px, #3d3d3d 10px); }
 .browser-tab .tab-favicon {
   width: 16px;
   height: 16px;
@@ -2736,8 +2777,9 @@ a.site-dropdown-item { text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 8px 8px;
-  background: #35363a;
+  padding: 6px 8px 7px;
+  margin: 0 -8px;   /* full width under the tab strip, as in Chrome */
+  background: #3d3d3d;
 }
 .browser-tool-btn {
   width: 28px; height: 28px;
@@ -2760,9 +2802,9 @@ a.site-dropdown-item { text-decoration: none; }
 .browser-url-bar {
   flex: 1;
   margin: 0 6px;
-  background: #202124;
+  background: #282828;
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 4px 14px 4px 4px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2771,8 +2813,10 @@ a.site-dropdown-item { text-decoration: none; }
   min-width: 0;
   border: 1px solid transparent;
 }
-.browser-url-bar svg { width: 14px; height: 14px; color: #9aa0a6; flex-shrink: 0; fill: currentColor; }
-.browser-url-bar.is-empty svg { visibility: hidden; }
+.browser-site-info { width: 24px; height: 24px; border-radius: 50%; background: #3d3d3d; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.browser-site-info svg { width: 14px; height: 14px; fill: none; stroke: #c7c7c7; stroke-width: 2; stroke-linecap: round; }
+.browser-url-bar.is-empty .browser-site-info { visibility: hidden; }
+.browser-tool-btn svg.kebab { fill: currentColor; stroke: none; }
 .browser-url-bar input {
   flex: 1;
   background: transparent;
@@ -3941,11 +3985,11 @@ a.site-dropdown-item { text-decoration: none; }
                   <svg viewBox="0 0 24 24"><path d="M3 12 A9 9 0 1 1 12 21"/><path d="M3 4 L3 12 L11 12"/></svg>
                 </button>
                 <div class="browser-url-bar">
-                  <svg viewBox="0 0 16 16"><path d="M12 7V5A4 4 0 0 0 4 5V7H3V14H13V7ZM6 5A2 2 0 0 1 10 5V7H6Z"/></svg>
-                  <input type="text" id="browserUrl" readonly value="">
+                  <span class="browser-site-info" title="View site information" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.4"/><path d="M13 8h7"/><circle cx="16" cy="16" r="2.4"/><path d="M4 16h7"/></svg></span>
+                  <input type="text" id="browserUrl" readonly value="" aria-label="Address">
                 </div>
-                <button class="browser-tool-btn" id="browserBookmarks" title="Bookmarks" aria-label="Bookmarks" aria-haspopup="menu" aria-expanded="false">
-                  <svg viewBox="0 0 24 24"><path d="M6 3 L18 3 L18 21 L12 17 L6 21 Z"/></svg>
+                <button class="browser-tool-btn" id="browserBookmarks" title="Customize and control" aria-label="Menu: bookmarks" aria-haspopup="menu" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" class="kebab"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
                 </button>
               </div>
             </div>
@@ -4298,7 +4342,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=d79ec90eba';
+    s.src = '/app.js?v=bc2f2f556a';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

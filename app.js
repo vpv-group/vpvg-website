@@ -1328,7 +1328,7 @@ function surfaceBox(surface) {
 const WIN_MARGIN = 10, WIN_DOCK = 80;
 // Keep a window wholly inside the surface: shrink it if it is too big, then nudge it in.
 function clampWindow(el) {
-  if (!el || !el.style.width) return;
+  if (!el || !el.style.width || el.classList.contains('is-fs')) return;
   const surface = el.offsetParent || el.parentElement;
   if (!surface) return;
   const W = surface.clientWidth, H = surface.clientHeight;
@@ -1343,6 +1343,103 @@ function clampWindow(el) {
   el.style.left = x + 'px'; el.style.top = y + 'px';
   if (el._winObj) { el._winObj.posX = x; el._winObj.posY = y; }
 }
+// ============================================================
+// FULL SCREEN — the green button works as on a Mac: the window grows to fill the whole laptop
+// screen (over the menu bar and Dock) and its title bar / toolbar hides. Press Esc, or move the
+// pointer to the top edge to slide the menu bar and toolbar back down and click green again.
+// ============================================================
+const fullScreen = (() => {
+  const screen = document.querySelector('.screen');
+  const menubar = screen && screen.querySelector('.menubar');
+  let cur = null, saved = null, toast = null, toastTimer = 0, animTimer = 0;
+  const KEYS = ['left', 'top', 'width', 'height', 'maxWidth', 'maxHeight'];
+  const mbH = () => (menubar ? menubar.offsetHeight : 0);
+  const bar = (el) => el.querySelector(':scope > .browser-chrome, :scope > .titlebar');
+  function fit(el) {
+    Object.assign(el.style, { left: '0px', top: -mbH() + 'px', width: screen.clientWidth + 'px', height: screen.clientHeight + 'px', maxWidth: 'none', maxHeight: 'none' });
+    if (el._winObj) { el._winObj.posX = 0; el._winObj.posY = -mbH(); }
+  }
+  function animate(el) {
+    el.classList.add('fs-anim');
+    clearTimeout(animTimer);
+    animTimer = setTimeout(() => el.classList.remove('fs-anim'), 520);
+  }
+  function showToast() {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'fs-toast';
+      toast.setAttribute('role', 'status');
+      toast.innerHTML = 'To exit full screen, press <kbd>Esc</kbd>';
+      screen.appendChild(toast);
+    }
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  function setReveal(on) {
+    if (!cur) on = false;
+    screen.classList.toggle('fs-reveal', on);
+    if (cur) cur.classList.toggle('fs-reveal', on);
+    const hot = screen.querySelector('.fs-hot');
+    if (hot) hot.style.top = on ? (mbH() + (bar(cur) ? bar(cur).offsetHeight : 40) + 12) + 'px' : '';
+  }
+  function enter(el) {
+    if (!screen || cur === el) return;
+    if (cur) exit(true);
+    saved = {};
+    KEYS.forEach(k => { saved[k] = el.style[k]; });
+    screen.style.setProperty('--fs-mb', mbH() + 'px');
+    animate(el);
+    cur = el;
+    el.classList.add('is-fs');
+    screen.classList.add('has-fs');
+    fit(el);
+    showToast();
+  }
+  function exit(instant) {
+    if (!cur) return;
+    const el = cur;
+    cur = null;
+    setReveal(false);
+    if (!instant) animate(el);
+    el.classList.remove('is-fs', 'fs-reveal');
+    screen.classList.remove('has-fs');
+    Object.assign(el.style, saved || {});
+    if (el._winObj) { el._winObj.posX = parseFloat(el.style.left) || 0; el._winObj.posY = parseFloat(el.style.top) || 0; }
+    clampWindow(el);
+    if (toast) toast.classList.remove('show');
+  }
+  if (screen) {
+    // Top edge reveals the menu bar and toolbar. The page in a full-screen browser is an iframe that
+    // swallows pointer events, so a thin strip along the top edge catches the pointer instead.
+    const hot = document.createElement('div');
+    hot.className = 'fs-hot';
+    hot.setAttribute('aria-hidden', 'true');
+    screen.appendChild(hot);
+    // Once revealed it turns into a catcher over everything below the bars: moving down into
+    // the page hides them again
+    hot.addEventListener('pointerenter', () => setReveal(!screen.classList.contains('fs-reveal')));
+    screen.addEventListener('pointerleave', () => setReveal(false));
+    new ResizeObserver(() => { if (cur) fit(cur); }).observe(screen);
+    // Esc leaves full screen first (before it would close the window); open menus and overlays close first
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !cur) return;
+      if (document.querySelector('.spotlight-overlay.open, #launchpad.open, #missionControl.open, #ccPanel.open, .browser-bookmarks.open, .tour-overlay.active')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      exit();
+    }, true);
+  }
+  return {
+    toggle(el) { cur === el ? exit() : enter(el); },
+    exit,
+    release(el) { if (cur === el) exit(true); },
+    is(el) { return cur === el; },
+    get active() { return cur; }
+  };
+})();
+window.vpvExitFullScreen = () => fullScreen.exit(true);
+
 (function keepWindowsOnScreen() {
   const surface = document.getElementById('desktopSurface');
   if (!surface || typeof ResizeObserver === 'undefined') return;
@@ -1537,13 +1634,13 @@ class AppWindow {
     this.el.addEventListener('mousedown', () => windowManager.focus(this));
     this.el.querySelector('[data-action="close"]').addEventListener('click', (e) => { e.stopPropagation(); this.close(); });
     this.el.querySelector('[data-action="min"]').addEventListener('click', (e) => { e.stopPropagation(); this.minimize(); });
-    this.el.querySelector('[data-action="max"]').addEventListener('click', (e) => { e.stopPropagation(); this.toggleMax(); });
+    this.el.querySelector('[data-action="max"]').addEventListener('click', (e) => { e.stopPropagation(); fullScreen.toggle(this.el); });
   }
   setupDrag() {
     const titlebar = this.el.querySelector('.titlebar');
     let dragStart = null;
     titlebar.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.traffic-light')) return;
+      if (e.target.closest('.traffic-light') || fullScreen.is(this.el)) return;
       dragStart = { x: e.clientX - this.posX, y: e.clientY - this.posY };
       titlebar.classList.add('dragging');
       windowManager.focus(this);
@@ -1630,6 +1727,7 @@ class AppWindow {
     });
   }
   close() {
+    fullScreen.release(this.el);
     // Set transform origin back to icon
     const iconRect = this.iconEl.getBoundingClientRect();
     const sRect = surfaceBox(document.getElementById('desktopSurface'));
@@ -1642,6 +1740,7 @@ class AppWindow {
   }
   minimize() {
     if (this.minimized) return;
+    fullScreen.release(this.el);
     // Animate down to dock icon (genie-like)
     const iconRect = this.iconEl.getBoundingClientRect();
     const sRect = surfaceBox(document.getElementById('desktopSurface'));
@@ -2580,10 +2679,14 @@ function showTourStep() {
   const tooltip = document.getElementById('tourTooltip');
   const L = (rect.left - sRect.left) * k, T = (rect.top - sRect.top) * k, R = (rect.right - sRect.left) * k, B = (rect.bottom - sRect.top) * k;
   const pad = step.pad || 4;   // the dock's glass rim reaches past its box
-  highlight.style.left = (L - pad) + 'px';
-  highlight.style.top = (T - pad) + 'px';
-  highlight.style.width = (R - L + 2 * pad) + 'px';
-  highlight.style.height = (B - T + 2 * pad) + 'px';
+  // Kept on the screen: a target at the very edge (the Spotlight icon in the menu bar) is not clipped
+  const SW = tourScreen.clientWidth, SH = tourScreen.clientHeight;
+  const hL = Math.max(1, L - pad), hT = Math.max(1, T - pad);
+  const hR = Math.min(SW - 1, R + pad), hB = Math.min(SH - 1, B + pad);
+  highlight.style.left = hL + 'px';
+  highlight.style.top = hT + 'px';
+  highlight.style.width = (hR - hL) + 'px';
+  highlight.style.height = (hB - hT) + 'px';
   const last = tourIdx === tourSteps.length - 1;
   tooltip.innerHTML = `
     <h3>${step.title}</h3>
@@ -2987,6 +3090,7 @@ boot();
   const brandMeta = {
     'future.dev':          { title: 'Future.dev' },
     'meetdream.com':       { title: 'Meet Dream' },
+    'roofcloud.io':        { title: 'RoofCloud' },
     'shoutem.com':         { title: 'Shoutem — No-code app maker' },
     'vyten.com':           { title: 'Vyten — No-code app builder' },
     'councils.forbes.com': { title: 'Forbes Councils · Vincent Phamvan' },
@@ -3051,6 +3155,9 @@ boot();
   const lastKnownUrl = (t) => { for (let i = t.index; i >= 0; i--) if (t.entries[i].url) return t.entries[i].url; return ''; };
   const tabHost = (t) => { const u = lastKnownUrl(t); return u === NEWTAB ? '' : hostFromUrl(u); };
   const tabTitle = (t) => entry(t).url === NEWTAB ? 'New Tab' : (entry(t).title || brandTitleFor(tabHost(t)));
+  const simpleAddress = (u) => (u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
+  urlInput.addEventListener('focus', () => { urlInput.value = urlInput.dataset.full || ''; urlInput.select(); });
+  urlInput.addEventListener('blur', () => { urlInput.value = simpleAddress(urlInput.dataset.full); });
   function addressFor(t) {
     const e = entry(t);
     if (e.url) return e.url === NEWTAB ? '' : e.url;
@@ -3060,8 +3167,11 @@ boot();
   const canFwd  = (t) => !!t && t.index < t.entries.length - 1 && (t.fwd > 0 || !!t.entries[t.index + 1].url);
   function syncToolbar() {
     const t = active();
-    urlInput.value = t ? addressFor(t) : '';
-    urlBar.classList.toggle('is-empty', !urlInput.value);   // no lock icon on the New Tab page
+    // Chrome shows a simplified address ("vpvg.com") and the full URL once the bar is focused
+    urlInput.dataset.full = t ? addressFor(t) : '';
+    urlInput.value = document.activeElement === urlInput ? urlInput.dataset.full : simpleAddress(urlInput.dataset.full);
+    urlInput.title = urlInput.dataset.full;
+    urlBar.classList.toggle('is-empty', !urlInput.dataset.full);   // no site-info chip on the New Tab page
     [[backBtn, canBack(t)], [fwdBtn, canFwd(t)]].forEach(([b, on]) => { b.disabled = !on; b.classList.toggle('disabled', !on); });
   }
 
@@ -3452,6 +3562,7 @@ boot();
   }
 
   function closeBrowser() {
+    fullScreen.release(win);
     win.classList.remove('open');
     win.classList.remove('minimized');
     setBookmarksOpen(false);
@@ -3497,6 +3608,7 @@ boot();
   }
   function minimizeBrowser() {
     if (!win.classList.contains('open')) return;
+    fullScreen.release(win);
     win.classList.add('minimized');
     restorePill.classList.add('show');
   }
@@ -3507,7 +3619,7 @@ boot();
   }
   closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeBrowser(); });
   minBtn.addEventListener('click',   (e) => { e.stopPropagation(); minimizeBrowser(); });
-  maxBtn.addEventListener('click',   (e) => { e.stopPropagation(); toggleMaxBrowser(); });
+  maxBtn.addEventListener('click',   (e) => { e.stopPropagation(); setBookmarksOpen(false); fullScreen.toggle(win); });
   restorePill.addEventListener('click', restoreBrowser);
   backBtn.addEventListener('click', goBack);
   fwdBtn.addEventListener('click', goForward);
@@ -3525,7 +3637,7 @@ boot();
   // ----- Drag via the Chrome header -----
   let drag = null;
   chromeEl.addEventListener('mousedown', (e) => {
-    if (e.target.closest('button, input, .tab-close, .browser-tab, .browser-new-tab, .tl, .resize-handle')) return;
+    if (e.target.closest('button, input, .tab-close, .browser-tab, .browser-new-tab, .tl, .resize-handle') || fullScreen.is(win)) return;
     const surface = win.offsetParent || win.parentElement;
     const sRect = surface.getBoundingClientRect();
     const r = win.getBoundingClientRect();
@@ -4130,6 +4242,7 @@ boot();
   function enter() {
     const wins = visibleWindows();
     if (!wins.length) return;
+    fullScreen.exit(true);
     showing = true;
     wins.forEach(flyOff);
     sync();
