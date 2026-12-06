@@ -2740,8 +2740,8 @@ function endTour() {
 // laptop, or opening an app ends it for the rest of the visit.
 let scrollTourOff = false;
 function laptopBusy() {
-  const bw = document.getElementById('browserWindow');
-  return windowManager.windows.length > 0 || (bw && bw.classList.contains('open') && !bw.classList.contains('minimized'));
+  const showing = (el) => el && el.classList.contains('open') && !el.classList.contains('minimized');
+  return windowManager.windows.length > 0 || showing(document.getElementById('browserWindow')) || showing(document.getElementById('substackWindow'));
 }
 function syncScrollTour() {
   const s = window.vpvIntro;
@@ -3253,6 +3253,7 @@ boot();
   iframe.src = GUARD;
   // Substack post pages refuse to load in frames, but each has an embeddable card at /embed/p/…
   // (cover, title, subtitle, Read on Substack). The tab keeps the post's real address.
+  const isSubstackUrl = (url) => /^https:\/\/vpvg\.substack\.com(\/|$)/.test(url || '');
   const frameSrc = (url) => url.replace(/^https:\/\/vpvg\.substack\.com\/p\/([\w-]+)\/?$/, 'https://vpvg.substack.com/embed/p/$1');
   function frameGo(url, t, blank) {
     ourLoad = { t, url, blank: !!blank };
@@ -3459,6 +3460,7 @@ boot();
   }
   // Open a page in the active tab, as a new history entry (bookmarks, the New Tab page)
   function navigate(url) {
+    if (isSubstackUrl(url)) { openSubstack(url); return; }
     const t = active();
     if (!t) { openUrl(url); return; }
     t.entries.length = t.index + 1;
@@ -3482,6 +3484,8 @@ boot();
   }
 
   function openUrl(url, hostHint) {
+    // Substack always gets its own window, sized to its embed (see substackWindow below)
+    if (isSubstackUrl(url)) { openSubstack(url); return; }
     // Dedupe by the full URL (not just host) so a chip pointing to a
     // different page on the same site opens in a NEW tab alongside the
     // original, instead of switching to it.
@@ -3814,6 +3818,169 @@ boot();
   };
   syncSubstackEmbeds();
   new MutationObserver(syncSubstackEmbeds).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ----- Substack window -----
+  // Substack opens in a browser window of its own, so it can be its own size: a post shows
+  // Substack's post card at its native 550px width (cover, title, Read on Substack), and the
+  // subscribe page shows the 480x320 signup embed. The main browser keeps its size for other sites.
+  const SUBSTACK_POST = { w: 550 + 24, h: 622 + 24 };   // Substack's post card at 550px (626 tall, less its clipped border) plus the page's padding
+  const SUBSTACK_SIGNUP = { w: 560, h: 380 };   // 480x320 signup embed plus the page's padding
+  const sw = document.createElement('div');
+  sw.className = 'browser-window substack-window';
+  sw.id = 'substackWindow';
+  sw.innerHTML = `
+    <div class="browser-chrome">
+      <div class="browser-tab-strip">
+        <div class="browser-traffic">
+          <span class="tl close" title="Close"></span><span class="tl min" title="Minimize"></span><span class="tl max" title="Full screen"></span>
+        </div>
+        <div class="browser-tabs-container"><div class="browser-tab active"><img class="tab-favicon" src="" alt=""><div class="tab-title"></div><div class="tab-close" title="Close tab">✕</div></div></div>
+      </div>
+      <div class="browser-toolbar">
+        <button class="browser-tool-btn disabled" title="Back" aria-label="Back" disabled><svg viewBox="0 0 24 24"><path d="M15 18 L9 12 L15 6"/></svg></button>
+        <button class="browser-tool-btn disabled" title="Forward" aria-label="Forward" disabled><svg viewBox="0 0 24 24"><path d="M9 6 L15 12 L9 18"/></svg></button>
+        <button class="browser-tool-btn sw-reload" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24"><path d="M3 12 A9 9 0 1 1 12 21"/><path d="M3 4 L3 12 L11 12"/></svg></button>
+        <div class="browser-url-bar">
+          <span class="browser-site-info" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.4"/><path d="M13 8h7"/><circle cx="16" cy="16" r="2.4"/><path d="M4 16h7"/></svg></span>
+          <input type="text" readonly value="" aria-label="Address">
+        </div>
+      </div>
+    </div>
+    <div class="browser-content">
+      <div class="substack-post-page"><div class="substack-card">
+        <iframe class="substack-frame" title="Substack post" scrolling="no" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+      </div></div>
+      <div class="browser-embed-page">
+        <div class="browser-embed">
+          <iframe data-substack width="480" height="320" style="border: 0; background: transparent" frameborder="0" scrolling="no" title="Subscribe to Vincent's Substack"></iframe>
+        </div>
+      </div>
+    </div>
+    ${['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map(d => `<div class="resize-handle resize-${d}" data-resize="${d}"></div>`).join('')}`;
+  win.after(sw);
+  // Same fallback card as the main browser's signup page, for when Substack can't be framed
+  const fallback = embedBox && embedBox.querySelector('.browser-embed-fallback');
+  if (fallback) sw.querySelector('.browser-embed').appendChild(fallback.cloneNode(true));
+  syncSubstackEmbeds();
+  const swPill = restorePill.cloneNode(true);
+  swPill.id = 'substackRestorePill';
+  swPill.classList.add('substack-restore-pill');
+  swPill.title = 'Restore Substack';
+  swPill.querySelector('.brp-label').textContent = 'Substack';
+  swPill.querySelector('.brp-icon').innerHTML = `<img src="${faviconSrcFor('vpvg.substack.com')}" alt="" width="14" height="14" style="border-radius:3px">`;
+  restorePill.after(swPill);
+
+  const swChrome = sw.querySelector('.browser-chrome');
+  const swPost = sw.querySelector('.substack-frame');
+  const swPostPage = sw.querySelector('.substack-post-page');
+  // Substack's post card is always white with a grey 1px border and rounded corners, inside a white
+  // page. The card box clips that border and the page's white corners away, so the card sits on the
+  // window's own background (dark or light). The embed posts its height, which the clip follows.
+  window.addEventListener('message', (e) => {
+    if (e.source !== swPost.contentWindow || !e.data || typeof e.data.iframeHeight !== 'number' || !swPost.offsetWidth) return;   // hidden: it measures 0 wide
+    sw.style.setProperty('--card-h', Math.max(100, e.data.iframeHeight - 4) + 'px');
+  });
+  const swSignupPage = sw.querySelector('.browser-embed-page');
+  const swSignup = swSignupPage.querySelector('iframe');
+  const swUrl = sw.querySelector('input');
+  let swKind = null, swAddr = '';
+  const swFront = () => { if (typeof windowManager !== 'undefined') sw.style.zIndex = ++windowManager.topZ; };
+  function swFit(kind) {
+    const surface = sw.offsetParent || sw.parentElement;
+    const W = surface.clientWidth, H = surface.clientHeight;
+    const size = kind === 'post' ? SUBSTACK_POST : SUBSTACK_SIGNUP;
+    const chromeH = swChrome.offsetHeight || 80;
+    const w = Math.min(size.w, W - 2 * WIN_MARGIN);
+    const h = Math.min(size.h + chromeH, H - WIN_DOCK - 24);
+    sw.style.width = w + 'px';
+    sw.style.height = h + 'px';
+    sw.style.left = Math.round((W - w) / 2) + 'px';
+    sw.style.top = Math.max(12, Math.round((H - WIN_DOCK - h) / 2)) + 'px';
+    clampWindow(sw);
+  }
+  function swLoad(reload) {
+    const post = frameSrc(swAddr);
+    swPostPage.style.display = swKind === 'post' ? '' : 'none';
+    swSignupPage.classList.toggle('show', swKind !== 'post');
+    if (swKind === 'post') {
+      if (reload || swPost.dataset.at !== post) { swPost.dataset.at = post; swPost.src = post; }
+    } else if (!swSignupPage.querySelector('.browser-embed').classList.contains('is-blocked') && (reload || !swSignup.getAttribute('src'))) {
+      swSignup.src = swSignup.dataset.src;
+    }
+  }
+  function openSubstack(url) {
+    const kind = frameSrc(url) !== url ? 'post' : 'signup';
+    const wasShowing = sw.classList.contains('open') && !sw.classList.contains('minimized');
+    if (sw.classList.contains('minimized')) { sw.classList.remove('minimized'); swPill.classList.remove('show'); }
+    if (!sw.classList.contains('open')) sw.classList.add('open');
+    // Sized for what it shows each time it opens; once open, a size the visitor chose is kept
+    // unless the page changes between a post and the signup form
+    if (!wasShowing || kind !== swKind || !sw.style.width) { if (!fullScreen.is(sw)) swFit(kind); }
+    swKind = kind; swAddr = url;
+    const host = hostFromUrl(url);
+    sw.querySelector('.tab-favicon').src = faviconSrcFor(host);
+    sw.querySelector('.tab-title').textContent = kind === 'post' ? (document.querySelector('.wg-news-title')?.textContent.trim() || brandTitleFor(host)) : brandTitleFor(host);
+    swUrl.dataset.full = url;
+    swUrl.value = document.activeElement === swUrl ? url : simpleAddress(url);
+    swLoad(false);
+    swFront();
+    window.scrollTo({ top: laptopTop(), behavior: 'smooth' });
+  }
+  function closeSubstack() {
+    fullScreen.release(sw);
+    sw.classList.remove('open', 'minimized');
+    swPill.classList.remove('show');
+  }
+  swUrl.addEventListener('focus', () => { swUrl.value = swUrl.dataset.full || ''; swUrl.select(); });
+  swUrl.addEventListener('blur', () => { swUrl.value = simpleAddress(swUrl.dataset.full); });
+  sw.querySelector('.tl.close').addEventListener('click', (e) => { e.stopPropagation(); closeSubstack(); });
+  sw.querySelector('.tab-close').addEventListener('click', (e) => { e.stopPropagation(); closeSubstack(); });
+  sw.querySelector('.tl.min').addEventListener('click', (e) => {
+    e.stopPropagation(); fullScreen.release(sw); sw.classList.add('minimized'); swPill.classList.add('show');
+  });
+  sw.querySelector('.tl.max').addEventListener('click', (e) => { e.stopPropagation(); fullScreen.toggle(sw); });
+  sw.querySelector('.sw-reload').addEventListener('click', () => swLoad(true));
+  swPill.addEventListener('click', () => { sw.classList.remove('minimized'); swPill.classList.remove('show'); swFront(); });
+  sw.addEventListener('mousedown', swFront);
+  // Drag by the header, resize by the edges (the same rules as the main browser)
+  let swDrag = null, swRs = null;
+  swChrome.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button, input, .tab-close, .tl, .resize-handle') || fullScreen.is(sw)) return;
+    const sR = (sw.offsetParent || sw.parentElement).getBoundingClientRect(), r = sw.getBoundingClientRect();
+    swDrag = { x: e.clientX - (r.left - sR.left), y: e.clientY - (r.top - sR.top) };
+    swChrome.classList.add('dragging'); e.preventDefault();
+  });
+  sw.querySelectorAll('.resize-handle').forEach(hd => hd.addEventListener('mousedown', (e) => {
+    if (fullScreen.is(sw)) return;
+    e.stopPropagation(); e.preventDefault();
+    const sR = (sw.offsetParent || sw.parentElement).getBoundingClientRect(), r = sw.getBoundingClientRect();
+    swRs = { dir: hd.dataset.resize, x: e.clientX, y: e.clientY, w: r.width, h: r.height, l: r.left - sR.left, t: r.top - sR.top, sR };
+    sw.classList.add('resizing'); document.body.style.cursor = getComputedStyle(hd).cursor;
+  }));
+  document.addEventListener('mousemove', (e) => {
+    if (swDrag) {
+      const sR = (sw.offsetParent || sw.parentElement).getBoundingClientRect(), r = sw.getBoundingClientRect();
+      sw.style.left = Math.max(-r.width + 120, Math.min(sR.width - 120, e.clientX - swDrag.x)) + 'px';
+      sw.style.top = Math.max(0, Math.min(sR.height - 60, e.clientY - swDrag.y)) + 'px';
+    }
+    if (swRs) {
+      const MIN_SW = 320, MIN_SH = 260, dx = e.clientX - swRs.x, dy = e.clientY - swRs.y, d = swRs.dir;
+      let W = swRs.w, H = swRs.h, L = swRs.l, T = swRs.t;
+      if (d.includes('e')) W += dx;
+      if (d.includes('s')) H += dy;
+      if (d.includes('w')) { W -= dx; L += dx; }
+      if (d.includes('n')) { H -= dy; T += dy; }
+      if (W < MIN_SW) { if (d.includes('w')) L = swRs.l + swRs.w - MIN_SW; W = MIN_SW; }
+      if (H < MIN_SH) { if (d.includes('n')) T = swRs.t + swRs.h - MIN_SH; H = MIN_SH; }
+      L = Math.max(0, Math.min(swRs.sR.width - W, L));
+      T = Math.max(0, Math.min(swRs.sR.height - H, T));
+      Object.assign(sw.style, { left: L + 'px', top: T + 'px', width: W + 'px', height: H + 'px' });
+    }
+  });
+  document.addEventListener('mouseup', () => {
+    if (swDrag) { swDrag = null; swChrome.classList.remove('dragging'); }
+    if (swRs) { swRs = null; sw.classList.remove('resizing'); document.body.style.cursor = ''; }
+  });
   const newsBox = document.getElementById('newsletterEmbed');
   if (newsBox) {
     const newsFrame = newsBox.querySelector('iframe');

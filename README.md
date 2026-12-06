@@ -116,6 +116,8 @@ proportions, with a black border and the lid's bottom bar drawn under it.
 ## Laptop windows
 
 - **Brand links:** the Brands menu (Future.dev, Meet Dream) and the footer's Brands column open that brand's app on the laptop (a sheet on phones). Apps for brands with a live site have a **Website** button that loads it in the laptop browser. Vyten has no app, so it still opens its page in the browser.
+- **Substack window:** Substack links (the Latest Post widget, Resources → Substack, the browser's Substack bookmark) always open in a browser window of their own, separate from the main browser, so each keeps its own size. A post opens at Substack's post card size (550px wide), clipped so the card sits on the window's dark or light background without Substack's white border. The subscribe page opens at the signup embed's size. Other sites keep the main browser's full size.
+- **Laptop colour:** space black in the dark theme (`laptop-frame.svg`), silver in the light theme (`laptop-frame-light.svg`).
 - **Header over the pinned laptop:** transparent once the laptop has landed, so the backdrop and glow run up behind it; past the laptop it turns solid again with its bottom line.
 
 - App windows and the browser size themselves from the laptop screen's layout size, so they always open inside the screen, even mid-intro when the laptop is zoomed in. If the screen shrinks they shrink and move back inside it.

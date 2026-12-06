@@ -331,6 +331,8 @@ input, textarea { user-select: text; }
        (and the radial spotlight behind it) shows through cleanly. */
     background: url('laptop-frame.svg?v=2') center / 100% 100% no-repeat;  /* vector: sharp at any size */
   }
+  /* Light theme: the silver model (dark theme keeps space black) */
+  [data-theme="light"] .macbook { background-image: url('laptop-frame-light.svg?v=1'); }
   .macbook .mac-body {
     background: transparent !important;
     box-shadow: none !important;
@@ -2690,6 +2692,17 @@ a.site-dropdown-item { text-decoration: none; }
   animation: brpIn 0.3s var(--ease-spring);
 }
 .browser-restore-pill.show { display: inline-flex; }
+/* Substack's own window: smaller than the main browser, page shown at its native size */
+.substack-window { min-width: min(320px, calc(100% - 20px)); min-height: min(260px, calc(100% - 20px)); }
+.substack-window .browser-tabs-container { flex: 0 1 auto; }
+.substack-window .browser-tab { max-width: 240px; }
+.substack-post-page { position: absolute; inset: 0; overflow: auto; padding: 12px; background: #fff; }
+[data-theme="dark"] .substack-post-page { background: #0a0a0a; }
+/* The frame sits 2px up and left of the clip, so the card's 1px border and its 12px rounded corners
+   (and the white page outside them) fall outside the clip's own 12px corners */
+.substack-card { position: relative; max-width: 550px; height: var(--card-h, 622px); margin: 0 auto; border-radius: 12px; overflow: hidden; }
+.substack-frame { position: absolute; left: -2px; top: -2px; width: calc(100% + 4px); height: calc(var(--card-h, 622px) + 4px); border: 0; background: transparent; }
+.substack-restore-pill { left: auto; right: 20px; }
 .browser-restore-pill:hover { background: rgba(48,49,52,0.95); }
 .browser-restore-pill .brp-icon { display: inline-flex; width: 14px; height: 14px; color: #8ab4f8; }
 .browser-restore-pill .brp-icon svg { width: 14px; height: 14px; }
@@ -2704,6 +2717,8 @@ a.site-dropdown-item { text-decoration: none; }
   font-size: 13px;
 }
 .browser-tab-strip { display: flex; align-items: center; gap: 4px; padding-left: 68px; position: relative; min-height: 34px; }
+/* Tabs sit on the toolbar (no gap under them), as in Chrome; the + button stays centred */
+.browser-tab-strip > .browser-tabs-container { align-self: flex-end; }
 .browser-tabs-container {
   display: flex;
   gap: 2px;
@@ -4384,7 +4399,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=c069ccd458';
+    s.src = '/app.js?v=2cc9e8de56';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
