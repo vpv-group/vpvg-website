@@ -1993,7 +1993,7 @@ function renderSpotlightResults(filter = '') {
   const items = [];
   Object.keys(allApps).filter(k => !utilities[k]?.dockOnly).forEach(k => {
     const b = allApps[k];
-    if (!q || b.name.toLowerCase().includes(q) || b.tagline.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q)) {
+    if (!q || b.name.toLowerCase().includes(q) || b.tagline.toLowerCase().includes(q) || (b.desc || '').toLowerCase().includes(q)) {
       items.push({ type: 'app', key: k, name: b.name, sub: b.tagline, gradient: b.gradient, icon: b.icon });
     }
   });
