@@ -566,6 +566,7 @@ input, textarea { user-select: text; }
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .wg.settling { z-index: 4; }
+.wg[hidden] { display: none; }
 /* Where the held widget will land */
 .wg-slot {
   position: absolute;
@@ -635,6 +636,17 @@ input, textarea { user-select: text; }
 .wg-todo-text { margin: 0 0 10px; font-size: 12.5px; font-weight: 500; line-height: 1.32; transition: color 0.15s ease; }
 .wg-todo.done .wg-todo-text { color: rgba(255,255,255,0.6); }
 .wg-todo-qr { display: block; width: 132px; height: 132px; border-radius: 10px; pointer-events: none; }
+/* Latest Post (Apple News' Top Stories layout): heading, source, headline; cover on the right */
+.wg-news { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; align-items: end; cursor: pointer; }
+.wg-news:focus-visible { outline: 2px solid rgba(255,255,255,0.8); outline-offset: 2px; }
+.wg-news-main { align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
+.wg-news-head { font-size: 17px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: rgba(255,255,255,0.62); transition: color 0.2s ease; }
+.wg-news-src { margin-top: 6px; font-size: 9.5px; font-weight: 800; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
+.wg-news-title { margin-top: 3px; font-size: 13.5px; font-weight: 700; line-height: 1.24; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.wg-news-img { width: 112px; height: 104px; object-fit: cover; border-radius: 10px; pointer-events: none; background: rgba(255,255,255,0.12); }
+.wg-news-logo { position: absolute; top: 13px; right: 14px; width: 15px; height: 15px; fill: rgba(255,255,255,0.62); transition: fill 0.2s ease; }
+.desk-widgets.arranging .wg-news-head { color: #ff6719; }
+.desk-widgets.arranging .wg-news-logo { fill: #ff6719; }
 
 
 
@@ -3778,6 +3790,18 @@ a.site-dropdown-item { text-decoration: none; }
                 </div>
               </div>
             </div>
+            <!-- Latest Post (like Apple News' Top Stories): the newest post on Vincent's Substack,
+                 from /posts.json (kept current by .github/workflows/update-posts.yml). Click opens
+                 it in the laptop's browser. Filled in by script. -->
+            <div class="wg wg-news" id="wgNews" role="link" tabindex="0" aria-label="Latest post on Vincent's Substack">
+              <div class="wg-news-main">
+                <div class="wg-news-head">Latest Post</div>
+                <div class="wg-news-src">Vincent's Substack</div>
+                <div class="wg-news-title" id="wgNewsTitle"></div>
+              </div>
+              <img class="wg-news-img" id="wgNewsImg" alt="" draggable="false" decoding="async" hidden>
+              <svg class="wg-news-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 8.24H1.46V5.41h21.08v2.83ZM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46ZM22.54 0H1.46v2.84h21.08V0Z"/></svg>
+            </div>
           </div>
 
           <!-- MISSION CONTROL -->
@@ -4087,7 +4111,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=d368f54af6';
+    s.src = '/app.js?v=03a8222e4b';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

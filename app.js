@@ -2244,14 +2244,36 @@ function toggleTheme() {
   }
   todo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); completeTodo(); } });
 
+  // ----- Latest Post: the newest post on Vincent's Substack (posts.json, refreshed by a scheduled
+  // GitHub Action, since Substack's feed can't be read from the browser). Click opens it in the
+  // laptop's browser.
+  const news = $('wgNews');
+  let newsUrl = 'https://vpvg.substack.com/';
+  function openNews() {
+    if (typeof window.vpvOpenInBrowser === 'function') window.vpvOpenInBrowser(newsUrl, 'vpvg.substack.com');
+  }
+  if (news) {
+    news.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNews(); } });
+    fetch('/posts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+      const p = d && d.latest;
+      if (!p || typeof p.title !== 'string' || !/^https:\/\/vpvg\.substack\.com\/p\/[\w-]+$/.test(p.url || '')) throw 0;
+      newsUrl = p.url;
+      $('wgNewsTitle').textContent = p.title;
+      news.setAttribute('aria-label', 'Latest post on Vincent\'s Substack: ' + p.title);
+      const img = $('wgNewsImg');
+      if (typeof p.image === 'string' && /^\/news-cover\.webp(\?v=\w+)?$/.test(p.image)) { img.src = p.image; img.hidden = false; }
+    }).catch(() => { $('wgNewsTitle').textContent = 'Business, tech, and policy news for service businesses.'; });
+  }
+
   // ----- Layout: macOS-style snap grid, pinned to either edge
   // Widgets snap to an 80px grid (68px cells, 12px gaps) counted from the LEFT edge or from the
   // RIGHT edge of the screen, like macOS. A right-pinned widget stays flush with the right edge
   // whatever the screen width. Each widget keeps its side, column (counted from that side) and row.
   const CELL = 68, GAP = 12, PITCH = CELL + GAP;
-  const SPANS   = { wgDate: [2, 2], wgWeather: [2, 2], wgClocks: [4, 2], wgTodo: [4, 3] };
-  // Default: to-do top-left; weather and date top-right with the world clock under them
-  const DEFAULT = { wgTodo: ['left', 0, 0], wgWeather: ['right', 2, 0], wgDate: ['right', 0, 0], wgClocks: ['right', 0, 2] };
+  const SPANS   = { wgDate: [2, 2], wgWeather: [2, 2], wgClocks: [4, 2], wgTodo: [4, 3], wgNews: [4, 2] };
+  // Default: to-do top-left with the latest post under it; weather and date top-right with the
+  // world clock under them
+  const DEFAULT = { wgTodo: ['left', 0, 0], wgNews: ['left', 0, 3], wgWeather: ['right', 2, 0], wgDate: ['right', 0, 0], wgClocks: ['right', 0, 2] };
   const STACK_W = 4 * PITCH - GAP, NEED_H = 4 * PITCH - GAP;   // one side's widest/tallest default stack
   const DOCK_RESERVE = 88;
   const WIDGET_SIZE = 0.88;   // widgets drawn a little under full size (the QR is enlarged to compensate)
@@ -2281,7 +2303,7 @@ function toggleTheme() {
     Object.assign(it.el.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
   }
   // What a widget must not land on: the given widgets
-  function blockers(others) { return others.map(o => rectOf(o)); }
+  function blockers(others) { return others.filter(o => !o.el.hidden).map(o => rectOf(o)); }
   function fits(it, side, c, r, rects) {
     if (c < 0 || r < 0 || c + it.w > cols || r + it.h > rows) return false;
     const me = rectOf(it, side, c, r);
@@ -2319,9 +2341,11 @@ function toggleTheme() {
     homeless.forEach(it => {
       const cur = rectOf(it);
       const spot = nearestFree(it, cur.x, Math.min(cur.y, px(rows) - GAP - span(it.h)), blockers(placed));
-      if (spot) [it.side, it.c, it.r] = spot;
-      placed.push(it);
+      // A widget with no room left on a small screen is hidden rather than drawn over another
+      it.el.hidden = !spot;
+      if (spot) { [it.side, it.c, it.r] = spot; placed.push(it); }
     });
+    placed.forEach(it => { it.el.hidden = false; });
     items.forEach(place);
     stack.classList.add('is-placed');
   }
@@ -2371,6 +2395,7 @@ function toggleTheme() {
     drag = null;
     if (!moved) {
       if (e.type === 'pointerup' && it.id === 'wgTodo') completeTodo();
+      if (e.type === 'pointerup' && it.id === 'wgNews') openNews();
       return;
     }
     document.body.style.cursor = '';
@@ -2979,8 +3004,12 @@ boot();
   // history. (The guard is set from script: Chrome treats a blank page from the iframe's own src as
   // its untouched start page, which the next load replaces instead of stacking on.)
   iframe.src = GUARD;
+  // Substack post pages refuse to load in frames, but each has an embeddable card at /embed/p/…
+  // (cover, title, subtitle, Read on Substack). The tab keeps the post's real address.
+  const frameSrc = (url) => url.replace(/^https:\/\/vpvg\.substack\.com\/p\/([\w-]+)\/?$/, 'https://vpvg.substack.com/embed/p/$1');
   function frameGo(url, t, blank) {
     ourLoad = { t, url, blank: !!blank };
+    url = frameSrc(url);
     if (!pushedFirst && !blank) { pushedFirst = true; iframe.src = url; return; }
     try { iframe.contentWindow.location.replace(url); } catch (e) { iframe.src = url; }
   }
