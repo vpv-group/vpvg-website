@@ -2294,13 +2294,13 @@ function toggleTheme() {
   // RIGHT edge of the screen, like macOS. A right-pinned widget stays flush with the right edge
   // whatever the screen width. Each widget keeps its side, column (counted from that side) and row.
   const CELL = 68, GAP = 12, PITCH = CELL + GAP;
-  const SPANS   = { wgDate: [2, 2], wgWeather: [2, 2], wgClocks: [4, 2], wgTodo: [4, 3], wgNews: [4, 2] };
-  // Default: to-do top-left with the latest post under it; weather and date top-right with the
+  const SPANS   = { wgDate: [2, 2], wgWeather: [2, 2], wgClocks: [4, 2], wgTodo: [4, 2], wgNews: [4, 2] };
+  // Default: to-do top-left with the latest post under it (QR and cover line up); weather and date top-right with the
   // world clock under them
-  const DEFAULT = { wgTodo: ['left', 0, 0], wgNews: ['left', 0, 3], wgWeather: ['right', 2, 0], wgDate: ['right', 0, 0], wgClocks: ['right', 0, 2] };
+  const DEFAULT = { wgTodo: ['left', 0, 0], wgNews: ['left', 0, 2], wgWeather: ['right', 2, 0], wgDate: ['right', 0, 0], wgClocks: ['right', 0, 2] };
   const STACK_W = 4 * PITCH - GAP, NEED_H = 4 * PITCH - GAP;   // one side's widest/tallest default stack
   const DOCK_RESERVE = 88;
-  const WIDGET_SIZE = 0.88;   // widgets drawn a little under full size (the QR is enlarged to compensate)
+  const WIDGET_SIZE = 0.88;   // widgets drawn a little under full size
   const STORE = 'vpvg.widgets.v2';
   const px = (n) => n * PITCH;
   const span = (n) => n * PITCH - GAP;

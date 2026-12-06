@@ -520,7 +520,7 @@ input, textarea { user-select: text; }
    is laid out at one size (308px wide: two 148px squares and a 12px gap) and scaled as a
    whole to the screen, so every proportion holds at any laptop size. */
 /* Desktop widgets sit on a snap grid like macOS: 68px cells with 12px gaps (80px pitch).
-   A small widget is 2x2 cells (148px), the clock 4x2 (308x148), the to-do 4x3 (308x228).
+   A small widget is 2x2 cells (148px), the clock 4x2 (308x148), the to-do and latest post 4x2.
    The layer covers the area above the dock (sized by script, in unscaled px) and is scaled
    as a whole to the screen; only the widgets themselves take the pointer. */
 .desk-widgets {
@@ -618,25 +618,25 @@ input, textarea { user-select: text; }
 .wg-clock-city { font-size: 10.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .wg-clock-sub { font-size: 10px; font-weight: 600; line-height: 1.3; color: rgba(255,255,255,0.6); white-space: nowrap; }
 /* To Do List */
-.wg-todo { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; cursor: pointer; }
+.wg-todo { display: grid; grid-template-columns: minmax(0, 1fr) 112px; grid-template-rows: minmax(0, 1fr) auto; column-gap: 12px; cursor: pointer; }
 /* Every widget brightens under the pointer (the to-do's highlight, shared) */
 .wg:hover { background: rgba(134, 134, 144, 0.42); }
 .wg-todo:focus-visible { outline: 2px solid rgba(255,255,255,0.8); outline-offset: 2px; }
-.wg-todo-list { display: flex; flex-direction: column; justify-content: space-between; }
-.wg-todo-icon { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.2); display: grid; place-items: center; }
+/* Same 4x2 size as Latest Post: the item at top left, the list's icon and count on the bottom
+   edge, and the QR code bottom right, the same size and spot as the Latest Post cover */
+.wg-todo-item { grid-column: 1; grid-row: 1; display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
+.wg-todo-list { grid-column: 1; grid-row: 2; display: flex; align-items: flex-end; gap: 8px; }
+.wg-todo-icon { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.2); display: grid; place-items: center; }
 .wg-todo-icon svg { width: 16px; height: 16px; fill: #fff; }
-.wg-todo-count { font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.wg-todo-name { font-size: 12px; font-weight: 700; line-height: 1.2; margin-top: 4px; }
-.wg-todo-item { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.wg-todo-count { font-size: 24px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.wg-todo-name { font-size: 12px; font-weight: 700; line-height: 1.2; margin-top: 2px; white-space: nowrap; }
 .wg-todo-check { flex-shrink: 0; width: 16px; height: 16px; margin-top: 1px; border: 1.5px solid rgba(255,255,255,0.78); border-radius: 50%; display: grid; place-items: center; transition: background 0.15s ease, border-color 0.15s ease; }
 .wg-todo-check svg { width: 10px; height: 10px; fill: none; stroke: #2c2c30; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.15s ease; }
 .wg-todo-check[aria-checked="true"] { background: #fff; border-color: #fff; }
 .wg-todo-check[aria-checked="true"] svg { opacity: 1; }
-.wg-todo-body { flex: 1; align-self: stretch; min-width: 0; display: flex; flex-direction: column; }
-.wg-todo-text { margin: 0 0 10px; font-size: 12.5px; font-weight: 500; line-height: 1.32; transition: color 0.15s ease; }
+.wg-todo-text { margin: 0; min-width: 0; font-size: 12.5px; font-weight: 500; line-height: 1.3; transition: color 0.15s ease; }
 .wg-todo.done .wg-todo-text { color: rgba(255,255,255,0.6); }
-/* Same size and right edge as the Latest Post cover, so the two line up when stacked */
-.wg-todo-qr { display: block; width: 112px; height: 112px; margin: auto 0 0 auto; border-radius: 10px; pointer-events: none; }
+.wg-todo-qr { grid-column: 2; grid-row: 1 / 3; align-self: end; display: block; width: 112px; height: 112px; border-radius: 10px; pointer-events: none; }
 /* Latest Post (Apple News' Top Stories layout): heading, source, headline; cover on the right */
 .wg-news { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; align-items: end; cursor: pointer; }
 .wg-news:focus-visible { outline: 2px solid rgba(255,255,255,0.8); outline-offset: 2px; }
@@ -645,7 +645,8 @@ input, textarea { user-select: text; }
 .wg-news-src { margin-top: 6px; font-size: 9.5px; font-weight: 800; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
 .wg-news-title { margin-top: 3px; font-size: 13.5px; font-weight: 700; line-height: 1.24; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .wg-news-img { width: 112px; height: 112px; object-fit: cover; border-radius: 10px; pointer-events: none; background: rgba(255,255,255,0.12); }
-.wg-news-logo { position: absolute; top: 13px; right: 14px; width: 15px; height: 15px; fill: rgba(255,255,255,0.62); transition: fill 0.2s ease; }
+/* Top right of the text column, clear of the cover (14px padding + 112px cover + 12px gap) */
+.wg-news-logo { position: absolute; top: 14px; right: 138px; width: 15px; height: 15px; fill: rgba(255,255,255,0.62); transition: fill 0.2s ease; }
 .desk-widgets.arranging .wg-news-head { color: #ff6719; }
 .desk-widgets.arranging .wg-news-logo { fill: #ff6719; }
 
@@ -3772,6 +3773,12 @@ a.site-dropdown-item { text-decoration: none; }
                  browser. The QR code is the supplied artwork (rendered to PNG) and goes to the
                  same publication. -->
             <div class="wg wg-todo" id="wgTodo" role="button" tabindex="0">
+              <div class="wg-todo-item">
+                <span class="wg-todo-check" id="wgTodoCheck" role="checkbox" aria-checked="false" aria-label="Done">
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.800 6.300 5 8.500 9.300 3.700"/></svg>
+                </span>
+                <p class="wg-todo-text">Join Vincent's Substack for the latest business, tech, and policy news.</p>
+              </div>
               <div class="wg-todo-list">
                 <span class="wg-todo-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M9.2 4h5.6A2.2 2.2 0 0 1 17 6.2V7h2.2A2.8 2.8 0 0 1 22 9.8v1.5a2 2 0 0 1-1.5 1.9l-6 1.5V14a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1v.7l-6-1.5A2 2 0 0 1 2 11.300V9.8A2.8 2.800 0 0 1 4.8 7H7v-.8A2.2 2.2 0 0 1 9.2 4Zm0 2a.2.2 0 0 0-.2.2V7h6v-.8a.2.2 0 0 0-.2-.2H9.200ZM2 14.900l7.500 1.900V17a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-.2l7.500-1.900v2.300A2.800 2.800 0 0 1 19.200 20H4.800A2.800 2.800 0 0 1 2 17.200Z"/></svg>
@@ -3781,15 +3788,7 @@ a.site-dropdown-item { text-decoration: none; }
                   <div class="wg-todo-name">To Do List</div>
                 </div>
               </div>
-              <div class="wg-todo-item">
-                <span class="wg-todo-check" id="wgTodoCheck" role="checkbox" aria-checked="false" aria-label="Done">
-                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.800 6.300 5 8.500 9.300 3.700"/></svg>
-                </span>
-                <div class="wg-todo-body">
-                  <p class="wg-todo-text">Join Vincent's Substack for the latest business, tech, and policy news.</p>
-                  <img class="wg-todo-qr" loading="lazy" decoding="async" alt="QR code for Vincent's Substack" draggable="false" src="/qr-substack.png">
-                </div>
-              </div>
+              <img class="wg-todo-qr" loading="lazy" decoding="async" alt="QR code for Vincent's Substack" draggable="false" src="/qr-substack.png">
             </div>
             <!-- Latest Post (like Apple News' Top Stories): the newest post on Vincent's Substack,
                  from /posts.json (updated with scripts/update-posts.mjs). Click opens
@@ -4112,7 +4111,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=74716ed920';
+    s.src = '/app.js?v=6aaa4835e6';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
