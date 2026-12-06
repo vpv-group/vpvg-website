@@ -1651,6 +1651,9 @@ html[data-form-success] .boot-screen { display: none; }
 .about-legal a { color: inherit; text-decoration: underline; text-underline-offset: 1.5px; }
 .about-legal a:hover { color: var(--text-secondary); }
 .about-credit { margin-top: 6px; }
+/* Unsplash won't load in the laptop browser (it refuses frames), so the credits open in a new tab */
+.about-credit a { white-space: nowrap; }
+.about-credit .ext-arrow { width: 0.85em; height: 0.85em; vertical-align: -0.1em; margin-left: 2px; }
 
 /* The window itself is the material: the wallpaper and whatever sits behind it show
    through, blurred. Light values first, dark overrides below (same order as the tokens). */
@@ -4342,7 +4345,7 @@ function renderAbout() {
       </div>
       <div class="about-legal">
         © <span data-year>${new Date().getFullYear()}</span> VPV Group, LLC.<br>All Rights Reserved.
-        <div class="about-credit">Wallpaper photo by <a href="#" data-open-url="https://unsplash.com/@shutter_speed_?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Shutter Speed</a> on <a href="#" data-open-url="https://unsplash.com/photos/dirt-path-through-autumn-forest-XAIQlqC1BfU?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></div>
+        <div class="about-credit">Wallpaper photo by <a href="https://unsplash.com/@shutter_speed_?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Shutter Speed<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a> on <a href="https://unsplash.com/photos/dirt-path-through-autumn-forest-XAIQlqC1BfU?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
       </div>
     </div>
   `;
