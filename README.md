@@ -12,7 +12,7 @@ Live at **https://vpvg.com**. Hosted free on GitHub Pages.
 | `app.js` | Everything interactive: apps, dock, windows, browser, terminal, widgets. Loaded right after the page first paints |
 | `fonts/` | Geist and Geist Mono (Latin, variable weight), self-hosted |
 | `laptop-frame.svg` | MacBook frame around the desktop (vector) |
-| `wallpaper-forest.avif` / `.webp` (1920 wide), `wallpaper-forest-1280.*`, `wallpaper-forest-portrait.*` | Default wallpaper (photo by Shutter Speed on Unsplash): full size, a 1280-wide copy for standard screens, and a portrait crop for phones. `wallpaper-forest.jpg` is the original and the fallback; `wallpaper-forest-thumb.jpg` is the Control Center thumbnail |
+| `wallpaper-forest.avif` / `.webp` (1920 wide), `wallpaper-forest-1280.*`, `wallpaper-forest-portrait.*`, `wallpaper-forest-portrait-680.*` | Default wallpaper (photo by Shutter Speed on Unsplash): full size, a 1280-wide copy for standard screens, and a portrait crop for phones (680 wide for screens up to 1.75x, 800 wide above that). `wallpaper-forest.jpg` is the original and the fallback; `wallpaper-forest-thumb.jpg` is the Control Center thumbnail |
 | `qr-substack.png` | QR code on the desktop's To Do widget |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Browser, home screen and app icons |
 | `og-image.png` | 1200×630 preview image for links shared on LinkedIn, Slack, iMessage and X |

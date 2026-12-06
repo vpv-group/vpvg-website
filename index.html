@@ -44,7 +44,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vpvg.com/#organization","name":"VPV Group","legalName":"VPV Group, LLC","alternateName":"VPVG","url":"https://vpvg.com/","logo":"https://vpvg.com/icon-512.png","image":"https://vpvg.com/og-image.png","description":"Most software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so you get tools your team and customers actually use.","slogan":"Software built to last.","email":"hi@vpvg.com","foundingDate":"2026","address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"},"location":[{"@type":"Place","name":"Nashville, TN"},{"@type":"Place","name":"Denver, CO"},{"@type":"Place","name":"Buenos Aires, Argentina"}],"founder":{"@id":"https://vpvg.com/#vincent"},"sameAs":["https://www.linkedin.com/company/vpvg/","https://vpvg.substack.com"],"brand":[{"@type":"Brand","name":"Future.dev","url":"https://www.future.dev","description":"Custom AI software built on the systems a business already runs."},{"@type":"Brand","name":"Meet Dream","url":"https://meetdream.com","description":"AI Chief of Staff for software and app founders, plus free tools like the open-source Dream Starter Kit."},{"@type":"Brand","name":"RoofCloud","url":"https://roofcloud.io","description":"Commercial roof monitoring from satellite, drone, and thermal imaging."}],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"hi@vpvg.com","areaServed":"US"}},{"@type":"Person","@id":"https://vpvg.com/#vincent","name":"Vincent Phamvan","jobTitle":"President","worksFor":{"@id":"https://vpvg.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"UCLA"},"sameAs":["https://github.com/vincentpv2","https://councils.forbes.com/profile/Vincent-Phamvan-Founder-Future-dev/6c2e2c5b-93f3-462d-9b27-5dc98af18e81","https://vpvg.substack.com"]},{"@type":"WebSite","@id":"https://vpvg.com/#website","url":"https://vpvg.com/","name":"VPV Group","description":"Most software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so you get tools your team and customers actually use.","publisher":{"@id":"https://vpvg.com/#organization"},"inLanguage":"en-US"}]}</script>
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/wallpaper-forest-1280.avif 1x, /wallpaper-forest.avif 2x" media="(min-width: 768px), (orientation: landscape)">
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="/wallpaper-forest-portrait.avif" media="(max-width: 767px) and (orientation: portrait)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/wallpaper-forest-portrait-680.avif 1.75x, /wallpaper-forest-portrait.avif 2x" media="(max-width: 767px) and (orientation: portrait)">
 <style>
 /* Geist + Geist Mono, self-hosted (Latin subset, variable weight) so no font CSS blocks the first paint */
 @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/geist-latin.woff2') format('woff2'); }
@@ -230,11 +230,13 @@ input, textarea { user-select: text; }
   background-image: image-set(url('wallpaper-forest-1280.avif') type('image/avif') 1x, url('wallpaper-forest-1280.webp') type('image/webp') 1x,
                               url('wallpaper-forest.avif') type('image/avif') 2x, url('wallpaper-forest.webp') type('image/webp') 2x) !important;
 }
-/* Phone card is portrait: a centre crop of the photo, so phones don't download the full width */
+/* Phone card is portrait: a centre crop of the photo, so phones don't download the full width.
+   680px wide suits screens up to 1.75x; sharper screens get the 800px crop. */
 @media (max-width: 767px) and (orientation: portrait) {
   [data-wallpaper="forest"] .mobile-wallpaper .wallpaper-base {
     background-image: url('wallpaper-forest-portrait.webp') !important;
-    background-image: image-set(url('wallpaper-forest-portrait.avif') type('image/avif'), url('wallpaper-forest-portrait.webp') type('image/webp')) !important;
+    background-image: image-set(url('wallpaper-forest-portrait-680.avif') type('image/avif') 1.75x, url('wallpaper-forest-portrait-680.webp') type('image/webp') 1.75x,
+                                url('wallpaper-forest-portrait.avif') type('image/avif') 2x, url('wallpaper-forest-portrait.webp') type('image/webp') 2x) !important;
   }
 }
 
