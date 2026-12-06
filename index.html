@@ -3989,24 +3989,28 @@ a.site-dropdown-item { text-decoration: none; }
 </footer>
 
 <script>
-// The app (windows, dock, browser, terminal…) lives in app.js. It is fetched right after the first
-// paint, so the page shows without waiting on it. Bump ?v= whenever app.js changes.
+// The app (windows, dock, browser, terminal…) lives in app.js. It is fetched once the page has
+// loaded (wallpaper and fonts in) and painted, so the first view never waits on it.
+// Bump ?v= whenever app.js changes.
 (function () {
-  var started = false;
+  var started = false, loaded = false, painted = false;
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
     s.src = '/app.js?v=9e9eae6538';
     document.body.appendChild(s);
   }
-  // Start once the browser reports the first contentful paint (LCP entry where supported)
+  function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
+  if (document.readyState === 'complete') loaded = true;
+  else window.addEventListener('load', function () { loaded = true; check(); });
   try {
     var types = PerformanceObserver.supportedEntryTypes || [];
     var type = types.indexOf('largest-contentful-paint') > -1 ? 'largest-contentful-paint' : (types.indexOf('paint') > -1 ? 'paint' : '');
-    if (type) new PerformanceObserver(function (list, obs) { obs.disconnect(); setTimeout(go, 0); }).observe({ type: type, buffered: true });
-    else requestAnimationFrame(function () { setTimeout(go, 0); });
-  } catch (e) { setTimeout(go, 0); }
-  setTimeout(go, 2000);   // safety net, e.g. a tab opened in the background doesn't paint
+    if (type) new PerformanceObserver(function (list, obs) { obs.disconnect(); painted = true; check(); }).observe({ type: type, buffered: true });
+    else painted = true;
+  } catch (e) { painted = true; }
+  check();
+  setTimeout(go, 3000);   // safety net, e.g. a tab opened in the background doesn't paint
 })();
 </script>
 <!-- github-buttons v2.33.1 (BSD-2-Clause), inlined: draws the GitHub buttons in the Resources menu when it is first opened -->
