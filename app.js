@@ -3898,3 +3898,44 @@ boot();
     setTimeout(() => tip.remove(), 450);
   }, true);
 })();
+
+
+// ============================================================
+// DESKTOP DRAG-SELECT — click and drag on an empty part of the desktop draws a selection
+// rectangle, as in macOS Finder
+// ============================================================
+(function setupDesktopSelect() {
+  const surface = document.getElementById('desktopSurface');
+  if (!surface) return;
+  let box = null, start = null, scale = 1, origin = null;
+  const local = (e) => ({ x: (e.clientX - origin.left) * scale, y: (e.clientY - origin.top) * scale });
+  surface.addEventListener('pointerdown', (e) => {
+    // Empty desktop only (widgets, windows, dock and overlays are their own targets); mouse or pen
+    if (e.target !== surface || e.button !== 0 || e.pointerType === 'touch') return;
+    origin = surface.getBoundingClientRect();
+    scale = surface.clientWidth / origin.width;   // the laptop can be scaled a hair on hover
+    start = local(e);
+    e.preventDefault();
+    surface.setPointerCapture(e.pointerId);
+  });
+  surface.addEventListener('pointermove', (e) => {
+    if (!start) return;
+    const p = local(e);
+    const W = surface.clientWidth, H = surface.clientHeight;
+    const x = Math.max(0, Math.min(W, p.x)), y = Math.max(0, Math.min(H, p.y));
+    if (!box) {
+      if (Math.hypot(x - start.x, y - start.y) < 3) return;   // a plain click draws nothing
+      box = document.createElement('div');
+      box.className = 'desk-select';
+      surface.appendChild(box);
+    }
+    Object.assign(box.style, {
+      left: Math.min(start.x, x) + 'px', top: Math.min(start.y, y) + 'px',
+      width: Math.abs(x - start.x) + 'px', height: Math.abs(y - start.y) + 'px'
+    });
+  });
+  const end = () => { start = null; if (box) { box.remove(); box = null; } };
+  surface.addEventListener('pointerup', end);
+  surface.addEventListener('pointercancel', end);
+  surface.addEventListener('lostpointercapture', end);
+})();

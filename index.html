@@ -1284,6 +1284,17 @@ input, textarea { user-select: text; }
 .spotlight-result-text { font-size: var(--t-footnote); font-weight: var(--w-medium); line-height: 1.2; }
 .spotlight-result-sub { font-size: var(--t-caption-2); color: var(--text-secondary); margin-top: 1px; transition: color 0.1s; }
 
+/* Drag-select on the empty desktop, as in macOS Finder: translucent fill, thin light border.
+   Above the widgets, below app windows. */
+.desk-select {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+}
+
 /* ============================================================
    LAPTOP TIP — TipKit-style popover that follows the pointer over the laptop screen
    ============================================================ */
@@ -4076,7 +4087,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=76e0756c38';
+    s.src = '/app.js?v=d368f54af6';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
