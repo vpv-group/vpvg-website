@@ -4076,9 +4076,10 @@ a.site-dropdown-item { text-decoration: none; }
   function queue() { if (!raf) raf = requestAnimationFrame(update); }
   measure(); update();
   function to(vhs) { if (g) window.scrollTo({ top: Math.ceil(g.top + vhs * g.vh), behavior: 'smooth' }); }
-  // Scroll cue, and any click on the picture before the laptop has landed: go to the laptop
-  hint.addEventListener('click', function (e) { e.stopPropagation(); to(INTRO); });
-  stage.addEventListener('click', function () { if (g && !landed) to(INTRO); });
+  // Scroll cue, and any click on the picture before the laptop has landed: go to the laptop, at the
+  // first tour step, so the tour (and then the tooltip) still follow
+  hint.addEventListener('click', function (e) { e.stopPropagation(); to(INTRO + HOLD + 0.05); });
+  stage.addEventListener('click', function () { if (g && !landed) to(INTRO + HOLD + 0.05); });
   // While it's still moving, a label by the pointer says what a click does (mouse only)
   stage.addEventListener('pointermove', function (e) {
     if (landed || e.pointerType !== 'mouse' || e.target === hint || hint.contains(e.target)) { cur.classList.remove('show'); return; }
