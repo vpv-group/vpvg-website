@@ -8,9 +8,12 @@ Live at **https://vpvg.com**. Hosted free on GitHub Pages.
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole site: page, laptop desktop, phone view, every app, styles and scripts in one file |
+| `index.html` | The page: markup and styles for the site, the laptop desktop and the phone view |
+| `app.js` | Everything interactive: apps, dock, windows, browser, terminal, widgets. Loaded right after the page first paints |
+| `fonts/` | Geist and Geist Mono (Latin, variable weight), self-hosted |
 | `laptop-frame.svg` | MacBook frame around the desktop (vector) |
-| `wallpaper-forest.jpg`, `wallpaper-forest-thumb.jpg` | Default wallpaper and its Control Center thumbnail (photo by Shutter Speed on Unsplash) |
+| `wallpaper-forest.avif` / `.webp` (1920 wide), `wallpaper-forest-1280.*`, `wallpaper-forest-portrait.*` | Default wallpaper (photo by Shutter Speed on Unsplash): full size, a 1280-wide copy for standard screens, and a portrait crop for phones. `wallpaper-forest.jpg` is the original and the fallback; `wallpaper-forest-thumb.jpg` is the Control Center thumbnail |
+| `qr-substack.png` | QR code on the desktop's To Do widget |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Browser, home screen and app icons |
 | `og-image.png` | 1200×630 preview image for links shared on LinkedIn, Slack, iMessage and X |
 | `site.webmanifest` | App name and icons for "Add to Home Screen" |
@@ -57,12 +60,14 @@ DNS changes can take up to a day to spread.
 
 ## Editing
 
-Everything lives in `index.html`. Commit a change to `main` and GitHub Pages republishes in about a minute.
+The page lives in `index.html` and its scripts in `app.js`. Commit a change to `main` and GitHub Pages republishes in about a minute.
+
+**When you change `app.js`, also change the `?v=` value where `index.html` loads it** (search for `app.js?v=`). Any new value works. Otherwise visitors can get the new page with yesterday's script from their browser cache.
 
 - Page copy: the `site-hero`, `site-newsletter` and `site-footer` sections.
-- Brand apps: the `brands` object and `bodyRenderers`.
-- Files app documents (media kit, careers, privacy, terms): the `fileTexts` object.
-- Terminal commands: `terminalCommands` and `runCommand`.
+- Brand apps: the `brands` object and `bodyRenderers` (in `app.js`).
+- Files app documents (media kit, careers, privacy, terms): the `fileTexts` object (in `app.js`).
+- Terminal commands: `terminalCommands` and `runCommand` (in `app.js`).
 
 If you change the company description, update the `<meta name="description">`, the Open Graph tags, the JSON-LD block in `<head>`, and `llms.txt` / `llms-full.txt` to match.
 
