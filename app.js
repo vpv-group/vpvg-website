@@ -2589,10 +2589,10 @@ function showTourStep() {
     <h3>${step.title}</h3>
     <p>${step.body}</p>
     <div class="tour-footer">
-      <div class="tour-step">${tourIdx + 1} of ${tourSteps.length}${tourMode === 'scroll' ? ' · Scroll to continue' : ''}</div>
+      <div class="tour-step">${tourIdx + 1} of ${tourSteps.length}</div>
       <div class="tour-actions">
         <button class="tour-btn" id="tourSkip">Skip</button>
-        ${tourMode === 'scroll' ? '' : `<button class="tour-btn primary" id="tourNext">${last ? 'Done' : 'Next'}</button>`}
+        <button class="tour-btn primary" id="tourNext">${last ? 'Done' : 'Next'}</button>
       </div>
     </div>
   `;
@@ -2609,7 +2609,11 @@ function showTourStep() {
     else endTour();
   });
   const next = document.getElementById('tourNext');
-  if (next) next.addEventListener('click', () => { tourIdx++; showTourStep(); });
+  if (next) next.addEventListener('click', () => {
+    // Scroll tour: Next scrolls on to the next stretch (scrolling still works too); Done goes on to "try it"
+    if (tourMode === 'scroll' && window.vpvIntroTourStep) { window.vpvIntroTourStep(tourIdx + 1); return; }
+    tourIdx++; showTourStep();
+  });
 }
 function endTour() {
   tourOverlay.classList.remove('active', 'is-scroll');

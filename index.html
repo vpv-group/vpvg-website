@@ -4093,6 +4093,7 @@ a.site-dropdown-item { text-decoration: none; }
   window.addEventListener('load', function () { measure(); queue(); });
   // Where the tour ends and the laptop is free to use (the tour's Skip goes here)
   window.vpvIntroSkipTour = function () { to(INTRO + HOLD + STEPS * STEP); };
+  window.vpvIntroTourStep = function (i) { to(INTRO + HOLD + Math.min(i, STEPS) * STEP + (i < STEPS ? 0.05 : 0)); };
   // Where to scroll so the laptop is settled and in view (used when an app is opened from the page)
   window.vpvLaptopTop = function () { return g ? Math.ceil(g.top + g.D) : 0; };
 })();
@@ -4297,7 +4298,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=7e2de88a52';
+    s.src = '/app.js?v=3cc73337a6';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
