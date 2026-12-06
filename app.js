@@ -2543,7 +2543,7 @@ document.getElementById('appleMenu').addEventListener('click', () => {
 // WELCOME TOUR
 // ============================================================
 const tourSteps = [
-  { target: ['.dock-bg', '.dock'], one: true, pad: 9, title: 'This is the Dock.', body: 'Every app opens here: our brands in the middle, Hire the team and tools at the ends.', pos: 'top' },
+  { target: ['.dock-bg', '.dock'], one: true, pad: 9, title: 'This is the Dock.', body: 'Launch an app to learn about our brands, teams, and tools.', pos: 'top' },
   { target: ['#spotlightTrigger'], title: 'Search with Spotlight.', body: 'Press ⌘K or click here to find any brand or command.', pos: 'bottom' },
   { target: ['#wgTodo', '#wgNews'], title: "Vincent's Substack.", body: 'Read the latest post here, or scan the code to subscribe on your phone.', pos: 'right' }
 ];
