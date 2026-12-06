@@ -1282,6 +1282,75 @@ input, textarea { user-select: text; }
 .spotlight-result-sub { font-size: var(--t-caption-2); color: var(--text-secondary); margin-top: 1px; transition: color 0.1s; }
 
 /* ============================================================
+   LAPTOP TIP — TipKit-style popover that follows the pointer over the laptop screen
+   ============================================================ */
+/* Tells first-time visitors the laptop is real and points them at the dock. Shown only with a
+   mouse (hover), it trails the pointer and fades out for good after the first click inside the
+   screen. Material, type and layout follow Apple's TipKit popover. */
+.screen-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 9800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 290px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 16px;
+  background: rgba(246, 246, 248, 0.82);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(0, 0, 0, 0.28);
+  color: #1d1d1f;
+  font-family: var(--font-system);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform, opacity;
+}
+.screen-tip.is-visible { opacity: 1; }
+.screen-tip.is-dismissed { opacity: 0; transition: opacity 0.4s ease; }
+/* Arrow on the corner nearest the pointer */
+.screen-tip::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: -6px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-radius: 3px 0 0 0;
+  transform: rotate(45deg);
+  /* only the half outside the bubble, so the translucent fill doesn't double up */
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.screen-tip.is-above::before { top: auto; bottom: -6px; border-radius: 0 0 3px 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.screen-tip.is-left::before { left: auto; right: 14px; }
+.screen-tip-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(60, 60, 67, 0.45);
+  color: rgba(60, 60, 67, 0.75);
+}
+.screen-tip-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.screen-tip-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.screen-tip-text { margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: rgba(60, 60, 67, 0.75); }
+[data-theme="dark"] .screen-tip {
+  background: rgba(44, 44, 46, 0.82);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.45);
+  color: #f5f5f7;
+}
+[data-theme="dark"] .screen-tip-icon { border-color: rgba(235, 235, 245, 0.4); color: rgba(235, 235, 245, 0.8); }
+[data-theme="dark"] .screen-tip-text { color: rgba(235, 235, 245, 0.65); }
+@media (hover: none), (pointer: coarse) { .screen-tip { display: none; } }
+
+/* ============================================================
    WELCOME TOUR
    ============================================================ */
 
@@ -4004,7 +4073,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=3c07941911';
+    s.src = '/app.js?v=2da4a53b17';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

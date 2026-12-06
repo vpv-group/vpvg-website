@@ -3729,3 +3729,58 @@ boot();
   onScroll();
 })();
 
+
+
+// ============================================================
+// LAPTOP TIP — follows the pointer over the laptop screen until the first click inside it
+// ============================================================
+(function setupScreenTip() {
+  const screen = document.querySelector('.desktop-view .screen');
+  if (!screen || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const KEY = 'vpvg.tip.laptop';
+  try { if (localStorage.getItem(KEY) === 'done') return; } catch (e) {}
+
+  const tip = document.createElement('div');
+  tip.className = 'screen-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.innerHTML =
+    '<span class="screen-tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2.5"/><path d="M7 17h.01M12 17h.01M17 17h.01"/><path d="M12 4v6M9.5 7.5 12 10l2.5-2.5"/></svg></span>' +
+    '<span><div class="screen-tip-title">This laptop really works</div>' +
+    '<div class="screen-tip-text">Click an app in the dock to open it.</div></span>';
+  screen.appendChild(tip);
+
+  const GAP = 18;   // distance from the pointer to the tip's arrow
+  let x = 0, y = 0, frame = 0, done = false;
+  function place() {
+    frame = 0;
+    const W = screen.clientWidth, H = screen.clientHeight;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    // Below and to the right of the pointer; flip above near the dock, left near the right edge
+    const above = y + GAP + h > H - 8 || y > H * 0.62;
+    const left = x + w - 21 > W - 8;
+    const tx = left ? x - w + 21 : x - 21;
+    const ty = above ? y - GAP - h : y + GAP;
+    tip.classList.toggle('is-above', above);
+    tip.classList.toggle('is-left', left);
+    tip.style.transform = `translate3d(${Math.round(Math.max(8, Math.min(W - w - 8, tx)))}px, ${Math.round(ty)}px, 0)`;
+  }
+  screen.addEventListener('pointermove', (e) => {
+    if (done || e.pointerType !== 'mouse') return;
+    const r = screen.getBoundingClientRect();
+    // The screen can be scaled a hair (laptop hover); map back to its own pixels
+    x = (e.clientX - r.left) * (screen.clientWidth / r.width);
+    y = (e.clientY - r.top) * (screen.clientHeight / r.height);
+    if (!frame) frame = requestAnimationFrame(place);
+    if (!tip.classList.contains('is-visible')) { place(); tip.classList.add('is-visible'); }
+  });
+  screen.addEventListener('pointerleave', () => { if (!done) tip.classList.remove('is-visible'); });
+  // First click anywhere on the screen: fade out, and don't show it again on later visits
+  screen.addEventListener('pointerdown', () => {
+    if (done) return;
+    done = true;
+    tip.classList.add('is-dismissed');
+    tip.classList.remove('is-visible');
+    try { localStorage.setItem(KEY, 'done'); } catch (e) {}
+    setTimeout(() => tip.remove(), 450);
+  }, true);
+})();
