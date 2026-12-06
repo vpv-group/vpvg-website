@@ -1739,6 +1739,10 @@ html[data-form-success] .boot-screen { display: none; }
 .hire-submit-row .hire-submit { flex: 1 1 140px; width: auto; margin-top: 0; }
 .hire-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 .hire-captcha { flex: 0 0 auto; min-height: 78px; }
+/* Google's captcha pages don't declare a colour scheme. When the OS is in dark mode the page's
+   "color-scheme: light dark" makes the browser paint their frames opaque white, which shows as white
+   strips around the dark widget. Matching their scheme keeps the frames transparent. */
+iframe[src*="/recaptcha/"] { color-scheme: light; }
 .hire-captcha.is-failed { display: none; }
 .hire-count { float: right; font-weight: 400; color: var(--text-tertiary); }
 .hire-error a { color: inherit; text-decoration: underline; }
@@ -4983,14 +4987,31 @@ function initHire(root) {
   const showErr = (msg) => { err.innerHTML = msg; err.hidden = !msg; };
   details.addEventListener('input', () => { count.textContent = details.value.length > 120 ? `${details.value.length}/180` : ''; });
 
-  loadRecaptcha().then(g => {
+  // The captcha follows the site theme. Google can't change a drawn widget's theme, so it is redrawn
+  // in a fresh slot when the theme changes, but only while unsolved so a finished check isn't lost.
+  const siteTheme = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const solved = () => { const r = form.querySelector('[name="g-recaptcha-response"]'); return !!(r && r.value.trim()); };
+  let drawnTheme = null;
+  const drawCaptcha = (g) => {
     if (!box.isConnected) return;
-    g.render(box, {
+    drawnTheme = siteTheme();
+    const slot = document.createElement('div');
+    box.replaceChildren(slot);
+    submit.disabled = true;
+    g.render(slot, {
       sitekey: RECAPTCHA_SITEKEY,
-      theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+      theme: drawnTheme,
       callback: () => { submit.disabled = false; showErr(''); },
-      'expired-callback': () => { submit.disabled = true; }
+      'expired-callback': () => { submit.disabled = true; if (siteTheme() !== drawnTheme) drawCaptcha(g); }
     });
+  };
+  loadRecaptcha().then(g => {
+    drawCaptcha(g);
+    const watch = new MutationObserver(() => {
+      if (!box.isConnected) return watch.disconnect();
+      if (siteTheme() !== drawnTheme && !solved()) drawCaptcha(g);
+    });
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }).catch(() => {
     box.classList.add('is-failed');
     showErr('The spam check couldn&rsquo;t load here, so the form can&rsquo;t send. Email <a href="mailto:hi@vpvg.com">hi@vpvg.com</a> instead.');
