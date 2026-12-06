@@ -1,7 +1,7 @@
 // Fetches the newest post on Vincent's Substack and writes it to posts.json, with its cover
 // image saved as news-cover.webp, for the "Latest Post" desktop widget. Substack's feed can't be
-// read from the browser (no CORS), so the scheduled workflow in .github/workflows/update-posts.yml
-// runs this every few hours and commits the files only when they change.
+// read from the browser (no CORS) and Substack refuses GitHub Actions runners, so run this by hand
+// after publishing, then commit the two files.
 //   node scripts/update-posts.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 

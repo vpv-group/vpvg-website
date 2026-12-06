@@ -3791,7 +3791,7 @@ a.site-dropdown-item { text-decoration: none; }
               </div>
             </div>
             <!-- Latest Post (like Apple News' Top Stories): the newest post on Vincent's Substack,
-                 from /posts.json (kept current by .github/workflows/update-posts.yml). Click opens
+                 from /posts.json (updated with scripts/update-posts.mjs). Click opens
                  it in the laptop's browser. Filled in by script. -->
             <div class="wg wg-news" id="wgNews" role="link" tabindex="0" aria-label="Latest post on Vincent's Substack">
               <div class="wg-news-main">
@@ -4111,7 +4111,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=03a8222e4b';
+    s.src = '/app.js?v=bf0b2bc27e';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

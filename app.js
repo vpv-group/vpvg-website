@@ -2244,9 +2244,9 @@ function toggleTheme() {
   }
   todo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); completeTodo(); } });
 
-  // ----- Latest Post: the newest post on Vincent's Substack (posts.json, refreshed by a scheduled
-  // GitHub Action, since Substack's feed can't be read from the browser). Click opens it in the
-  // laptop's browser.
+  // ----- Latest Post: the newest post on Vincent's Substack, from posts.json (written by
+  // scripts/update-posts.mjs, since Substack's feed can't be read from the browser). Click opens
+  // it in the laptop's browser.
   const news = $('wgNews');
   let newsUrl = 'https://vpvg.substack.com/';
   function openNews() {

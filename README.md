@@ -80,12 +80,10 @@ hi@vpvg.com
 
 ## Latest Post widget
 
-The desktop's **Latest Post** widget shows the newest post on Vincent's Substack. Substack's feed
-can't be read from the browser (no CORS headers), so `.github/workflows/update-posts.yml` runs
-`scripts/update-posts.mjs` every 3 hours. The script writes `posts.json` and the cover thumbnail
-`news-cover.webp`, and the workflow commits them only when they change, which republishes the site.
-Run it by hand from the Actions tab (**Run workflow**) right after publishing, or locally with
-`node scripts/update-posts.mjs`. Clicking the widget opens the post in the laptop's browser. Post
-pages can't load in frames, so the browser shows Substack's embeddable card (`/embed/p/<slug>`)
-while the address bar keeps the post's real URL. GitHub pauses scheduled workflows after 60 days
-with no repository activity; re-enable it from the Actions tab if that happens.
+The desktop's **Latest Post** widget shows the post in `posts.json`, with its cover thumbnail in
+`news-cover.webp`. Substack's feed can't be read from the browser (no CORS headers), and Substack
+refuses requests from GitHub Actions runners (HTTP 403), so the file is updated by hand after
+publishing: run `node scripts/update-posts.mjs` (Node 18+), then commit and push `posts.json` and
+`news-cover.webp`. Clicking the widget opens the post in the laptop's browser. Post pages can't
+load in frames, so the browser shows Substack's embeddable card (`/embed/p/<slug>`) while the
+address bar keeps the post's real URL.
