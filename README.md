@@ -80,10 +80,13 @@ hi@vpvg.com
 
 ## Latest Post widget
 
-The desktop's **Latest Post** widget shows the post in `posts.json`, with its cover thumbnail in
-`news-cover.webp`. Substack's feed can't be read from the browser (no CORS headers), and Substack
-refuses requests from GitHub Actions runners (HTTP 403), so the file is updated by hand after
-publishing: run `node scripts/update-posts.mjs` (Node 18+), then commit and push `posts.json` and
-`news-cover.webp`. Clicking the widget opens the post in the laptop's browser. Post pages can't
-load in frames, so the browser shows Substack's embeddable card (`/embed/p/<slug>`) while the
-address bar keeps the post's real URL.
+The desktop's **Latest Post** widget shows the newest post on Vincent's Substack, with no setup or
+API key. Substack's feed has no CORS headers, so the page reads it through
+[rss2json](https://rss2json.com) (free tier, no key; it caches feeds for about an hour). The widget
+first shows `posts.json`, and keeps it if rss2json fails. While that is still the newest post it
+uses the self-hosted cover `news-cover.webp`; a newer post's cover comes from Substack's image CDN
+at thumbnail size. To refresh the fallback, run `node scripts/update-posts.mjs` (Node 18+) and
+commit `posts.json` and `news-cover.webp`; Substack refuses GitHub Actions runners, so this can't be
+scheduled there. Clicking the widget opens the post in the laptop's browser. Post pages can't load
+in frames, so the browser shows Substack's embeddable card (`/embed/p/<slug>`) while the address
+bar keeps the post's real URL.

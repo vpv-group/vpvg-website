@@ -497,7 +497,7 @@ const fileTexts = {
   '/brands/README.md': `# Brands\n\nEach folder holds one VPV Group brand's context. Brand-level docs take precedence over organization docs.\n\n- **future-dev**: custom AI software built on the systems a business already runs. Live.\n- **meet-dream**: AI Chief of Staff for software and app founders, plus free tools like the Dream Starter Kit. Live.\n- **roofcloud**: commercial roof monitoring from satellite, drone, and thermal imaging. Beta.\n- **gut-check**, **trip-bingo**, **headache-day**: in stealth.\n\nMore brands are added here as they launch.`,
   '/why-vpv-group.md': `# Why VPV Group\n\nMost software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so you get tools your team and customers actually use.\n\n## You shouldn't have to work around your software\n\nTools that don't fit turn every week into workarounds, and agencies that disappear after launch leave you holding the problem. We've built, scaled, and sold software companies ourselves, so we build what we'd want to rely on.\n\n- **Built and sold Vyten,** our no-code app builder, to Shoutem.\n- **Featured in** Inc., Forbes, Fast Company, and Entrepreneur.\n- **Offices** in Nashville, Denver, and Buenos Aires.\n\n## How it works\n\n1. **Tell us what you need.** Share your business and what's slowing it down.\n2. **Scope the first sprint.** On a 30-minute call, we match you with the right brand and agree on a focused first sprint.\n3. **See it working.** Get a working demo in your brand before the full project starts.\n\n## Stop paying for software nobody uses\n\nEvery month on the wrong tools costs you time, money, and customers. Work with a team that builds software your customers keep using, and keeps it running long after launch.\n\n**Hire the team:** open Hire the team in the dock, or email hi@vpvg.com.`,
   '/agent-view.md': `# vpvg.com (agent view)\n\nMost software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so businesses get tools their team and customers actually use. Offices in Nashville, Denver, and Buenos Aires.\n\n**Get started:** hire the team at https://vpvg.com (Hire the team) or email hi@vpvg.com.\n\n## How it works\n\n1. Tell us what you need.\n2. Scope the first sprint on a 30-minute call.\n3. See a working demo in your brand before the full project starts.\n\n## Track record\n\n- Built and sold Vyten, our no-code app builder, to Shoutem.\n- Featured in Inc., Forbes, Fast Company, and Entrepreneur.\n\n## Brands\n\n- **Future.dev** (live): custom AI software built on the systems a business already runs. https://www.future.dev\n- **Meet Dream** (live): an AI Chief of Staff for software and app founders, plus free tools like the open-source Dream Starter Kit. https://meetdream.com\n- **RoofCloud** (beta): commercial roof monitoring from satellite, drone, and thermal imaging. https://roofcloud.io\n- **Gut Check**, **Trip Bingo**, **Headache Day** (stealth)\n- **Vyten** was acquired by Shoutem.\n\n## Leadership\n\n- Vincent Phamvan, https://github.com/vincentpv2\n- Abby Landes, https://github.com/abbyvpv\n- Franco Galan, https://github.com/f-galan\n\n## Resources\n\n- Vincent's Substack: https://vpvg.substack.com\n- Dream Starter Kit: https://github.com/vpv-group/dream-starter-kit\n- Brand Kit: logos and icons in the Files app\n- Status: https://status.vpvg.com\n\n## Contact\n\n- Email: hi@vpvg.com\n- LinkedIn: https://www.linkedin.com/company/vpvg/\n- Careers: email hi@vpvg.com with a GitHub or LinkedIn profile`,
-  '/privacy.md': `# Privacy\n\nThis page explains what vpvg.com does with information when you visit.\n\n## What we collect\n\n- **Nothing through accounts.** The site has no sign-up or login.\n- **Messages you send us.** If you email hi@vpvg.com or use Hire the team, we use what you send only to reply.\n- **Your widget layout.** If you rearrange the desktop widgets, your browser remembers the layout on your own device. It is not sent to us.\n- **Your approximate location, for the weather widget.** The page looks up the city your IP address points to with GeoJS, then asks a weather service for that spot. The city and the reading are kept in your browser for a few hours and are not sent to us.\n\n## Services the page loads\n\n- **GeoJS** to find your approximate city from your IP address\n- **US National Weather Service** for the weather widget in the US, and when your location can't be found (Nashville)\n- **MET Norway** for the weather widget outside the US\n- **GitHub** for the Dream Starter Kit buttons\n- **Substack** for the newsletter signup\n\nEach of these receives the standard information a browser sends when it loads something, such as your IP address. Their own privacy policies apply.\n\n## Questions\n\nEmail **hi@vpvg.com**.`,
+  '/privacy.md': `# Privacy\n\nThis page explains what vpvg.com does with information when you visit.\n\n## What we collect\n\n- **Nothing through accounts.** The site has no sign-up or login.\n- **Messages you send us.** If you email hi@vpvg.com or use Hire the team, we use what you send only to reply.\n- **Your widget layout.** If you rearrange the desktop widgets, your browser remembers the layout on your own device. It is not sent to us.\n- **Your approximate location, for the weather widget.** The page looks up the city your IP address points to with GeoJS, then asks a weather service for that spot. The city and the reading are kept in your browser for a few hours and are not sent to us.\n\n## Services the page loads\n\n- **GeoJS** to find your approximate city from your IP address\n- **US National Weather Service** for the weather widget in the US, and when your location can't be found (Nashville)\n- **MET Norway** for the weather widget outside the US\n- **GitHub** for the Dream Starter Kit buttons\n- **Substack** for the newsletter signup and the Latest Post widget's cover image\n- **rss2json** to read the latest post from the Substack feed\n\nEach of these receives the standard information a browser sends when it loads something, such as your IP address. Their own privacy policies apply.\n\n## Questions\n\nEmail **hi@vpvg.com**.`,
   '/terms.md': `# Terms\n\nBy using vpvg.com you agree to these terms.\n\n## Content\n\n- The site, its text, and the VPV Group logos are owned by VPV Group. The Brand Kit files may be used to refer to VPV Group.\n- Other names and logos shown, including press and partner logos, belong to their owners.\n\n## Links\n\nThe site links to other websites, including our brands, GitHub, LinkedIn, and Substack. We aren't responsible for their content or policies.\n\n## No warranty\n\nThe site is provided as is. Information on it may change without notice.\n\n## Contact\n\nEmail **hi@vpvg.com**.`,
   '/careers.md': `# Careers at VPV Group\n\nWant to build software people keep using, with a team that sticks around? We're always glad to hear from engineers, designers, marketers, and operators.\n\n## How to apply\n\nEmail **hi@vpvg.com** with:\n\n- your GitHub profile or LinkedIn profile\n- a line or two on what you'd like to work on\n\nWe read every message and reply when there's a fit.`,
   '/brand-kit/README.md': `# VPV Group Brand Kit\n\nLogos and icons for VPV Group (VPVG). Every file comes as SVG and PNG; **Download all (.zip)** in this folder saves the whole kit.\n\n## What's inside\n\n- \`logos/\` the VPVG mark (square) and wordmark (horizontal), each in black, white and gray\n- \`icons/\` app icons: the mark on a rounded square, in dark, light and gray\n- \`vpvg-ascii.md\` the VPVG wordmark as ASCII art, for terminals and READMEs\n\n## Colors\n\n- **Black** \`#000000\` on light backgrounds\n- **White** \`#FFFFFF\` on dark backgrounds and photos\n- **Gray** \`#8F8F8F\` for quiet placements, such as partner and press rows\n\n## Using the logo\n\n- Keep clear space around the logo of at least a quarter of its height.\n- Use the wordmark where there is room and the mark where space is tight, such as avatars and favicons.\n- Don't stretch, rotate, outline, or recolor the logo outside the colors above.\n\nQuestions: hi@vpvg.com`,
@@ -2244,25 +2244,49 @@ function toggleTheme() {
   }
   todo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); completeTodo(); } });
 
-  // ----- Latest Post: the newest post on Vincent's Substack, from posts.json (written by
-  // scripts/update-posts.mjs, since Substack's feed can't be read from the browser). Click opens
-  // it in the laptop's browser.
+  // ----- Latest Post: the newest post on Vincent's Substack. Substack's feed has no CORS headers,
+  // so the browser reads it through rss2json (free, no key, CORS for vpvg.com, cached ~1 hour).
+  // posts.json (written by scripts/update-posts.mjs) is shown first and kept if rss2json fails,
+  // and its self-hosted cover is used while it is still the newest post. Click opens the post in
+  // the laptop's browser.
   const news = $('wgNews');
   let newsUrl = 'https://vpvg.substack.com/';
+  const POST_RE = /^https:\/\/vpvg\.substack\.com\/p\/[\w-]+$/;
   function openNews() {
     if (typeof window.vpvOpenInBrowser === 'function') window.vpvOpenInBrowser(newsUrl, 'vpvg.substack.com');
   }
+  function showNews(title, url, img) {
+    newsUrl = url;
+    $('wgNewsTitle').textContent = title;
+    news.setAttribute('aria-label', 'Latest post on Vincent\'s Substack: ' + title);
+    const el = $('wgNewsImg');
+    if (img) { if (el.getAttribute('src') !== img) el.src = img; el.hidden = false; }
+    else { el.removeAttribute('src'); el.hidden = true; }
+  }
   if (news) {
     news.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNews(); } });
-    fetch('/posts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+    const RSS = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://vpvg.substack.com/feed');
+    const local = fetch('/posts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
       const p = d && d.latest;
-      if (!p || typeof p.title !== 'string' || !/^https:\/\/vpvg\.substack\.com\/p\/[\w-]+$/.test(p.url || '')) throw 0;
-      newsUrl = p.url;
-      $('wgNewsTitle').textContent = p.title;
-      news.setAttribute('aria-label', 'Latest post on Vincent\'s Substack: ' + p.title);
-      const img = $('wgNewsImg');
-      if (typeof p.image === 'string' && /^\/news-cover\.webp(\?v=\w+)?$/.test(p.image)) { img.src = p.image; img.hidden = false; }
-    }).catch(() => { $('wgNewsTitle').textContent = 'Business, tech, and policy news for service businesses.'; });
+      if (!p || typeof p.title !== 'string' || !POST_RE.test(p.url || '')) return null;
+      const img = typeof p.image === 'string' && /^\/news-cover\.webp(\?v=\w+)?$/.test(p.image) ? p.image : null;
+      showNews(p.title, p.url, img);
+      return { url: p.url, img };
+    }).catch(() => null);
+    const remote = getJSON(RSS, 6000).then(d => {
+      const it = d && d.status === 'ok' && Array.isArray(d.items) ? d.items[0] : null;
+      if (!it || typeof it.title !== 'string' || !it.title.trim()) return null;
+      const url = String(it.link || '').replace(/\/$/, '');
+      return POST_RE.test(url) ? { title: it.title.trim(), url, cover: (it.enclosure && it.enclosure.link) || it.thumbnail || '' } : null;
+    }).catch(() => null);
+    Promise.all([local, remote]).then(([l, r]) => {
+      if (r) {
+        let img = null;
+        if (l && l.url === r.url) img = l.img;   // same post: keep the self-hosted thumbnail
+        else if (/^https:\/\//.test(r.cover)) img = 'https://substackcdn.com/image/fetch/w_240,h_240,c_fill,f_webp,q_80/' + encodeURIComponent(r.cover);
+        showNews(r.title, r.url, img);
+      } else if (!l) $('wgNewsTitle').textContent = 'Business, tech, and policy news for service businesses.';
+    });
   }
 
   // ----- Layout: macOS-style snap grid, pinned to either edge
