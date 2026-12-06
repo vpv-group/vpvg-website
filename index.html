@@ -1739,10 +1739,10 @@ html[data-form-success] .boot-screen { display: none; }
 .hire-submit-row .hire-submit { flex: 1 1 140px; width: auto; margin-top: 0; }
 .hire-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 .hire-captcha { flex: 0 0 auto; min-height: 78px; }
-/* Google's captcha pages don't declare a colour scheme. When the OS is in dark mode the page's
+/* Google's captcha pages and Substack's embed don't declare a colour scheme. When the OS is in dark mode the page's
    "color-scheme: light dark" makes the browser paint their frames opaque white, which shows as white
    strips around the dark widget. Matching their scheme keeps the frames transparent. */
-iframe[src*="/recaptcha/"] { color-scheme: light; }
+iframe[src*="/recaptcha/"], iframe[data-substack] { color-scheme: light; }
 .hire-captcha.is-failed { display: none; }
 .hire-count { float: right; font-weight: 400; color: var(--text-tertiary); }
 .hire-error a { color: inherit; text-decoration: underline; }
@@ -2752,6 +2752,11 @@ a.site-dropdown-item { text-decoration: none; }
 }
 .browser-embed-cta:hover { opacity: 0.86; }
 .browser-embed-fallback-note { font-size: 12px; color: #666; margin-top: 14px; max-width: 280px; line-height: 1.45; }
+/* Dark mode: the Substack page goes dark too, under Substack's light-text embed */
+[data-theme="dark"] .browser-embed-page { background: #0a0a0a; }
+[data-theme="dark"] .browser-embed.is-blocked .browser-embed-fallback { border-color: #2e2e2e; color: #ededed; }
+[data-theme="dark"] .browser-embed-cta { background: #ededed; color: #0a0a0a; }
+[data-theme="dark"] .browser-embed-fallback-note { color: #a1a1a1; }
 .browser-spinner {
   width: 28px;
   height: 28px;
@@ -3201,18 +3206,18 @@ a.site-dropdown-item { text-decoration: none; }
 .site-press svg { display: block; width: auto; opacity: 0.5; }
 [data-theme="dark"] .site-press svg { opacity: 0.55; }
 .site-newsletter-link svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.7; }
-/* The embed is Substack's own page, so the card is white in both themes */
-.site-newsletter-embed {
-  height: 320px;
+/* Substack's transparent embed sits straight on the page, so it takes on the site theme */
+.site-newsletter-embed { height: 150px; overflow: hidden; }
+.site-newsletter-embed iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+.site-newsletter-fallback { display: none; }
+/* Frame blocked by the host page: the space turns into a plain themed link card */
+.site-newsletter-embed.is-blocked {
+  height: auto;
+  min-height: 260px;
   border: 1px solid var(--ds-gray-alpha-400);
   border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
+  background: var(--ds-background-100);
 }
-.site-newsletter-embed iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
-.site-newsletter-fallback { display: none; }
-/* Frame blocked by the host page: the card turns into a plain themed link card */
-.site-newsletter-embed.is-blocked { background: var(--ds-background-100); }
 .site-newsletter-embed.is-blocked iframe { display: none; }
 .site-newsletter-embed.is-blocked .site-newsletter-fallback {
   height: 100%;
@@ -3777,11 +3782,11 @@ a.site-dropdown-item { text-decoration: none; }
             <div class="browser-content">
               <iframe class="browser-iframe" id="browserIframe" src="about:blank" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
               <!-- Embed page: tabs listed in EMBED_PAGES show this instead of a frame load. The iframe
-                   is Substack's signup embed exactly as Substack supplies it; its src is set when the
-                   tab first opens. -->
+                   is Substack's signup embed with the logo (320px), transparent, with light text in
+                   dark mode (see syncSubstackEmbeds); its src is set when the tab first opens. -->
               <div class="browser-embed-page" id="browserEmbedPage">
                 <div class="browser-embed" id="browserEmbed">
-                  <iframe data-src="https://vpvg.substack.com/embed" width="480" height="320" style="border: 1px solid #EEE; background: white" frameborder="0" scrolling="no" title="Subscribe to Vincent's Substack"></iframe>
+                  <iframe data-substack data-src="https://vpvg.substack.com/embed?transparent=1" width="480" height="320" style="border: 0; background: transparent" frameborder="0" scrolling="no" title="Subscribe to Vincent's Substack"></iframe>
                   <div class="browser-embed-fallback">
                     <span class="site-dropdown-icon glass-news" aria-hidden="true"><img class="brand-mark-full" src="data:image/webp;base64,UklGRpYDAABXRUJQVlA4TIkDAAAv78A7AFcFsZEkRVLWHPP7b+fx9XQ+GWEgbZv0/q1ew9xGkiQpNYOOjA/479l9sDtd8682bQMmbXbeuP5VggQIElAIECT87B9DlCgMUVCqP4UECdNCIQgISfgjMrUBtZBePTAECOowLRJk7dVBQigkAe15D4UAIRCBsReUd4/ZJrAhzANa9lMV9hOIMo06tMC2WHt0EKiwDTKg9G7vHuWvQ3lAw4jybmubpIAyLGovyzDKz2yRBpVFoVJBt+VGoJwqoLwDJEF/r/6MECAskID44/jnhoYPfEEgkGFAYEAgcK8Nb7uNha/DPqI5JFzbdjaSMhl02nRs29batm3b/rq2t1ybv9Ptd96s837KF9H/CSCO/x3/O/53enr2yg0qcw2Wu09OHqKy1HeAEtzfUZpG5ZKuA/dAcuF5dYbPT2WWXv/gPEQi81L81DaWhCESG2/SK20CgkRRzPxL1NikTGpzBElw+fBoausVCJHA0wcUZwoiQlFd/JcgPqQ4ggRXDo2h9pBGiMTGJklqc4yBZIL0U9tU/0YaZ1jURphEJ+YXUVvoKETeffj0kdpaIEQEvqU4iv8SPH+V4hwk/PjhI9Tm7DxEItMraqjNZyiIxMaleqmdyhEkE0w/tU3l+O8/wCwfs1eenDrpZtsnVti25pheywuZTfIUTTkdvq7FmalFHjtkGS0bY9eIEMJF2WxYtseTNykaCojPKq4nM2lvfGbbtkfnxFeiVNxkNiarZNqToPhGfDpNcrviM9s3Ry+Qb76oN7WbzJZkls16EQyI76jQnamZ/fAld+6IXCLfWavtncnMZmQWz33yIEC+u3L1XM7shLewex+eFz+U474uU9sFy1O+8EGQ/HB0Wbm0bIHO7d0dPS/ikGvVi174WVlVC54FSZziswUut4Cnc/t3Ri+IuJV6F0Mv6DLdRc+CJK7x2fxKBjdfQf/eyAUR51JhX4EPaJmly8IPAiTulRvmpQxiPqPnfeycSEiMcWkwcJllix9fFwmr1eIyCStv/sBRJAmNLs/XcLLM2qWR2yTBXYW10gLO+C9ks8GDkXMk4VFpyVzQROYYn8HG1cFbgooSVzUYn8HZCiJXTxV7/NJTMOpE+ByhJIZPjCjpl57SV5chIsLr64201nXiJqHozbBGbjRtCBOYht5s3fOSnyVU1Rz3bHnNCVQv3r9zXlCX470LxPG/43/H/05PAQA=" alt="" draggable="false"></span>
                     <div class="browser-embed-fallback-title">Vincent's Substack</div>
@@ -3920,9 +3925,11 @@ a.site-dropdown-item { text-decoration: none; }
       </div>
     </div>
     <div class="site-newsletter-embed" id="newsletterEmbed">
-      <!-- Substack's standard signup embed. The src is set by script once the blocked-frame
-           listener is attached, so a host page that forbids frames gets the fallback below. -->
-      <iframe data-src="https://vpvg.substack.com/embed" title="Subscribe to Vincent's Substack" width="480" height="320" frameborder="0" scrolling="no"></iframe>
+      <!-- Substack's signup embed without the logo (150px; the heading beside it names the
+           newsletter), transparent, with light text in dark mode (see syncSubstackEmbeds). The src
+           is set by script once the blocked-frame listener is attached, so a host page that forbids
+           frames gets the fallback below. -->
+      <iframe data-substack data-src="https://vpvg.substack.com/embed?transparent=1" title="Subscribe to Vincent's Substack" width="480" height="150" style="border: 0; background: transparent" frameborder="0" scrolling="no"></iframe>
       <div class="site-newsletter-fallback">
         <span class="site-dropdown-icon glass-news" aria-hidden="true"><img class="brand-mark-full" src="data:image/webp;base64,UklGRpYDAABXRUJQVlA4TIkDAAAv78A7AFcFsZEkRVLWHPP7b+fx9XQ+GWEgbZv0/q1ew9xGkiQpNYOOjA/479l9sDtd8682bQMmbXbeuP5VggQIElAIECT87B9DlCgMUVCqP4UECdNCIQgISfgjMrUBtZBePTAECOowLRJk7dVBQigkAe15D4UAIRCBsReUd4/ZJrAhzANa9lMV9hOIMo06tMC2WHt0EKiwDTKg9G7vHuWvQ3lAw4jybmubpIAyLGovyzDKz2yRBpVFoVJBt+VGoJwqoLwDJEF/r/6MECAskID44/jnhoYPfEEgkGFAYEAgcK8Nb7uNha/DPqI5JFzbdjaSMhl02nRs29batm3b/rq2t1ybv9Ptd96s837KF9H/CSCO/x3/O/53enr2yg0qcw2Wu09OHqKy1HeAEtzfUZpG5ZKuA/dAcuF5dYbPT2WWXv/gPEQi81L81DaWhCESG2/SK20CgkRRzPxL1NikTGpzBElw+fBoausVCJHA0wcUZwoiQlFd/JcgPqQ4ggRXDo2h9pBGiMTGJklqc4yBZIL0U9tU/0YaZ1jURphEJ+YXUVvoKETeffj0kdpaIEQEvqU4iv8SPH+V4hwk/PjhI9Tm7DxEItMraqjNZyiIxMaleqmdyhEkE0w/tU3l+O8/wCwfs1eenDrpZtsnVti25pheywuZTfIUTTkdvq7FmalFHjtkGS0bY9eIEMJF2WxYtseTNykaCojPKq4nM2lvfGbbtkfnxFeiVNxkNiarZNqToPhGfDpNcrviM9s3Ry+Qb76oN7WbzJZkls16EQyI76jQnamZ/fAld+6IXCLfWavtncnMZmQWz33yIEC+u3L1XM7shLewex+eFz+U474uU9sFy1O+8EGQ/HB0Wbm0bIHO7d0dPS/ikGvVi174WVlVC54FSZziswUut4Cnc/t3Ri+IuJV6F0Mv6DLdRc+CJK7x2fxKBjdfQf/eyAUR51JhX4EPaJmly8IPAiTulRvmpQxiPqPnfeycSEiMcWkwcJllix9fFwmr1eIyCStv/sBRJAmNLs/XcLLM2qWR2yTBXYW10gLO+C9ks8GDkXMk4VFpyVzQROYYn8HG1cFbgooSVzUYn8HZCiJXTxV7/NJTMOpE+ByhJIZPjCjpl57SV5chIsLr64201nXiJqHozbBGbjRtCBOYht5s3fOSnyVU1Rz3bHnNCVQv3r9zXlCX470LxPG/43/H/05PAQA=" alt="" draggable="false"></span>
         <div class="site-newsletter-fallback-title">Vincent's Substack</div>
@@ -7119,6 +7126,19 @@ boot();
     const t = tabs[activeIdx];
     if (t && !EMBED_PAGES[t.url] && frameHost(t.url) === host) showFrameRefused(t);
   });
+  // Substack embeds: transparent, plus Substack's light text (light=1) when the site is dark.
+  // A theme change reloads any embed already showing so its text stays readable.
+  const syncSubstackEmbeds = () => {
+    const src = 'https://vpvg.substack.com/embed?transparent=1' +
+      (document.documentElement.getAttribute('data-theme') === 'dark' ? '&light=1' : '');
+    document.querySelectorAll('iframe[data-substack]').forEach(f => {
+      if (f.dataset.src === src) return;
+      f.dataset.src = src;
+      if (f.getAttribute('src')) f.src = src;
+    });
+  };
+  syncSubstackEmbeds();
+  new MutationObserver(syncSubstackEmbeds).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const newsBox = document.getElementById('newsletterEmbed');
   if (newsBox) {
     const newsFrame = newsBox.querySelector('iframe');
