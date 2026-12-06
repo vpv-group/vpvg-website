@@ -1751,10 +1751,10 @@ iframe[src*="/recaptcha/"], iframe[data-substack] { color-scheme: light; }
 .hire-error a { color: inherit; text-decoration: underline; }
 .hire-error { font-size: 13px; line-height: 1.4; color: #ff6166; margin: 2px 0 6px; }
 [data-theme="light"] .hire-error { color: #cd2b31; }
-.hire-proof { margin-top: 18px; padding-top: 14px; border-top: 0.5px solid var(--separator); font-size: var(--t-caption-1, 12px); line-height: 1.45; color: var(--text-secondary); }
 .hire-next strong { font-weight: var(--w-semibold); }
 .hire-next { display: flex; gap: 10px; margin-bottom: 14px; font-size: var(--t-footnote); line-height: 1.4; color: var(--text-primary); }
 .hire-next-n { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: var(--t-caption-2); font-weight: var(--w-bold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.hire-proof { margin-top: 18px; padding-top: 14px; border-top: 0.5px solid var(--separator); font-size: var(--t-caption-1, 12px); line-height: 1.45; color: var(--text-secondary); }
 .hire-resp { margin-top: 16px; padding: 10px 12px; background: rgba(48, 209, 88, 0.1); border-radius: var(--r-md); font-size: var(--t-caption-1); color: #0b6b3a; border: 0.5px solid rgba(48, 209, 88, 0.3); line-height: 1.45; }
 [data-theme="dark"] .hire-resp { color: #7ee2a0; }
 .hire-success { padding: 60px 40px; text-align: center; animation: slideUp 0.5s var(--ease-spring); }
@@ -1808,7 +1808,7 @@ iframe[src*="/recaptcha/"], iframe[data-substack] { color-scheme: light; }
   color: var(--text-primary); background: var(--fill-secondary); transition: background 0.12s; }
 .bk-btn:hover { background: var(--fill-primary, rgba(120,120,128,0.36)); }
 .bk-zip { float: right; margin-top: -4px; }
-a.bk-btn { display: inline-block; text-decoration: none; }
+a.bk-btn { text-decoration: none; }  /* display comes from the shared pill rules (inline-flex, centred) */
 .file-viewer pre.bk-ascii { font-size: 7.4px; line-height: 1.2; white-space: pre; overflow-x: auto; color: var(--text-primary); }
 
 /* TERMINAL */
@@ -2612,6 +2612,7 @@ a.site-dropdown-item { text-decoration: none; }
 }
 .browser-tab .tab-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
 .browser-new-tab {
+  appearance: none; border: 0; background: transparent; padding: 0; font-family: inherit;
   width: 28px; height: 28px;
   border-radius: 50%;
   display: inline-flex;
@@ -2644,7 +2645,10 @@ a.site-dropdown-item { text-decoration: none; }
 }
 .browser-tool-btn:hover { background: rgba(255,255,255,0.08); }
 .browser-tool-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.browser-tool-btn.disabled { color: #5f6368; cursor: default; }
+.browser-tool-btn.disabled, .browser-tool-btn:disabled { color: #5f6368; cursor: default; }
+.browser-tool-btn.disabled:hover, .browser-tool-btn:disabled:hover { background: transparent; }
+.browser-tool-btn[aria-expanded="true"] { background: rgba(255,255,255,0.12); }
+.browser-tool-btn:focus-visible, .browser-new-tab:focus-visible { outline: none; box-shadow: 0 0 0 2px #8ab4f8; }
 .browser-url-bar {
   flex: 1;
   margin: 0 6px;
@@ -2660,6 +2664,7 @@ a.site-dropdown-item { text-decoration: none; }
   border: 1px solid transparent;
 }
 .browser-url-bar svg { width: 14px; height: 14px; color: #9aa0a6; flex-shrink: 0; fill: currentColor; }
+.browser-url-bar.is-empty svg { visibility: hidden; }
 .browser-url-bar input {
   flex: 1;
   background: transparent;
@@ -2676,10 +2681,10 @@ a.site-dropdown-item { text-decoration: none; }
   position: relative;
   overflow: hidden;
 }
-/* Sites render as on a full-size desktop and are scaled down to fit (like zooming out to 60%),
-   so the laptop browser shows much more of each page */
+/* Sites lay out on a 1280px-wide desktop and are scaled to fit the window (setupBrowser sets the
+   zoom from the window width; 0.72 is a 920px window) */
 .browser-iframe {
-  --browser-zoom: 0.6;
+  --browser-zoom: 0.72;
   display: block;
   width: calc(100% / var(--browser-zoom));
   height: calc(100% / var(--browser-zoom));
@@ -2717,6 +2722,38 @@ a.site-dropdown-item { text-decoration: none; }
 }
 .browser-embed-page.show { display: flex; }
 .browser-embed { margin: auto; max-width: 100%; }
+/* Bookmarks menu (toolbar) and the New Tab page: the sites the Brands and Resources menus open */
+.browser-bookmarks {
+  position: absolute; right: 8px; z-index: 5; display: none;
+  min-width: 240px; padding: 6px; background: #292a2d; border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.08);
+}
+.browser-bookmarks.open { display: block; }
+.browser-bookmarks-title { padding: 6px 10px 4px; font-size: 11px; font-weight: 500; color: #9aa0a6; }
+.browser-bookmark {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px;
+  border: 0; border-radius: 6px; background: transparent; color: #e8eaed;
+  font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+}
+.browser-bookmark:hover, .browser-bookmark:focus-visible { background: rgba(255,255,255,0.08); outline: none; }
+.browser-bookmark .icon { display: flex; flex-shrink: 0; }
+.browser-bookmark img { width: 16px; height: 16px; border-radius: 2px; object-fit: contain; }
+.browser-bookmark .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.browser-start-page {
+  position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+  gap: 28px; padding: 20px; background: #202124; color: #e8eaed; overflow: auto;
+}
+.browser-start-page.show { display: flex; }
+.browser-start-mark { width: 56px; height: 56px; color: #e8eaed; flex-shrink: 0; }
+.browser-start-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 660px; }
+.browser-start-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; width: 128px; padding: 14px 6px 12px;
+  border: 0; border-radius: 8px; background: transparent; color: #e8eaed; font: inherit; font-size: 12px; cursor: pointer;
+}
+.browser-start-tile:hover, .browser-start-tile:focus-visible { background: rgba(255,255,255,0.06); outline: none; }
+.browser-start-tile .icon { width: 48px; height: 48px; border-radius: 50%; background: #35363a; display: grid; place-items: center; }
+.browser-start-tile img { width: 24px; height: 24px; object-fit: contain; }
+.browser-start-tile .label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .browser-embed iframe { display: block; max-width: 100%; }
 .browser-embed-fallback { display: none; }
 /* Frame blocked by the host page: same footprint, a link card instead of the form */
@@ -3774,23 +3811,23 @@ a.site-dropdown-item { text-decoration: none; }
                   <span class="tl max" id="browserMax" title="Maximize"></span>
                 </div>
                 <div class="browser-tabs-container" id="browserTabs"></div>
-                <div class="browser-new-tab" id="browserNewTab" title="New tab">+</div>
+                <button type="button" class="browser-new-tab" id="browserNewTab" title="New tab" aria-label="New tab">+</button>
               </div>
               <div class="browser-toolbar">
-                <button class="browser-tool-btn disabled" title="Back">
+                <button class="browser-tool-btn disabled" id="browserBack" title="Back" aria-label="Back" disabled>
                   <svg viewBox="0 0 24 24"><path d="M15 18 L9 12 L15 6"/></svg>
                 </button>
-                <button class="browser-tool-btn disabled" title="Forward">
+                <button class="browser-tool-btn disabled" id="browserForward" title="Forward" aria-label="Forward" disabled>
                   <svg viewBox="0 0 24 24"><path d="M9 6 L15 12 L9 18"/></svg>
                 </button>
-                <button class="browser-tool-btn" title="Reload" id="browserReload">
+                <button class="browser-tool-btn" title="Reload" aria-label="Reload" id="browserReload">
                   <svg viewBox="0 0 24 24"><path d="M3 12 A9 9 0 1 1 12 21"/><path d="M3 4 L3 12 L11 12"/></svg>
                 </button>
                 <div class="browser-url-bar">
                   <svg viewBox="0 0 16 16"><path d="M12 7V5A4 4 0 0 0 4 5V7H3V14H13V7ZM6 5A2 2 0 0 1 10 5V7H6Z"/></svg>
                   <input type="text" id="browserUrl" readonly value="">
                 </div>
-                <button class="browser-tool-btn" title="Bookmarks">
+                <button class="browser-tool-btn" id="browserBookmarks" title="Bookmarks" aria-label="Bookmarks" aria-haspopup="menu" aria-expanded="false">
                   <svg viewBox="0 0 24 24"><path d="M6 3 L18 3 L18 21 L12 17 L6 21 Z"/></svg>
                 </button>
               </div>
@@ -4348,7 +4385,7 @@ function renderHire() {
         <div class="hire-next"><div class="hire-next-n">1</div><div><strong>Tell us what you need.</strong> We review it and reply with a short Loom video.</div></div>
         <div class="hire-next"><div class="hire-next-n">2</div><div><strong>Scope the first sprint.</strong> A 30-minute call to match you with the right brand.</div></div>
         <div class="hire-next"><div class="hire-next-n">3</div><div><strong>See it working.</strong> A demo in your brand before the full project starts.</div></div>
-        <p class="hire-proof">We&rsquo;ve built, scaled, and sold software companies ourselves, including Vyten, our no-code app builder, which Shoutem acquired.</p>
+        <p class="hire-proof">We&rsquo;ve built, scaled, and sold software companies ourselves.</p>
       </div>
     </div>
   `;
@@ -6333,11 +6370,11 @@ new MutationObserver(() => fillYears()).observe(document.body, { childList: true
       const worst = incidents.reduce((m, i) => Math.max(m, RANK[i && i.current_worst_impact] || 1), 0);
       const lead = incidents.slice().sort((a, b) => (RANK[b.current_worst_impact] || 1) - (RANK[a.current_worst_impact] || 1))[0];
       const maint = Array.isArray(s.in_progress_maintenances) ? s.in_progress_maintenances : [];
-      if (worst === 3) set('major', 'Major outage.', lead && lead.url);
-      else if (worst === 2) set('partial', 'Partial outage.', lead && lead.url);
-      else if (worst === 1) set('degraded', 'Degraded performance.', lead && lead.url);
-      else if (maint.length) set('maintenance', 'Maintenance in progress.', maint[0] && maint[0].url);
-      else set('normal', 'All systems normal.', s.page_url);
+      if (worst === 3) set('major', 'Major outage', lead && lead.url);
+      else if (worst === 2) set('partial', 'Partial outage', lead && lead.url);
+      else if (worst === 1) set('degraded', 'Degraded performance', lead && lead.url);
+      else if (maint.length) set('maintenance', 'Maintenance in progress', maint[0] && maint[0].url);
+      else set('normal', 'All systems normal', s.page_url);
     } catch (e) {
       // Leave the neutral "System status" link rather than claim anything we couldn't check
       if (link.dataset.status === 'unknown') set('unknown', 'System status');
@@ -6801,11 +6838,49 @@ boot();
     }
   }
 
-  // ----- Tab state -----
-  const tabs = [];       // { host, url, title, settled }
+  // ----- Tabs and history -----
+  // Each tab keeps its own history like a real browser: entries [{ url, title }] and the index of the
+  // one showing. Pages we load go in with location.replace(), so they stay out of the visitor's own
+  // Back history. A page can also navigate by itself inside the frame (a link click). That adds an
+  // entry to the visitor's joint history, so Back/Forward step through those with history.back() /
+  // forward() (tab.back / tab.fwd count the steps we know are this tab's). The outer page sees that
+  // such a navigation happened but can't read a cross-site frame's address unless the site posts it
+  // (see the message listener below), so those entries can have url: null and the address bar shows
+  // the site's origin followed by "/…".
+  const NEWTAB = 'about:newtab';
+  const GUARD = 'about:blank?guard';
+  const tabs = [];       // { entries, index, back, fwd, settled }
   let activeIdx = -1;
   let loadTimer = null;
+  let ourLoad = null;    // a load we started, until its load event
+  let traversal = null;  // a history.back()/forward() we started, until its load event or timeout
+  let pendingReport = null, pushesSinceLoad = 0, pushedFirst = false;
+  let histLen = history.length, topHref = location.href;
+  const urlBar  = urlInput.closest('.browser-url-bar');
+  const backBtn = document.getElementById('browserBack');
+  const fwdBtn  = document.getElementById('browserForward');
 
+  const newTab = (url) => ({ entries: [{ url }], index: 0, back: 0, fwd: 0, settled: false });
+  const active = () => tabs[activeIdx];
+  const entry = (t) => t.entries[t.index];
+  const lastKnownUrl = (t) => { for (let i = t.index; i >= 0; i--) if (t.entries[i].url) return t.entries[i].url; return ''; };
+  const tabHost = (t) => { const u = lastKnownUrl(t); return u === NEWTAB ? '' : hostFromUrl(u); };
+  const tabTitle = (t) => entry(t).url === NEWTAB ? 'New Tab' : (entry(t).title || brandTitleFor(tabHost(t)));
+  function addressFor(t) {
+    const e = entry(t);
+    if (e.url) return e.url === NEWTAB ? '' : e.url;
+    try { return new URL(lastKnownUrl(t)).origin + '/…'; } catch (_) { return ''; }
+  }
+  const canBack = (t) => !!t && (t.back > 0 || t.entries.slice(0, t.index).some(e => e.url));
+  const canFwd  = (t) => !!t && t.index < t.entries.length - 1 && (t.fwd > 0 || !!t.entries[t.index + 1].url);
+  function syncToolbar() {
+    const t = active();
+    urlInput.value = t ? addressFor(t) : '';
+    urlBar.classList.toggle('is-empty', !urlInput.value);   // no lock icon on the New Tab page
+    [[backBtn, canBack(t)], [fwdBtn, canFwd(t)]].forEach(([b, on]) => { b.disabled = !on; b.classList.toggle('disabled', !on); });
+  }
+
+  const NEWTAB_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="#9aa0a6" stroke-width="1.5"/></svg>');
   function renderTabs() {
     tabsBox.innerHTML = '';
     tabs.forEach((t, i) => {
@@ -6816,8 +6891,9 @@ boot();
         <div class="tab-title"></div>
         <div class="tab-close">✕</div>
       `;
-      el.querySelector('.tab-favicon').src = faviconSrcFor(t.host);
-      el.querySelector('.tab-title').textContent = t.title;
+      const host = tabHost(t);
+      el.querySelector('.tab-favicon').src = host ? faviconSrcFor(host) : NEWTAB_ICON;
+      el.querySelector('.tab-title').textContent = tabTitle(t);
       el.querySelector('.tab-close').addEventListener('click', (ev) => {
         ev.stopPropagation();
         closeTab(i);
@@ -6830,7 +6906,8 @@ boot();
 
   // Message shown over the frame when a site can't be displayed in it
   function showFrameRefused(t) {
-    const blocked = blockedFrameHosts.has(frameHost(t.url));
+    const url = lastKnownUrl(t), host = tabHost(t);
+    const blocked = blockedFrameHosts.has(frameHost(url));
     const title = blocked ? 'Embedded sites are blocked here' : 'This site refused to load in a frame';
     const body = blocked
       ? "This view doesn't let other sites load inside the page. Open it in a new tab instead."
@@ -6840,58 +6917,233 @@ boot();
       <div style="text-align:center; max-width:360px; pointer-events:auto;">
         <div style="font-weight:600; color:#202124; margin-bottom:6px;">${title}</div>
         <div style="font-size:12.5px; color:#5f6368; margin-bottom:12px;">${body}</div>
-        <a href="${t.url}" target="_blank" rel="noopener" style="display:inline-block; padding:8px 14px; background:#1a73e8; color:#fff; border-radius:999px; text-decoration:none; font-weight:500; font-size:13px;">Open ${t.host} ↗</a>
+        <a href="${url}" target="_blank" rel="noopener" style="display:inline-block; padding:8px 14px; background:#1a73e8; color:#fff; border-radius:999px; text-decoration:none; font-weight:500; font-size:13px;">Open ${host} ↗</a>
       </div>`;
   }
 
-  function loadActiveTab(reload) {
-    if (activeIdx < 0 || activeIdx >= tabs.length) return;
-    const t = tabs[activeIdx];
-    urlInput.value = t.url;
-    clearTimeout(loadTimer);
-    loading.classList.remove('refused');
+  // Load a page into the frame. The first page is pushed on top of a blank guard page, so the frame
+  // has an entry of its own below everything this browser shows: a Back that ever overshoots lands
+  // there, where we notice it and step forward again, rather than leaving vpvg.com. Every later load
+  // replaces the current entry, so switching tabs or reloading doesn't add to the visitor's Back
+  // history. (The guard is set from script: Chrome treats a blank page from the iframe's own src as
+  // its untouched start page, which the next load replaces instead of stacking on.)
+  iframe.src = GUARD;
+  function frameGo(url, t, blank) {
+    ourLoad = { t, url, blank: !!blank };
+    if (!pushedFirst && !blank) { pushedFirst = true; iframe.src = url; return; }
+    try { iframe.contentWindow.location.replace(url); } catch (e) { iframe.src = url; }
+  }
+  const atGuard = () => { try { return iframe.contentWindow.location.href === GUARD; } catch (e) { return false; } };
 
-    // Embed tabs: nothing goes into the main frame, the embed page is shown instead
-    const isEmbed = !!(EMBED_PAGES[t.url] && embedPage && embedFrame);
+  // Show the active tab's current entry. `reload` keeps its place in joint history (a replace in
+  // the same spot); anything else starts it afresh.
+  function showActive(reload) {
+    const t = active();
+    if (!t) return;
+    // An entry whose address we never learned can't be loaded again: show the nearest one we know
+    if (!entry(t).url) { while (t.index > 0 && !entry(t).url) t.index--; reload = false; }
+    // Loading afresh reuses the frame's current history slot, so slot keys seen so far no longer apply
+    if (!reload) { t.back = 0; t.fwd = 0; t.entries.forEach(e => { e.key = null; }); }
+    const url = entry(t).url;
+    clearTimeout(loadTimer);
+    if (traversal) { clearTimeout(traversal.timer); traversal = null; }
+    loading.classList.remove('refused');
+    renderTabs(); syncToolbar();
+
+    // Embed tabs and the New Tab page: nothing goes into the main frame
+    const isEmbed = !!(EMBED_PAGES[url] && embedPage && embedFrame);
+    const isStart = url === NEWTAB;
     if (embedPage) embedPage.classList.toggle('show', isEmbed);
-    if (isEmbed) {
+    startPage.classList.toggle('show', isStart);
+    if (isEmbed || isStart) {
       t.settled = true;
       loading.classList.remove('show');
-      iframe.src = 'about:blank';
-      const blocked = embedBox.classList.contains('is-blocked');
-      if (!blocked && (reload === true || !embedFrame.getAttribute('src'))) embedFrame.src = embedFrame.dataset.src;
+      frameGo('about:blank', t, true);
+      if (isEmbed && !embedBox.classList.contains('is-blocked') && (reload === true || !embedFrame.getAttribute('src'))) {
+        const src = embedFrame.dataset.src;
+        if (embedFrame.getAttribute('src')) { try { embedFrame.contentWindow.location.replace(src); } catch (e) { embedFrame.src = src; } }
+        else embedFrame.src = src;
+      }
       return;
     }
 
-    loadingTx.textContent = 'Loading ' + t.host + '…';
+    loadingTx.textContent = 'Loading ' + hostFromUrl(url) + '…';
     loading.classList.add('show');
     t.settled = false;
-    iframe.src = t.url;
-
-    const onLoad = () => {
-      iframe.removeEventListener('load', onLoad);
-      t.settled = true;
-      if (tabs[activeIdx] !== t) return;
-      // A frame the host page blocked still fires "load" (for the browser's own error page)
-      if (blockedFrameHosts.has(frameHost(t.url))) showFrameRefused(t);
-      else loading.classList.remove('show');
-    };
-    iframe.addEventListener('load', onLoad);
-
+    frameGo(url, t);
     loadTimer = setTimeout(() => {
       if (t.settled) return;
       setTimeout(() => {
-        if (t.settled || tabs[activeIdx] !== t) return;
+        if (t.settled || active() !== t) return;
         showFrameRefused(t);
       }, 2500);
     }, 1000);
   }
 
+  // The page in the frame navigated by itself and added n entries (a link click, a pushState)
+  function framePushed(t, n) {
+    t.entries.length = t.index + 1;
+    for (let i = 0; i < n; i++) t.entries.push({ url: null });
+    t.index = t.entries.length - 1;
+    t.back += n; t.fwd = 0;
+    pushesSinceLoad += n;
+    renderTabs(); syncToolbar();
+  }
+  // history.length counts the visitor's whole joint history, frame entries included. A change while
+  // they're using the page in the frame is the frame navigating. Any other change (a #link on
+  // vpvg.com itself, another embed) sits on top of this tab's entries, so stop stepping through
+  // joint history until the tab is loaded afresh.
+  function checkHistory(fromFrame) {
+    const len = history.length, href = location.href;
+    if (len === histLen && href === topHref) return false;
+    const grew = len - histLen;
+    histLen = len;
+    const t = active();
+    if (href !== topHref) { topHref = href; if (t) { t.back = t.fwd = 0; syncToolbar(); } return false; }
+    if (!t || traversal || ourLoad) return false;
+    if (fromFrame || document.activeElement === iframe) { framePushed(t, t.fwd === 0 && grew > 0 ? grew : 1); return true; }
+    t.back = t.fwd = 0; syncToolbar();
+    return false;
+  }
+  setInterval(() => { if (win.classList.contains('open')) checkHistory(false); }, 400);
+
+  function applyReport(t, r) {
+    const e = entry(t);
+    e.url = r.href;
+    if (r.title) e.title = r.title;
+    if (r.key) e.key = r.key;
+    renderTabs(); syncToolbar();
+  }
+
+  // Step through joint history (delta -1 or 1), then call done on the frame's load (or after 1.5s,
+  // for a single-page app's history entry, which loads nothing)
+  function traverse(delta, done) {
+    if (traversal) clearTimeout(traversal.timer);
+    const tr = traversal = { delta, done };
+    tr.timer = setTimeout(() => finishTraversal(tr), 1500);
+    history.go(delta);
+  }
+  function finishTraversal(tr) {
+    if (traversal !== tr) return;
+    clearTimeout(tr.timer);
+    traversal = null;
+    histLen = history.length;
+    const t = active();
+    if (atGuard()) {
+      // Went past this tab's pages onto the guard (the visitor's own Back had moved the frame):
+      // step forward again, then load the page this tab is on, or the nearest one it knows, so the
+      // frame and the address bar agree
+      if (t) { t.back = 0; t.fwd = 0; }
+      traverse(1, () => showActive());
+      return;
+    }
+    if (tr.done) tr.done();
+  }
+
+  iframe.addEventListener('load', () => {
+    const t = active();
+    if (ourLoad) {
+      const o = ourLoad;
+      ourLoad = null; pushesSinceLoad = 0; histLen = history.length;
+      if (!t || o.t !== t || o.blank) return;
+      t.settled = true;
+      if (pendingReport) { applyReport(t, pendingReport); pendingReport = null; }
+      // A frame the host page blocked still fires "load" (for the browser's own error page)
+      if (blockedFrameHosts.has(frameHost(o.url))) showFrameRefused(t);
+      else loading.classList.remove('show');
+      return;
+    }
+    if (traversal) { finishTraversal(traversal); return; }
+    if (!t || atGuard()) { if (t) { t.back = t.fwd = 0; syncToolbar(); } return; }
+    // The page navigated by itself
+    if (checkHistory(true)) { pushesSinceLoad = 0; return; }   // a new entry: history.length changed
+    if (pushesSinceLoad) { pushesSinceLoad = 0; return; }      // the load of a push already counted
+    // Same length: a redirect, a click that replaced one forward entry, or the visitor's own
+    // Back/Forward. These look alike, so record a click as a new page but stop stepping through
+    // joint history either way.
+    if (document.activeElement === iframe) framePushed(t, 1);
+    pushesSinceLoad = 0;
+    t.back = t.fwd = 0;
+    syncToolbar();
+  });
+
+  // Sites can tell this browser which page they're on, on every load and in-page navigation:
+  //   parent.postMessage({ type: 'vpvg:location', href: location.href, title: document.title,
+  //                        key: navigation.currentEntry?.key }, 'https://vpvg.com')
+  // key (the Navigation API's id for a history slot) tells a new page from a replaced one, and spots
+  // the visitor's own Back/Forward moving the frame to a page this tab already has.
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (e.source !== iframe.contentWindow || !d || d.type !== 'vpvg:location' || typeof d.href !== 'string') return;
+    let u;
+    try { u = new URL(d.href); } catch (_) { return; }
+    if (u.origin !== e.origin) return;   // a page can only report its own address
+    const r = { href: u.href, title: typeof d.title === 'string' ? d.title.trim().slice(0, 120) : '',
+                key: typeof d.key === 'string' && d.key ? d.key.slice(0, 100) : null };
+    if (ourLoad) { pendingReport = r; return; }   // applied once the load we started finishes
+    const t = active();
+    if (!t) return;
+    const pushed = checkHistory(true);
+    const cur = entry(t);
+    if (!pushed && !traversal && r.key && cur.key && r.key !== cur.key) {
+      const j = t.entries.findIndex(x => x.key === r.key);
+      if (j !== -1) { t.index = j; t.back = t.fwd = 0; }   // moved by the visitor's own Back/Forward
+      else framePushed(t, 1);                              // a new page that history.length didn't show
+    }
+    applyReport(t, r);
+  });
+
+  function goBack() {
+    const t = active();
+    if (!canBack(t)) return;
+    if (t.back > 0) {
+      t.back--; t.fwd++; t.index--;
+      renderTabs(); syncToolbar();
+      traverse(-1);
+      return;
+    }
+    let i = t.index - 1;
+    while (i > 0 && !t.entries[i].url) i--;
+    t.index = i;
+    showActive();
+  }
+  function goForward() {
+    const t = active();
+    if (!canFwd(t)) return;
+    if (t.fwd > 0) {
+      t.fwd--; t.back++; t.index++;
+      renderTabs(); syncToolbar();
+      traverse(1);
+      return;
+    }
+    t.index++;
+    showActive();
+  }
+  // Reload the page that's showing. One whose address we never learned can still be reloaded by
+  // stepping back and forward again through joint history.
+  function reloadActive() {
+    const t = active();
+    if (!t) return;
+    if (entry(t).url || t.back === 0) { showActive(true); return; }
+    loadingTx.textContent = 'Loading ' + tabHost(t) + '…';
+    loading.classList.remove('refused');
+    loading.classList.add('show');
+    traverse(-1, () => traverse(1, () => loading.classList.remove('show')));
+  }
+  // Open a page in the active tab, as a new history entry (bookmarks, the New Tab page)
+  function navigate(url) {
+    const t = active();
+    if (!t) { openUrl(url); return; }
+    t.entries.length = t.index + 1;
+    t.entries.push({ url });
+    t.index++;
+    showActive();
+  }
+
   function switchToTab(idx) {
     if (idx < 0 || idx >= tabs.length || idx === activeIdx) return;
     activeIdx = idx;
-    renderTabs();
-    loadActiveTab();
+    showActive();
   }
 
   function closeTab(idx) {
@@ -6899,36 +7151,92 @@ boot();
     if (tabs.length === 0) { closeBrowser(); return; }
     if (activeIdx > idx) activeIdx--;
     else if (activeIdx === idx) activeIdx = Math.min(idx, tabs.length - 1);
-    renderTabs();
-    loadActiveTab();
+    showActive();
   }
 
   function openUrl(url, hostHint) {
-    const host = hostHint || hostFromUrl(url);
-    const title = brandTitleFor(host);
-
     // Dedupe by the full URL (not just host) so a chip pointing to a
     // different page on the same site opens in a NEW tab alongside the
     // original, instead of switching to it.
-    const existing = tabs.findIndex(t => t.url === url);
+    const existing = tabs.findIndex(t => entry(t).url === url);
     if (existing !== -1) {
       ensureBrowserVisible();
-      if (existing !== activeIdx) { activeIdx = existing; renderTabs(); loadActiveTab(); }
+      if (existing !== activeIdx) { activeIdx = existing; showActive(); }
       bringToFront();
       return;
     }
 
     // Otherwise add a new tab
-    tabs.push({ host, url, title, settled: false });
+    tabs.push(newTab(url));
     activeIdx = tabs.length - 1;
     ensureBrowserVisible();
-    renderTabs();
-    loadActiveTab();
+    showActive();
     bringToFront();
   }
 
   // Used by the desktop sticky note
   window.vpvOpenInBrowser = openUrl;
+
+  // ----- Bookmarks menu and the New Tab page: the sites the Brands and Resources menus open -----
+  const BOOKMARKS = [...new Set([
+    ...[...document.querySelectorAll('.site-dropdown-item[data-brand-url]')].map(b => b.dataset.brandUrl),
+    ...[...document.querySelectorAll('[data-nav-url]')].map(b => b.dataset.navUrl)
+  ])].map(url => { const host = hostFromUrl(url); return { url, host, title: brandTitleFor(host).split(/ [—·] /)[0] }; });
+  const bookmarkHTML = (cls) => BOOKMARKS.map((b, i) =>
+    `<button type="button" class="${cls}" data-bookmark="${i}"><span class="icon"><img src="" alt=""></span><span class="label"></span></button>`).join('');
+  const fillBookmarks = (root) => root.querySelectorAll('[data-bookmark]').forEach(el => {
+    const b = BOOKMARKS[+el.dataset.bookmark];
+    el.querySelector('img').src = faviconSrcFor(b.host);
+    el.querySelector('.label').textContent = b.title;
+    el.title = b.url;
+  });
+
+  const startPage = document.createElement('div');
+  startPage.className = 'browser-start-page';
+  startPage.innerHTML = `<svg class="browser-start-mark" role="img" aria-label="VPVG"><use href="#vpv-logo"/></svg>
+    <div class="browser-start-tiles">${bookmarkHTML('browser-start-tile')}</div>`;
+  fillBookmarks(startPage);
+  startPage.addEventListener('click', (e) => { const b = e.target.closest('[data-bookmark]'); if (b) navigate(BOOKMARKS[+b.dataset.bookmark].url); });
+  loading.before(startPage);
+
+  const bookmarksBtn = document.getElementById('browserBookmarks');
+  const bookmarksMenu = document.createElement('div');
+  bookmarksMenu.className = 'browser-bookmarks';
+  bookmarksMenu.setAttribute('role', 'menu');
+  bookmarksMenu.innerHTML = `<div class="browser-bookmarks-title">Bookmarks</div>${bookmarkHTML('browser-bookmark')}`;
+  bookmarksMenu.querySelectorAll('[data-bookmark]').forEach(el => el.setAttribute('role', 'menuitem'));
+  fillBookmarks(bookmarksMenu);
+  win.appendChild(bookmarksMenu);
+  const setBookmarksOpen = (open) => {
+    if (open) bookmarksMenu.style.top = (chromeEl.offsetTop + chromeEl.offsetHeight + 2) + 'px';
+    bookmarksMenu.classList.toggle('open', open);
+    bookmarksBtn.setAttribute('aria-expanded', String(open));
+  };
+  bookmarksBtn.addEventListener('click', (e) => { e.stopPropagation(); setBookmarksOpen(!bookmarksMenu.classList.contains('open')); });
+  bookmarksMenu.addEventListener('mousedown', (e) => e.stopPropagation());
+  bookmarksMenu.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-bookmark]');
+    if (!b) return;
+    setBookmarksOpen(false);
+    navigate(BOOKMARKS[+b.dataset.bookmark].url);
+  });
+  document.addEventListener('mousedown', (e) => { if (!bookmarksMenu.contains(e.target) && !bookmarksBtn.contains(e.target)) setBookmarksOpen(false); });
+  // Escape closes just the menu (it would otherwise close the whole browser window)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && bookmarksMenu.classList.contains('open')) { e.stopPropagation(); setBookmarksOpen(false); }
+  }, true);
+  window.addEventListener('blur', () => setBookmarksOpen(false));   // a click into the page in the frame
+
+  // ----- Zoom -----
+  // Every site lays out on a 1280px-wide desktop, scaled to fit the window. At that width the
+  // brand sites' content columns (1200-1250px) fill the window the same way, and a resized
+  // window scales the page rather than changing its layout.
+  const PAGE_WIDTH = 1280;
+  const contentEl = win.querySelector('.browser-content');
+  new ResizeObserver(([e]) => {
+    const w = e.contentRect.width;
+    if (w) iframe.style.setProperty('--browser-zoom', Math.min(1, Math.max(0.4, w / PAGE_WIDTH)).toFixed(4));
+  }).observe(contentEl);
 
   function ensureBrowserVisible() {
     const surface = win.offsetParent || win.parentElement;
@@ -6956,18 +7264,21 @@ boot();
   function closeBrowser() {
     win.classList.remove('open');
     win.classList.remove('minimized');
+    setBookmarksOpen(false);
     const pill = document.getElementById('browserRestorePill');
     if (pill) pill.classList.remove('show');
     setTimeout(() => {
-      iframe.src = 'about:blank';
       tabs.length = 0;
       activeIdx = -1;
+      if (traversal) { clearTimeout(traversal.timer); traversal = null; }
+      frameGo('about:blank', null, true);
       renderTabs();
+      syncToolbar();
       loading.classList.add('show');
       loading.classList.remove('refused');
       loadingTx.textContent = 'Loading…';
-      urlInput.value = '';
       if (embedPage) embedPage.classList.remove('show');
+      startPage.classList.remove('show');
     }, 250);
   }
 
@@ -7008,10 +7319,14 @@ boot();
   minBtn.addEventListener('click',   (e) => { e.stopPropagation(); minimizeBrowser(); });
   maxBtn.addEventListener('click',   (e) => { e.stopPropagation(); toggleMaxBrowser(); });
   restorePill.addEventListener('click', restoreBrowser);
-  reloadBtn.addEventListener('click', () => { if (activeIdx >= 0) loadActiveTab(true); });
+  backBtn.addEventListener('click', goBack);
+  fwdBtn.addEventListener('click', goForward);
+  reloadBtn.addEventListener('click', reloadActive);
   newTabBtn.addEventListener('click', () => {
-    // No homepage; nudge the user to pick one from the Brands dropdown
-    urlInput.focus?.();
+    tabs.push(newTab(NEWTAB));
+    activeIdx = tabs.length - 1;
+    ensureBrowserVisible();
+    showActive();
   });
 
   // Click anywhere on the window → bring to front
@@ -7145,8 +7460,8 @@ boot();
       if (frameHost(f.dataset.src) === host) f.parentElement.classList.add('is-blocked');
     });
     // A browser tab trying to show that site gets the message instead of an error page
-    const t = tabs[activeIdx];
-    if (t && !EMBED_PAGES[t.url] && frameHost(t.url) === host) showFrameRefused(t);
+    const t = active();
+    if (t && entry(t).url && !EMBED_PAGES[entry(t).url] && frameHost(entry(t).url) === host) showFrameRefused(t);
   });
   // Substack embeds: transparent, plus Substack's light text (light=1) when the site is dark.
   // A theme change reloads any embed already showing so its text stays readable.
