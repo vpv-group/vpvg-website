@@ -275,6 +275,9 @@ input, textarea { user-select: text; }
 .desktop-view {
   position: relative;
   width: 100%;
+  /* The spotlight glow below is wider than the page; clip it sideways (not vertically) so it
+     never adds a horizontal scrollbar */
+  overflow-x: clip;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3568,6 +3571,7 @@ a.site-dropdown-item { text-decoration: none; }
 </nav>
 <button type="button" class="m-tab-more glass-surface" id="mTabMore" aria-label="More" aria-expanded="false" aria-controls="siteMobileMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M5 8h14"/><path class="m3" d="M5 16h14"/></svg></button>
 
+<main id="main">
 <!-- ============ DESKTOP VIEW ============ -->
 <div class="desktop-view">
   <div class="macbook">
@@ -3916,6 +3920,8 @@ a.site-dropdown-item { text-decoration: none; }
   </div>
 </section>
 
+</main>
+
 <!-- ============ SITE FOOTER (Vercel-style) ============ -->
 <footer class="site-footer">
   <div class="site-footer-inner">
@@ -3997,7 +4003,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=9e9eae6538';
+    s.src = '/app.js?v=3c07941911';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

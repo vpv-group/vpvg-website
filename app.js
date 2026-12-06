@@ -1692,6 +1692,23 @@ function buildDock() {
   dock.appendChild(bg);
 
   setupDockMagnification(dock);
+  fitDockToScreen(dock, totalItems);
+}
+
+// The dock grid (icons plus the invisible spacer slots either side) is 19 slots of 44px. On
+// narrower laptop screens (iPad, small windows) it would be wider than the screen and push the
+// whole page sideways, so the icon size shrinks to fit, down to 28px.
+function fitDockToScreen(dock, items) {
+  const host = dock.offsetParent || dock.parentElement;
+  if (!host || !window.ResizeObserver) return;
+  const GAP = 4, MAX = 44, MIN = 28;
+  new ResizeObserver(() => {
+    const w = host.clientWidth;
+    if (!w) return;
+    const size = Math.max(MIN, Math.min(MAX, Math.floor((w - 16 - GAP * (items - 1)) / items)));
+    dock.style.setProperty('--element-width-unitless', size);
+    dock.style.setProperty('--container-left', dock.getBoundingClientRect().left + 'px');
+  }).observe(host);
 }
 
 // Pure-CSS magnification driven by one custom property. JavaScript only writes
