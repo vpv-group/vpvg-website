@@ -632,10 +632,11 @@ input, textarea { user-select: text; }
 .wg-todo-check svg { width: 10px; height: 10px; fill: none; stroke: #2c2c30; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.15s ease; }
 .wg-todo-check[aria-checked="true"] { background: #fff; border-color: #fff; }
 .wg-todo-check[aria-checked="true"] svg { opacity: 1; }
-.wg-todo-body { min-width: 0; }
+.wg-todo-body { flex: 1; align-self: stretch; min-width: 0; display: flex; flex-direction: column; }
 .wg-todo-text { margin: 0 0 10px; font-size: 12.5px; font-weight: 500; line-height: 1.32; transition: color 0.15s ease; }
 .wg-todo.done .wg-todo-text { color: rgba(255,255,255,0.6); }
-.wg-todo-qr { display: block; width: 132px; height: 132px; border-radius: 10px; pointer-events: none; }
+/* Same size and right edge as the Latest Post cover, so the two line up when stacked */
+.wg-todo-qr { display: block; width: 112px; height: 112px; margin: auto 0 0 auto; border-radius: 10px; pointer-events: none; }
 /* Latest Post (Apple News' Top Stories layout): heading, source, headline; cover on the right */
 .wg-news { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; align-items: end; cursor: pointer; }
 .wg-news:focus-visible { outline: 2px solid rgba(255,255,255,0.8); outline-offset: 2px; }
@@ -643,7 +644,7 @@ input, textarea { user-select: text; }
 .wg-news-head { font-size: 17px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: rgba(255,255,255,0.62); transition: color 0.2s ease; }
 .wg-news-src { margin-top: 6px; font-size: 9.5px; font-weight: 800; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
 .wg-news-title { margin-top: 3px; font-size: 13.5px; font-weight: 700; line-height: 1.24; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.wg-news-img { width: 112px; height: 104px; object-fit: cover; border-radius: 10px; pointer-events: none; background: rgba(255,255,255,0.12); }
+.wg-news-img { width: 112px; height: 112px; object-fit: cover; border-radius: 10px; pointer-events: none; background: rgba(255,255,255,0.12); }
 .wg-news-logo { position: absolute; top: 13px; right: 14px; width: 15px; height: 15px; fill: rgba(255,255,255,0.62); transition: fill 0.2s ease; }
 .desk-widgets.arranging .wg-news-head { color: #ff6719; }
 .desk-widgets.arranging .wg-news-logo { fill: #ff6719; }
