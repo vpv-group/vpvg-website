@@ -282,6 +282,8 @@ input, textarea { user-select: text; }
   pointer-events: none;
   z-index: 0;
 }
+/* The dark spotlight only reads as a glow on the dark page; on white it's a grey smudge */
+[data-theme="light"] .desktop-view::before { display: none; }
 .macbook {
   width: min(94vw, 1200px);
   aspect-ratio: 16 / 10;
@@ -308,7 +310,7 @@ input, textarea { user-select: text; }
     aspect-ratio: 1036 / 632;
     /* PNG with transparent background so the page's dark backdrop
        (and the radial spotlight behind it) shows through cleanly. */
-    background: url('laptop-frame.png') center / 100% 100% no-repeat;
+    background: url('laptop-frame.svg') center / 100% 100% no-repeat;  /* vector: sharp at any size */
   }
   .macbook .mac-body {
     background: transparent !important;

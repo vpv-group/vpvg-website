@@ -9,7 +9,7 @@ Live at **https://vpvg.com**. Hosted free on GitHub Pages.
 | File | What it is |
 |---|---|
 | `index.html` | The whole site: page, laptop desktop, phone view, every app, styles and scripts in one file |
-| `laptop-frame.png` | MacBook frame around the desktop |
+| `laptop-frame.svg` | MacBook frame around the desktop (vector) |
 | `wallpaper-forest.jpg`, `wallpaper-forest-thumb.jpg` | Default wallpaper and its Control Center thumbnail (photo by Shutter Speed on Unsplash) |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Browser, home screen and app icons |
 | `og-image.png` | 1200×630 preview image for links shared on LinkedIn, Slack, iMessage and X |
