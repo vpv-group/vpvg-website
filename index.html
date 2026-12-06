@@ -399,6 +399,17 @@ input, textarea { user-select: text; }
     height: 575vh;
     margin-top: calc(-1 * var(--header-height, 64px));     /* the picture runs under the header */
   }
+  /* Over the photo the menu is white, semibold, with a soft dark halo (the grey measured 1.2-2.8:1
+     on the bright leaves; white alone 3-3.9:1; with the halo it clears 4.5:1). As the gradient
+     comes in on scroll (--hdr-t 0 -> 1, set by the intro script) it fades back to the usual grey
+     at normal weight. Dark theme only: in light theme the bar is solid. */
+  .xdr-js:not([data-theme="light"]) .site-nav-item {
+    color: color-mix(in srgb, #ffffff calc((1 - var(--hdr-t, 0)) * 100%), var(--ds-gray-900));
+    font-weight: calc(600 - 200 * var(--hdr-t, 0));
+    text-shadow: 0 0 10px rgba(0, 0, 0, calc(0.6 * (1 - var(--hdr-t, 0)))), 0 1px 2px rgba(0, 0, 0, calc(0.5 * (1 - var(--hdr-t, 0))));
+  }
+  .xdr-js:not([data-theme="light"]) .site-nav-item:hover { color: var(--ds-gray-1000); }
+  .xdr-js:not([data-theme="light"]) .site-nav-item svg { opacity: calc(0.7 + 0.3 * (1 - var(--hdr-t, 0))); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, calc(0.5 * (1 - var(--hdr-t, 0))))); }
   /* Light theme: dark header text can't sit on the photo, so the bar is solid from the start */
   .xdr-js[data-theme="light"] .site-header { background: var(--ds-background-200); box-shadow: 0 1px 0 0 var(--ds-gray-alpha-400); }
   .xdr-js .xdr-stage { position: sticky; top: 0; }
@@ -4098,13 +4109,14 @@ a.site-dropdown-item { text-decoration: none; }
   // while the desktop comes up like macOS after login: menu bar, dock, widgets.
   function update() {
     raf = 0;
-    if (!g) { mac.style.transform = ''; mac.classList.add('xdr-done'); screen.classList.remove('xdr-boot', 'xdr-dark'); landed = true; setPhase('after', -1); return; }
+    if (!g) { document.documentElement.style.setProperty('--hdr-t', '1'); mac.style.transform = ''; mac.classList.add('xdr-done'); screen.classList.remove('xdr-boot', 'xdr-dark'); landed = true; setPhase('after', -1); return; }
     var y = (window.scrollY - g.top) / g.vh;   // window heights scrolled into the section
     var p = clamp(y / INTRO), out = seg(p, 0.34, 0.48);
     var h = 1 - seg(p, 0, 0.06);
     hint.style.opacity = h.toFixed(3); hint.style.visibility = h ? '' : 'hidden';
     line(l1, out); line(l2, out);
     scrim.style.opacity = (seg(p, 0, 0.18) * (1 - seg(p, 0.36, 0.50))).toFixed(3);
+    document.documentElement.style.setProperty('--hdr-t', seg(p, 0, 0.18).toFixed(3));   // header menu: white -> grey
     var e = ease(seg(p, 0.50, 0.96));
     landed = e >= 1;
     if (landed) { mac.style.transform = ''; mac.classList.add('xdr-done'); }   // landed: usable again
