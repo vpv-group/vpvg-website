@@ -412,8 +412,13 @@ input, textarea { user-select: text; }
   .xdr-js:not([data-theme="light"]) .site-nav-item svg { opacity: calc(0.7 + 0.3 * (1 - var(--hdr-t, 0))); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, calc(0.5 * (1 - var(--hdr-t, 0))))); }
   /* While the laptop is pinned the header's bottom line is hidden; it returns once the page
      scrolls on past the laptop (the script sets .xdr-pinned) */
-  .xdr-js .site-header { transition: box-shadow 0.25s ease; }
+  .xdr-js .site-header { transition: box-shadow 0.25s ease, background-color 0.25s ease; }
   .xdr-js .site-header.xdr-pinned, .xdr-js[data-theme="light"] .site-header.xdr-pinned { box-shadow: none; }
+  /* Once the laptop has landed and while it is pinned, the bar is transparent, so the page and the
+     laptop's glow run up behind it as one surface (nothing scrolls under it then: the stage is
+     pinned). Past the laptop it goes back to black (light theme: off-white) with its line. The
+     grey menu text stays above 7:1 on the backdrop, so it is unchanged. */
+  .xdr-js .site-header.xdr-pinned.xdr-landed, .xdr-js[data-theme="light"] .site-header.xdr-pinned.xdr-landed { background: transparent; }
   /* Light theme: dark header text can't sit on the photo, so the bar is solid from the start */
   .xdr-js[data-theme="light"] .site-header { background: var(--ds-background-200); box-shadow: 0 1px 0 0 var(--ds-gray-alpha-400); }
   .xdr-js .xdr-stage { position: sticky; top: 0; }
@@ -1617,6 +1622,16 @@ input, textarea { user-select: text; }
   text-transform: uppercase;
   backdrop-filter: blur(10px);
 }
+.app-site-btn {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  padding: 5px 11px; border: 0.5px solid rgba(255,255,255,0.35); border-radius: 999px;
+  background: rgba(255,255,255,0.22); color: #fff; backdrop-filter: blur(10px);
+  font: inherit; font-size: var(--t-caption-1); font-weight: var(--w-semibold); cursor: pointer;
+  transition: background .15s;
+}
+.app-site-btn:hover { background: rgba(255,255,255,0.34); }
+.app-site-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.app-site-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .app-hero-desc {
   font-size: var(--t-footnote);
   line-height: 1.5;
@@ -2226,6 +2241,8 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .mobile-window-head { padding: calc(env(safe-area-inset-top, 0px) + 16px) 20px 16px; color: #fff; position: relative; }
 .mobile-window-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.25); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; border: none; z-index: 2; }
 .mobile-window-head .app-hero-top { margin-bottom: 0; padding-right: 44px; }
+.mobile-site-row { margin-top: 12px; padding-left: 62px; }
+.mobile-site-row .app-site-btn { min-height: 36px; padding: 6px 14px; font-size: var(--t-footnote); }
 .mobile-window-head .app-icon-chip { width: 48px; height: 48px; border-radius: 12px; }
 .mobile-window-head .app-icon-chip svg { width: 28px; height: 28px; }
 .mobile-window-head .app-hero-name { font-size: var(--t-title-3); }
@@ -3671,7 +3688,7 @@ a.site-dropdown-item { text-decoration: none; }
         Brands
         <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4 L5 7 L8 4" stroke-linecap="round"/></svg>
         <div class="site-dropdown" role="menu">
-          <button class="site-dropdown-item" role="menuitem" data-brand-url="https://future.dev" data-brand-name="future.dev">
+          <button class="site-dropdown-item" role="menuitem" data-brand-url="https://future.dev" data-brand-app="future" data-brand-name="future.dev">
             <span class="site-dropdown-icon glass-future">
               <!-- Real future.dev favicon mark, rendered in white -->
               <svg class="brand-glyph" viewBox="-163.5 0 1600 1600" aria-hidden="true">
@@ -3683,7 +3700,7 @@ a.site-dropdown-item { text-decoration: none; }
               <span class="site-dropdown-sub">Custom AI software development</span>
             </span>
           </button>
-          <button class="site-dropdown-item" role="menuitem" data-brand-url="https://meetdream.com" data-brand-name="meetdream.com">
+          <button class="site-dropdown-item" role="menuitem" data-brand-url="https://meetdream.com" data-brand-app="dream" data-brand-name="meetdream.com">
             <span class="site-dropdown-icon glass-dream">
               <!-- Real meetdream.com favicon mark, rendered in white -->
               <svg class="brand-glyph" viewBox="0 0 1273 1273" aria-hidden="true">
@@ -4144,7 +4161,10 @@ a.site-dropdown-item { text-decoration: none; }
     else if (t < HOLD + STEPS * STEP) setPhase('tour', Math.floor((t - HOLD) / STEP));
     else if (t < HOLD + STEPS * STEP + TRY) setPhase('try', -1);
     else setPhase('after', -1);
-    if (hdr) hdr.classList.toggle('xdr-pinned', window.scrollY <= g.top + g.D + 1);   // until the laptop starts moving up
+    if (hdr) {
+      hdr.classList.toggle('xdr-pinned', window.scrollY <= g.top + g.D + 1);   // until the laptop starts moving up
+      hdr.classList.toggle('xdr-landed', landed);   // with xdr-pinned: header matches the backdrop
+    }
   }
   function queue() { if (!raf) raf = requestAnimationFrame(update); }
   measure(); update();
@@ -4294,12 +4314,13 @@ a.site-dropdown-item { text-decoration: none; }
       <div class="site-footer-col">
         <h4>Brands</h4>
         <ul>
-          <li><a href="https://www.future.dev" data-nav-url="https://future.dev" data-nav-host="future.dev">Future.dev</a></li>
-          <li><a href="https://meetdream.com" data-nav-url="https://meetdream.com" data-nav-host="meetdream.com">Meet Dream</a></li>
-          <li><a href="https://roofcloud.io" data-nav-url="https://roofcloud.io" data-nav-host="roofcloud.io">Roofcloud</a><span class="site-footer-tag">Beta</span></li>
-          <li><span class="site-footer-text">Gut Check</span><span class="site-footer-tag">Stealth</span></li>
-          <li><span class="site-footer-text">Trip Bingo</span><span class="site-footer-tag">Stealth</span></li>
-          <li><span class="site-footer-text">Headache Day</span><span class="site-footer-tag">Stealth</span></li>
+          <!-- Each brand opens its app on the laptop (a sheet on phones); the app's Website button opens the site -->
+          <li><a href="#" data-nav-app="future" data-brand-site="https://future.dev">Future.dev</a></li>
+          <li><a href="#" data-nav-app="dream" data-brand-site="https://meetdream.com">Meet Dream</a></li>
+          <li><a href="#" data-nav-app="roofcloud" data-brand-site="https://roofcloud.io">Roofcloud</a><span class="site-footer-tag">Beta</span></li>
+          <li><a href="#" data-nav-app="gutcheck">Gut Check</a><span class="site-footer-tag">Stealth</span></li>
+          <li><a href="#" data-nav-app="tripbingo">Trip Bingo</a><span class="site-footer-tag">Stealth</span></li>
+          <li><a href="#" data-nav-app="headache">Headache Day</a><span class="site-footer-tag">Stealth</span></li>
         </ul>
       </div>
       <div class="site-footer-col">
@@ -4363,7 +4384,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=63d9e38602';
+    s.src = '/app.js?v=c069ccd458';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

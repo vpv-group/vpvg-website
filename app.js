@@ -91,6 +91,10 @@ const allApps = { ...brands, ...utilities };
 // ============================================================
 // RENDER HELPERS (shared)
 // ============================================================
+// Website button for brands with a live site: loads it in the laptop's browser (a new tab on phones)
+function siteButton(b) {
+  return b.linkActive ? `<button type="button" class="app-site-btn" data-open-url="https://${b.link}" title="Open ${b.link} in the browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.9 1.9 2.75 3.9 2.75 6.25S9.9 12.35 8 14.25C6.1 12.35 5.25 10.35 5.25 8S6.1 3.65 8 1.75Z"/></svg>Website</button>` : '';
+}
 function renderHero(b) {
   return `
     <div class="app-hero ${b.gradient}">
@@ -101,6 +105,7 @@ function renderHero(b) {
           <div class="app-hero-tagline">${b.tagline}</div>
         </div>
         ${b.stage ? `<div class="app-stage-chip">${b.stage}</div>` : ''}
+        ${siteButton(b)}
       </div>
     </div>
   `;
@@ -2836,6 +2841,7 @@ function openMobileApp(key, iconEl) {
           <div class="app-hero-tagline">${b.tagline}</div>
         </div>
       </div>
+      ${b.linkActive ? `<div class="mobile-site-row">${siteButton(b)}</div>` : ''}
     `;
     mobileWindowBody.scrollTop = 0;
     mobileWindowBody.innerHTML = appLead(b) + bodyRenderers[key](b);
@@ -3501,7 +3507,8 @@ boot();
   // ----- Bookmarks menu and the New Tab page: the sites the Brands and Resources menus open -----
   const BOOKMARKS = [...new Set([
     ...[...document.querySelectorAll('.site-dropdown-item[data-brand-url]')].map(b => b.dataset.brandUrl),
-    ...[...document.querySelectorAll('[data-nav-url]')].map(b => b.dataset.navUrl)
+    ...[...document.querySelectorAll('[data-nav-url]')].map(b => b.dataset.navUrl),
+    ...[...document.querySelectorAll('[data-brand-site]')].map(b => b.dataset.brandSite)
   ])].map(url => { const host = hostFromUrl(url); return { url, host, title: brandTitleFor(host).split(/ [—·] /)[0] }; });
   const bookmarkHTML = (cls) => BOOKMARKS.map((b, i) =>
     `<button type="button" class="${cls}" data-bookmark="${i}"><span class="icon"><img src="" alt=""></span><span class="label"></span></button>`).join('');
@@ -3738,6 +3745,13 @@ boot();
       const chip = e.target.closest('[data-chip-url]');
       if (chip) {
         openUrl(chip.dataset.chipUrl, chip.dataset.chipHost || hostFromUrl(chip.dataset.chipUrl));
+      } else if (btn.dataset.brandApp) {
+        // Brands with a dock app open the app; its Website button loads the site in the browser
+        if (isPhone()) openPhoneApp(btn.dataset.brandApp);
+        else {
+          if (window.scrollY !== laptopTop()) window.scrollTo({ top: laptopTop(), behavior: 'smooth' });
+          if (typeof openDesktopApp === 'function') openDesktopApp(btn.dataset.brandApp, document.querySelector(`.dock-icon[data-app="${btn.dataset.brandApp}"]`) || btn);
+        }
       } else {
         openUrl(btn.dataset.brandUrl, btn.dataset.brandName);
       }
@@ -3850,6 +3864,7 @@ boot();
       const brand = e.target.closest('[data-brand-url]');
       const link = e.target.closest('.site-mobile-link');
       if (chip) openExternal(chip.dataset.chipUrl);
+      else if (brand && brand.dataset.brandApp) openPhoneApp(brand.dataset.brandApp);
       else if (brand) openExternal(brand.dataset.brandUrl);
       else if (link && link.dataset.mUrl) openExternal(link.dataset.mUrl);
       else if (link && link.dataset.mApp) openPhoneApp(link.dataset.mApp);
@@ -4289,7 +4304,7 @@ boot();
   }, true);
   // Opening any app or link brings everything back
   document.addEventListener('click', (e) => {
-    if (showing && e.target.closest('.dock-icon, .menubar, .spotlight, [data-nav-url], [data-open-url], [data-brand-url], [data-bookmark], .browser-restore-pill')) setTimeout(exit, 0);
+    if (showing && e.target.closest('.dock-icon, .menubar, .spotlight, [data-nav-url], [data-nav-app], [data-open-url], [data-brand-url], [data-bookmark], .browser-restore-pill')) setTimeout(exit, 0);
   }, true);
   // Track windows opening, closing and minimising: a window that appears while the desktop
   // is showing brings the rest back, and the widgets' muted state follows what is on screen
