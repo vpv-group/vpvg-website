@@ -3214,6 +3214,9 @@ a.site-dropdown-item { text-decoration: none; }
 .site-newsletter-mark { width: 64px; height: 64px; color: var(--ds-gray-1000); }
 .site-newsletter-byline { margin: 12px 0 8px; font-size: 14px; font-weight: 600; color: var(--ds-gray-1000); }
 .site-newsletter-signup .site-newsletter-embed { width: 100%; }
+/* Substack's frame ends 12px below its wordmark; taking that back lets the column centre on what is
+   visible, level with the copy beside it */
+.site-newsletter-signup .site-newsletter-embed:not(.is-blocked) { margin-bottom: -12px; }
 /* When the form is blocked its link card names the newsletter, so the mark and byline step aside */
 .site-newsletter-signup:has(.is-blocked) .site-newsletter-mark,
 .site-newsletter-signup:has(.is-blocked) .site-newsletter-byline { display: none; }
