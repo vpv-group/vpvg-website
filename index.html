@@ -410,6 +410,10 @@ input, textarea { user-select: text; }
   }
   .xdr-js:not([data-theme="light"]) .site-nav-item:hover { color: var(--ds-gray-1000); }
   .xdr-js:not([data-theme="light"]) .site-nav-item svg { opacity: calc(0.7 + 0.3 * (1 - var(--hdr-t, 0))); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, calc(0.5 * (1 - var(--hdr-t, 0))))); }
+  /* While the laptop is pinned the header's bottom line is hidden; it returns once the page
+     scrolls on past the laptop (the script sets .xdr-pinned) */
+  .xdr-js .site-header { transition: box-shadow 0.25s ease; }
+  .xdr-js .site-header.xdr-pinned, .xdr-js[data-theme="light"] .site-header.xdr-pinned { box-shadow: none; }
   /* Light theme: dark header text can't sit on the photo, so the bar is solid from the start */
   .xdr-js[data-theme="light"] .site-header { background: var(--ds-background-200); box-shadow: 0 1px 0 0 var(--ds-gray-alpha-400); }
   .xdr-js .xdr-stage { position: sticky; top: 0; }
@@ -4077,6 +4081,7 @@ a.site-dropdown-item { text-decoration: none; }
   // Scroll lengths, in window heights: the intro (zoom lands at 96% of it), then with the laptop
   // pinned in place: a pause, the three tour steps, and time to try the laptop
   var INTRO = 1.8, HOLD = 0.35, STEP = 0.6, STEPS = 3, TRY = 0.8;
+  var hdr = document.querySelector('.site-header');
   var g = null, raf = 0, landed = false, state = { phase: '', step: -1 };
   window.vpvIntro = state;
   function off(el, stop) { var x = 0, y = 0; while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
@@ -4139,6 +4144,7 @@ a.site-dropdown-item { text-decoration: none; }
     else if (t < HOLD + STEPS * STEP) setPhase('tour', Math.floor((t - HOLD) / STEP));
     else if (t < HOLD + STEPS * STEP + TRY) setPhase('try', -1);
     else setPhase('after', -1);
+    if (hdr) hdr.classList.toggle('xdr-pinned', window.scrollY <= g.top + g.D + 1);   // until the laptop starts moving up
   }
   function queue() { if (!raf) raf = requestAnimationFrame(update); }
   measure(); update();
