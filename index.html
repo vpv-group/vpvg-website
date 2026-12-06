@@ -1722,6 +1722,9 @@ html[data-form-success] .boot-screen { display: none; }
 .hire-compact .hire-label { margin-bottom: 3px; }
 .hire-compact .hire-textarea { min-height: 40px; }
 /* Selects: own chevron with room to breathe instead of the browser's arrow jammed at the edge */
+/* "Select industry" reads as a placeholder until an industry is picked */
+.hire-select:invalid { color: var(--text-tertiary); }
+.hire-select option { color: var(--text-primary); }
 .hire-select {
   appearance: none; -webkit-appearance: none;
   padding-right: 32px; cursor: pointer;
@@ -4301,8 +4304,9 @@ function renderAbout() {
 
 // HIRE THE TEAM
 function renderHire() {
-  // Salesforce Web-to-Lead (Slack CRM leads channel). Interested in, Timeline, and About your project
-  // have no Salesforce field of their own, so they are packed into the Location (street) field on submit.
+  // Salesforce Web-to-Lead (Slack CRM leads channel). Industry posts to the Lead's Industry picklist, so
+  // its options must match Salesforce's values exactly. Timeline has no Salesforce field of its own, so
+  // it goes into Description together with About your project on submit.
   return `
     <div class="hire-container" data-hire-root>
       <form class="hire-form" data-hire-form action="https://flow-force-4450.my.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00Diw000003DKnBEAW" method="POST" accept-charset="UTF-8">
@@ -4310,7 +4314,7 @@ function renderHire() {
         <input type="hidden" name="lead_source" value="Web">
         <input type="hidden" name="retURL" value="https://vpvg.com/#form-success">
         <input type="hidden" name="captcha_settings" value='{"keyname":"vpvg_website_key","fallback":"true","orgId":"00Diw000003DKnB","ts":""}'>
-        <input type="hidden" name="street" data-hire-street>
+        <input type="hidden" name="description" data-hire-description>
         <h2>Let's build software that fits.</h2>
         <p>Tell us about your business and what&rsquo;s slowing it down.</p>
         <input type="hidden" name="first_name" data-hire-first>
@@ -4324,7 +4328,7 @@ function renderHire() {
           <div class="hire-field"><label class="hire-label" for="phone">Phone</label><input class="hire-input" id="phone" name="phone" maxlength="40" type="tel" autocomplete="tel" placeholder="(615) 555-0100" required></div>
         </div>
         <div class="hire-row">
-          <div class="hire-field"><label class="hire-label" for="hire_interest">Interested in</label><select class="hire-select" id="hire_interest" data-hire="interest"><option>FranchiseOS</option><option>HealthOS</option><option>ServiceOS</option><option>Not sure yet</option></select></div>
+          <div class="hire-field"><label class="hire-label" for="hire_industry">Industry</label><select class="hire-select" id="hire_industry" name="industry" data-hire="industry" required><option value="" disabled selected>Select industry</option><option>Agriculture</option><option>Apparel</option><option>Banking</option><option>Biotechnology</option><option>Chemicals</option><option>Communications</option><option>Construction</option><option>Consulting</option><option>Education</option><option>Electronics</option><option>Energy</option><option>Engineering</option><option>Entertainment</option><option>Environmental</option><option>Finance</option><option>Food &amp; Beverage</option><option>Government</option><option>Healthcare</option><option>Hospitality</option><option>Insurance</option><option>Machinery</option><option>Manufacturing</option><option>Media</option><option>Not For Profit</option><option>Other</option><option>Recreation</option><option>Retail</option><option>Shipping</option><option>Technology</option><option>Telecommunications</option><option>Transportation</option><option>Utilities</option></select></div>
           <div class="hire-field"><label class="hire-label" for="hire_timeline">Timeline</label><select class="hire-select" id="hire_timeline" data-hire="timeline"><option>ASAP</option><option>Next 30 days</option><option>Next quarter</option><option>Just exploring</option></select></div>
         </div>
         <div class="hire-field"><label class="hire-label" for="hire_details">About your project <span class="hire-count" data-hire-count></span></label><textarea class="hire-textarea" id="hire_details" data-hire="details" rows="3" maxlength="180" required placeholder="What do you want to build, and who is it for? Deadlines and the tools you use today all help."></textarea></div>
@@ -5042,14 +5046,14 @@ function initHire(root) {
     const resp = form.querySelector('[name="g-recaptcha-response"]');
     if (!resp || !resp.value.trim()) { e.preventDefault(); showErr('Please complete the &ldquo;I&rsquo;m not a robot&rdquo; check.'); return; }
     const v = k => form.querySelector(`[data-hire="${k}"]`).value.trim();
-    // Salesforce wants first and last name: last word is the last name, the rest is the first
+    // Salesforce wants first and last name: last word is the last name, the rest is the first.
+    // A single word is the last name alone (Salesforce requires one) with no first name.
     const parts = v('name').split(/\s+/);
-    const last = parts.length > 1 ? parts.pop() : parts[0];
-    form.querySelector('[data-hire-first]').value = (parts.length ? parts.join(' ') : '').slice(0, 40);
-    form.querySelector('[data-hire-last]').value = last.slice(0, 40);
-    // Pack the fields Salesforce has no place for into Location (street, 255 characters max)
-    const packed = `Interested in: ${v('interest')}\nTimeline: ${v('timeline')}\nProject: ${v('details')}`;
-    form.querySelector('[data-hire-street]').value = packed.slice(0, 255);
+    const last = parts.pop();
+    form.querySelector('[data-hire-first]').value = parts.join(' ').slice(0, 40);
+    form.querySelector('[data-hire-last]').value = last.slice(0, 80);
+    // Timeline has no Salesforce field, so it leads the Description, followed by the project
+    form.querySelector('[data-hire-description]').value = `Timeline: ${v('timeline')}\nProject: ${v('details')}`;
     submit.disabled = true; submit.textContent = 'Sending…';
   });
 }
