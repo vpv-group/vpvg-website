@@ -1,0 +1,159 @@
+# VPV Group — full site text
+
+Source: https://vpvg.com/ · Updated 2026-12-06
+
+---
+
+# vpvg.com (agent view)
+
+Most software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so businesses get tools their team and customers actually use. Offices in Nashville, Denver, and Buenos Aires.
+
+**Get started:** hire the team at https://vpvg.com (Hire the team) or email hi@vpvg.com.
+
+## How it works
+
+1. Tell us what you need.
+2. Scope the first sprint on a 30-minute call.
+3. See a working demo in your brand before the full project starts.
+
+## Track record
+
+- Built and sold Vyten, our no-code app builder, to Shoutem.
+- Featured in Inc., Forbes, Fast Company, and Entrepreneur.
+
+## Brands
+
+- **Future.dev** (live): custom AI software built on the systems a business already runs. https://www.future.dev
+- **Meet Dream** (live): an AI Chief of Staff for software and app founders, plus free tools like the open-source Dream Starter Kit. https://meetdream.com
+- **RoofCloud** (beta): commercial roof monitoring from satellite, drone, and thermal imaging. https://roofcloud.io
+- **Gut Check**, **Trip Bingo**, **Headache Day** (stealth)
+- **Vyten** was acquired by Shoutem.
+
+## Leadership
+
+- Vincent Phamvan, https://github.com/vincentpv2
+- Abby Landes, https://github.com/abbyvpv
+- Franco Galan, https://github.com/f-galan
+
+## Resources
+
+- Vincent's Substack: https://vpvg.substack.com
+- Dream Starter Kit: https://github.com/vpv-group/dream-starter-kit
+- Brand Kit: logos and icons in the Files app
+- Status: https://status.vpvg.com
+
+## Contact
+
+- Email: hi@vpvg.com
+- LinkedIn: https://www.linkedin.com/company/vpvg/
+- Careers: email hi@vpvg.com with a GitHub or LinkedIn profile
+
+---
+
+# Why VPV Group
+
+Most software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so you get tools your team and customers actually use.
+
+## You shouldn't have to work around your software
+
+Tools that don't fit turn every week into workarounds, and agencies that disappear after launch leave you holding the problem. We've built, scaled, and sold software companies ourselves, so we build what we'd want to rely on.
+
+- **Built and sold Vyten,** our no-code app builder, to Shoutem.
+- **Featured in** Inc., Forbes, Fast Company, and Entrepreneur.
+- **Offices** in Nashville, Denver, and Buenos Aires.
+
+## How it works
+
+1. **Tell us what you need.** Share your business and what's slowing it down.
+2. **Scope the first sprint.** On a 30-minute call, we match you with the right brand and agree on a focused first sprint.
+3. **See it working.** Get a working demo in your brand before the full project starts.
+
+## Stop paying for software nobody uses
+
+Every month on the wrong tools costs you time, money, and customers. Work with a team that builds software your customers keep using, and keeps it running long after launch.
+
+**Hire the team:** open Hire the team in the dock, or email hi@vpvg.com.
+
+---
+
+# VPV Group Media Kit
+
+Everything press, partners, and event organizers need to write about VPV Group (VPVG) and its President, Vincent Phamvan.
+
+## Founder
+
+### Vincent Phamvan, President, VPV Group
+
+**Short bio (1 sentence)**
+
+Vincent Phamvan is the President of VPV Group (VPVG), a Nashville holding company that builds and runs software brands.
+
+**Medium bio (2 sentences)**
+
+Vincent Phamvan is the President of VPV Group (VPVG), a Nashville holding company that builds and runs software brands including Future.dev and Meet Dream. He founded Vyten, a no-code app builder acquired by Shoutem, and is a three-time CMO, a Nashville Business Journal 40 Under 40 honoree, and a Forbes Council member.
+
+**Full bio**
+
+Vincent Phamvan is the President of VPV Group (VPVG), an independent holding company in Nashville that builds and runs focused software brands. The portfolio includes Future.dev, which builds custom AI software on the systems a business already runs, and Meet Dream, an AI Chief of Staff for software and app founders. Before VPVG, he founded Vyten, a no-code app builder that was acquired by Shoutem.
+
+He is a three-time Chief Marketing Officer, formerly at Thrive Health Tech, which helps make health care easier; Teal, which simplifies the job search with career tools; and Simplr, an AI-powered enterprise CX startup, where he was responsible for the growth of new enterprise clients, including Vans, The North Face, Allbirds, and Calendly.
+
+Vincent is a 40 Under 40 Award recipient from the Nashville Business Journal and a Forbes Council member, and his work has been featured in Forbes, Inc., Entrepreneur, Fast Company, and The Tennessean. He holds a BA in Communication Studies from UCLA. His nonprofit interests are supporting and fundraising for at-risk youth development through organizations like Water Walkers, UCLA Unicamp, and St. Jude Children's Research Hospital.
+
+- **Forbes profile:** https://councils.forbes.com/profile/Vincent-Phamvan-Founder-Future-dev/6c2e2c5b-93f3-462d-9b27-5dc98af18e81
+- **LinkedIn:** https://www.linkedin.com/company/vpvg/
+- **GitHub:** https://github.com/vincentpv2
+- **Newsletter:** Vincent's Substack, https://vpvg.substack.com
+
+### Headshots
+
+High-resolution headshots (business, casual, and standing; square 2500×2500 and portrait 3840×5760) are available on request from **hi@vpvg.com**.
+
+## Company
+
+### Logos
+
+Every VPVG logo and app icon, in black, white, and gray, as SVG and PNG, is in **Brand Kit**. Use **Download all (.zip)** in the Brand Kit folder for the full set.
+
+### Tagline
+
+Software built to last.
+
+### One-liner
+
+Most software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so you get tools your team and customers actually use.
+
+### About us
+
+VPV Group is an independent holding company in Nashville. It builds and runs focused software brands, so businesses get tools that fit how they work. Offices in Nashville, Denver, and Buenos Aires.
+
+### Brands
+
+- **Future.dev** (live): custom AI software built on the systems a business already runs. https://www.future.dev
+- **Meet Dream** (live): an AI Chief of Staff for software and app founders, plus free tools like the open-source Dream Starter Kit. https://meetdream.com
+- **RoofCloud** (beta): commercial roof monitoring from satellite, drone, and thermal imaging. https://roofcloud.io
+- **Vyten**: a no-code builder for 15,000+ Shoutem apps, acquired by Shoutem.
+
+### Media mentions
+
+Vincent and VPVG's brands have been featured in Forbes, Inc., Fast Company, Entrepreneur, and The Tennessean.
+
+## Contact
+
+Press and partnerships: **hi@vpvg.com**
+
+
+---
+
+# Careers at VPV Group
+
+Want to build software people keep using, with a team that sticks around? We're always glad to hear from engineers, designers, marketers, and operators.
+
+## How to apply
+
+Email **hi@vpvg.com** with:
+
+- your GitHub profile or LinkedIn profile
+- a line or two on what you'd like to work on
+
+We read every message and reply when there's a fit.

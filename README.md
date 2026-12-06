@@ -1,1 +1,73 @@
-# vpvg-website
+# vpvg.com
+
+The website for **VPV Group (VPVG)**, an independent holding company that builds and runs focused software brands.
+
+Live at **https://vpvg.com**. Hosted free on GitHub Pages.
+
+## What's here
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole site: page, laptop desktop, phone view, every app, styles and scripts in one file |
+| `laptop-frame.png` | MacBook frame around the desktop |
+| `wallpaper-forest.jpg`, `wallpaper-forest-thumb.jpg` | Default wallpaper and its Control Center thumbnail (photo by Shutter Speed on Unsplash) |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Browser, home screen and app icons |
+| `og-image.png` | 1200×630 preview image for links shared on LinkedIn, Slack, iMessage and X |
+| `site.webmanifest` | App name and icons for "Add to Home Screen" |
+| `robots.txt` | Allows every search engine and AI crawler, and points to the sitemap |
+| `sitemap.xml` | Pages for search engines |
+| `llms.txt` | Short Markdown guide to VPVG for AI assistants ([llmstxt.org](https://llmstxt.org)) |
+| `llms-full.txt` | Every document on the site in one Markdown file, for AI assistants |
+| `404.html` | Sends unknown URLs back to the home page |
+| `CNAME` | Custom domain (`vpvg.com`) |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+There is no build step and nothing to install.
+
+## Publish on GitHub Pages
+
+1. Create a **public** repository (for example `vpv-group/vpvg.com`) and upload everything in this folder to the root of the `main` branch. GitHub Pages is free for public repositories; private repositories need a paid plan.
+2. In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
+3. Under **Custom domain**, enter `vpvg.com` and save. The `CNAME` file already contains it.
+4. At your DNS provider, point the domain at GitHub Pages:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` |
+   | AAAA | `@` | `2606:50c0:8001::153` |
+   | AAAA | `@` | `2606:50c0:8002::153` |
+   | AAAA | `@` | `2606:50c0:8003::153` |
+   | CNAME | `www` | `vpv-group.github.io` (your GitHub username or org + `.github.io`) |
+
+5. When the DNS check passes, tick **Enforce HTTPS**. The certificate is free and renews itself.
+6. Optional but recommended: verify the domain under your GitHub account or org (**Settings → Pages → Verified domains**) so nobody else can claim it.
+
+DNS changes can take up to a day to spread.
+
+## After it's live
+
+- **Hire form.** The form posts to Salesforce Web-to-Lead (your Slack CRM leads channel) and Salesforce sends visitors back to `https://vpvg.com/#form-success`, which opens a "received" message. In the Google reCAPTCHA admin for the site key used by the form, make sure `vpvg.com` is in the domain list. Send one test inquiry and check that it appears in Slack.
+- **System status.** The footer, account menu, About window and the terminal's `status` command read `https://status.vpvg.com/api/v1/summary`. Check that the footer shows "All systems normal" in green.
+- **Search.** Add the site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), then submit `https://vpvg.com/sitemap.xml`.
+- **Link previews.** Paste `https://vpvg.com` into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to check the preview card.
+
+## Editing
+
+Everything lives in `index.html`. Commit a change to `main` and GitHub Pages republishes in about a minute.
+
+- Page copy: the `site-hero`, `site-newsletter` and `site-footer` sections.
+- Brand apps: the `brands` object and `bodyRenderers`.
+- Files app documents (media kit, careers, privacy, terms): the `fileTexts` object.
+- Terminal commands: `terminalCommands` and `runCommand`.
+
+If you change the company description, update the `<meta name="description">`, the Open Graph tags, the JSON-LD block in `<head>`, and `llms.txt` / `llms-full.txt` to match.
+
+## Contact
+
+hi@vpvg.com
+
+© VPV Group, LLC. All rights reserved.

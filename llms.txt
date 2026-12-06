@@ -1,0 +1,36 @@
+# VPV Group
+
+> Most software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so you get tools your team and customers actually use. Offices in Nashville, Denver, and Buenos Aires. Contact: hi@vpvg.com.
+
+VPV Group (VPVG) is an independent holding company. Vincent Phamvan is its President. The website at https://vpvg.com/ is a single page with an interactive laptop (and a phone on mobile) that holds each brand as an app.
+
+## Brands
+
+- [Future.dev](https://www.future.dev): Custom AI software built on the systems a business already runs (POS, CRM, EMR, accounting). Live.
+- [Meet Dream](https://meetdream.com): AI Chief of Staff for software and app founders, plus free tools like the open-source Dream Starter Kit. Live.
+- [RoofCloud](https://roofcloud.io): Commercial roof monitoring from satellite, drone, and thermal imaging. Beta.
+- Gut Check, Trip Bingo, Headache Day: in stealth.
+- [Vyten](https://www.vyten.com/posts/vyten-is-now-powered-by-shoutem): No-code builder for 15,000+ Shoutem apps, acquired by Shoutem.
+
+## Work with us
+
+- [Hire the team](https://vpvg.com/): Open "Hire the team" on vpvg.com. We review your project and reply with a short Loom video, scope the first sprint on a 30-minute call, and show a working demo in your brand before the full project starts.
+- Email: hi@vpvg.com
+
+## Leadership
+
+- Vincent Phamvan, President: [GitHub](https://github.com/vincentpv2), [Forbes Councils](https://councils.forbes.com/profile/Vincent-Phamvan-Founder-Future-dev/6c2e2c5b-93f3-462d-9b27-5dc98af18e81)
+- Abby Landes: [GitHub](https://github.com/abbyvpv)
+- Franco Galan: [GitHub](https://github.com/f-galan)
+
+## Resources
+
+- [Full site text for LLMs](https://vpvg.com/llms-full.txt): every page, bio, and document on vpvg.com in Markdown
+- [Vincent's Substack](https://vpvg.substack.com): business, technology, and policy
+- [Dream Starter Kit](https://github.com/vpv-group/dream-starter-kit): open-source starter kit for web, iPhone, and Android apps
+- [System status](https://status.vpvg.com)
+- [LinkedIn](https://www.linkedin.com/company/vpvg/)
+
+## Optional
+
+- Brand Kit: VPVG logos and icons (SVG and PNG) and a media kit, in the Files app on https://vpvg.com/
