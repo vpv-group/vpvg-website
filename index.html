@@ -599,7 +599,7 @@ input, textarea { user-select: text; }
 .wg-date-day { font-size: 80px; font-weight: 700; line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 /* Weather */
 .wg-weather { display: flex; flex-direction: column; }
-.wg-w-city { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.wg-w-city { font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* visitor's city: can be long */
 .wg-w-temp { font-size: 42px; font-weight: 300; line-height: 1.08; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .wg-w-foot { margin-top: auto; }
 .wg-w-icon { display: block; width: 19px; height: 19px; margin-bottom: 3px; fill: #fff; }
@@ -3724,7 +3724,7 @@ a.site-dropdown-item { text-decoration: none; }
 
         <div class="desktop-surface" id="desktopSurface">
 
-          <!-- DESKTOP WIDGETS (macOS style): date, Nashville weather, world clock, to-do.
+          <!-- DESKTOP WIDGETS (macOS style): date, the visitor's local weather (Nashville by default), world clock, to-do.
                Designed at 308px wide; the script scales the stack to the screen (--ws) and lets
                it be dragged as a group. Date, clocks and weather are filled in by script. -->
           <div class="desk-widgets" id="deskWidgets">
@@ -4073,7 +4073,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=2da4a53b17';
+    s.src = '/app.js?v=06651eec6d';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

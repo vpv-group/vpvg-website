@@ -55,6 +55,7 @@ DNS changes can take up to a day to spread.
 
 - **Hire form.** The form posts to Salesforce Web-to-Lead (your Slack CRM leads channel) and Salesforce sends visitors back to `https://vpvg.com/#form-success`, which opens a "received" message. In the Google reCAPTCHA admin for the site key used by the form, make sure `vpvg.com` is in the domain list. Send one test inquiry and check that it appears in Slack.
 - **System status.** The footer, account menu, About window and the terminal's `status` command read `https://status.vpvg.com/api/v1/summary`. Check that the footer shows "All systems normal" in green.
+- **Weather widget.** Shows the visitor's own city: GeoJS finds it from their IP address, then the US National Weather Service (US) or MET Norway (elsewhere) gives the conditions. It falls back to Nashville when the city can't be found. All three are free with no key; MET Norway asks for the credit in the About window.
 - **Search.** Add the site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), then submit `https://vpvg.com/sitemap.xml`.
 - **Link previews.** Paste `https://vpvg.com` into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to check the preview card.
 

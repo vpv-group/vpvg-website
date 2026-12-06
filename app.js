@@ -266,6 +266,7 @@ function renderAbout() {
       <div class="about-legal">
         © <span data-year>${new Date().getFullYear()}</span> VPV Group, LLC.<br>All Rights Reserved.
         <div class="about-credit">Wallpaper photo by <a href="https://unsplash.com/@shutter_speed_?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Shutter Speed<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a> on <a href="https://unsplash.com/photos/dirt-path-through-autumn-forest-XAIQlqC1BfU?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+        <div class="about-credit">Weather from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">US National Weather Service<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a> and <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>); location by <a href="https://www.geojs.io/" target="_blank" rel="noopener">GeoJS<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
       </div>
     </div>
   `;
@@ -496,7 +497,7 @@ const fileTexts = {
   '/brands/README.md': `# Brands\n\nEach folder holds one VPV Group brand's context. Brand-level docs take precedence over organization docs.\n\n- **future-dev**: custom AI software built on the systems a business already runs. Live.\n- **meet-dream**: AI Chief of Staff for software and app founders, plus free tools like the Dream Starter Kit. Live.\n- **roofcloud**: commercial roof monitoring from satellite, drone, and thermal imaging. Beta.\n- **gut-check**, **trip-bingo**, **headache-day**: in stealth.\n\nMore brands are added here as they launch.`,
   '/why-vpv-group.md': `# Why VPV Group\n\nMost software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so you get tools your team and customers actually use.\n\n## You shouldn't have to work around your software\n\nTools that don't fit turn every week into workarounds, and agencies that disappear after launch leave you holding the problem. We've built, scaled, and sold software companies ourselves, so we build what we'd want to rely on.\n\n- **Built and sold Vyten,** our no-code app builder, to Shoutem.\n- **Featured in** Inc., Forbes, Fast Company, and Entrepreneur.\n- **Offices** in Nashville, Denver, and Buenos Aires.\n\n## How it works\n\n1. **Tell us what you need.** Share your business and what's slowing it down.\n2. **Scope the first sprint.** On a 30-minute call, we match you with the right brand and agree on a focused first sprint.\n3. **See it working.** Get a working demo in your brand before the full project starts.\n\n## Stop paying for software nobody uses\n\nEvery month on the wrong tools costs you time, money, and customers. Work with a team that builds software your customers keep using, and keeps it running long after launch.\n\n**Hire the team:** open Hire the team in the dock, or email hi@vpvg.com.`,
   '/agent-view.md': `# vpvg.com (agent view)\n\nMost software is built for someone else's business. VPV Group builds and runs focused software brands, from custom AI software to an AI Chief of Staff for app founders, so businesses get tools their team and customers actually use. Offices in Nashville, Denver, and Buenos Aires.\n\n**Get started:** hire the team at https://vpvg.com (Hire the team) or email hi@vpvg.com.\n\n## How it works\n\n1. Tell us what you need.\n2. Scope the first sprint on a 30-minute call.\n3. See a working demo in your brand before the full project starts.\n\n## Track record\n\n- Built and sold Vyten, our no-code app builder, to Shoutem.\n- Featured in Inc., Forbes, Fast Company, and Entrepreneur.\n\n## Brands\n\n- **Future.dev** (live): custom AI software built on the systems a business already runs. https://www.future.dev\n- **Meet Dream** (live): an AI Chief of Staff for software and app founders, plus free tools like the open-source Dream Starter Kit. https://meetdream.com\n- **RoofCloud** (beta): commercial roof monitoring from satellite, drone, and thermal imaging. https://roofcloud.io\n- **Gut Check**, **Trip Bingo**, **Headache Day** (stealth)\n- **Vyten** was acquired by Shoutem.\n\n## Leadership\n\n- Vincent Phamvan, https://github.com/vincentpv2\n- Abby Landes, https://github.com/abbyvpv\n- Franco Galan, https://github.com/f-galan\n\n## Resources\n\n- Vincent's Substack: https://vpvg.substack.com\n- Dream Starter Kit: https://github.com/vpv-group/dream-starter-kit\n- Brand Kit: logos and icons in the Files app\n- Status: https://status.vpvg.com\n\n## Contact\n\n- Email: hi@vpvg.com\n- LinkedIn: https://www.linkedin.com/company/vpvg/\n- Careers: email hi@vpvg.com with a GitHub or LinkedIn profile`,
-  '/privacy.md': `# Privacy\n\nThis page explains what vpvg.com does with information when you visit.\n\n## What we collect\n\n- **Nothing through accounts.** The site has no sign-up or login.\n- **Messages you send us.** If you email hi@vpvg.com or use Hire the team, we use what you send only to reply.\n- **Your widget layout.** If you rearrange the desktop widgets, your browser remembers the layout on your own device. It is not sent to us.\n\n## Services the page loads\n\n- **Google Fonts** for typography\n- **US National Weather Service** for the Nashville weather widget\n- **GitHub** for the Dream Starter Kit buttons\n- **Substack** for the newsletter signup\n\nEach of these receives the standard information a browser sends when it loads something, such as your IP address. Their own privacy policies apply.\n\n## Questions\n\nEmail **hi@vpvg.com**.`,
+  '/privacy.md': `# Privacy\n\nThis page explains what vpvg.com does with information when you visit.\n\n## What we collect\n\n- **Nothing through accounts.** The site has no sign-up or login.\n- **Messages you send us.** If you email hi@vpvg.com or use Hire the team, we use what you send only to reply.\n- **Your widget layout.** If you rearrange the desktop widgets, your browser remembers the layout on your own device. It is not sent to us.\n- **Your approximate location, for the weather widget.** The page looks up the city your IP address points to with GeoJS, then asks a weather service for that spot. The city and the reading are kept in your browser for a few hours and are not sent to us.\n\n## Services the page loads\n\n- **GeoJS** to find your approximate city from your IP address\n- **US National Weather Service** for the weather widget in the US, and when your location can't be found (Nashville)\n- **MET Norway** for the weather widget outside the US\n- **GitHub** for the Dream Starter Kit buttons\n- **Substack** for the newsletter signup\n\nEach of these receives the standard information a browser sends when it loads something, such as your IP address. Their own privacy policies apply.\n\n## Questions\n\nEmail **hi@vpvg.com**.`,
   '/terms.md': `# Terms\n\nBy using vpvg.com you agree to these terms.\n\n## Content\n\n- The site, its text, and the VPV Group logos are owned by VPV Group. The Brand Kit files may be used to refer to VPV Group.\n- Other names and logos shown, including press and partner logos, belong to their owners.\n\n## Links\n\nThe site links to other websites, including our brands, GitHub, LinkedIn, and Substack. We aren't responsible for their content or policies.\n\n## No warranty\n\nThe site is provided as is. Information on it may change without notice.\n\n## Contact\n\nEmail **hi@vpvg.com**.`,
   '/careers.md': `# Careers at VPV Group\n\nWant to build software people keep using, with a team that sticks around? We're always glad to hear from engineers, designers, marketers, and operators.\n\n## How to apply\n\nEmail **hi@vpvg.com** with:\n\n- your GitHub profile or LinkedIn profile\n- a line or two on what you'd like to work on\n\nWe read every message and reply when there's a fit.`,
   '/brand-kit/README.md': `# VPV Group Brand Kit\n\nLogos and icons for VPV Group (VPVG). Every file comes as SVG and PNG; **Download all (.zip)** in this folder saves the whole kit.\n\n## What's inside\n\n- \`logos/\` the VPVG mark (square) and wordmark (horizontal), each in black, white and gray\n- \`icons/\` app icons: the mark on a rounded square, in dark, light and gray\n- \`vpvg-ascii.md\` the VPVG wordmark as ASCII art, for terminals and READMEs\n\n## Colors\n\n- **Black** \`#000000\` on light backgrounds\n- **White** \`#FFFFFF\` on dark backgrounds and photos\n- **Gray** \`#8F8F8F\` for quiet placements, such as partner and press rows\n\n## Using the logo\n\n- Keep clear space around the logo of at least a quarter of its height.\n- Use the wordmark where there is room and the mark where space is tight, such as avatars and favicons.\n- Don't stretch, rotate, outline, or recolor the logo outside the colors above.\n\nQuestions: hi@vpvg.com`,
@@ -1984,7 +1985,7 @@ function toggleTheme() {
 // OSS badge + panel removed.
 
 // ============================================================
-// DESKTOP WIDGETS — date, Nashville weather, world clock, to-do (macOS style)
+// DESKTOP WIDGETS — date, local weather, world clock, to-do (macOS style)
 // ============================================================
 (function initDeskWidgets() {
   const stack = document.getElementById('deskWidgets');
@@ -2051,10 +2052,13 @@ function toggleTheme() {
   tick();
   setInterval(tick, 15000);
 
-  // ----- Weather: latest observation at Nashville International Airport, from the US
-  // National Weather Service (open data, no key). If it can't be reached the widget says so
-  // rather than showing a number that isn't current.
-  const WX = 'https://api.weather.gov/stations/KBNA/observations';
+  // ----- Weather where the visitor is.
+  // 1. Their city and coordinates from their IP address (GeoJS: free, no key, CORS).
+  // 2. Current conditions from the US National Weather Service for US visitors, and from
+  //    MET Norway (api.met.no, free incl. commercial use, CC BY 4.0, credited in About) elsewhere.
+  // 3. Nashville (the airport's NWS station) whenever any of that fails: blocked, VPN, timeout.
+  // Results are kept in the visitor's browser for a while so the services aren't called on
+  // every page view. Everything from these services is shown as plain text only.
   const CLOUD = '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.500 4.500 0 1 1 0 9Z"/>';
   const SMALL_CLOUD = '<path transform="translate(1.200 -1.500) scale(0.9)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.500 4.500 0 1 1 0 9Z"/>';
   const STROKE = 'fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"';
@@ -2080,37 +2084,134 @@ function toggleTheme() {
     if (/clear|fair|sunny/.test(t)) return night ? 'moon' : 'sun';
     return 'cloud';
   }
+  const STORE_WX = 'vpvg.weather.v1';
+  const LOC_TTL = 6 * 3600 * 1000, WX_TTL = 30 * 60 * 1000;
+  const NASHVILLE = { city: 'Nashville', cc: 'US', tz: 'America/Chicago', stations: ['KBNA'] };
+  const readStore = () => { try { return JSON.parse(localStorage.getItem(STORE_WX) || '{}') || {}; } catch (e) { return {}; } };
+  const writeStore = (o) => { try { localStorage.setItem(STORE_WX, JSON.stringify(o)); } catch (e) {} };
+  async function getJSON(url, ms = 6000) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctl.signal });
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  const clean = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+  const hourIn = (tz) => { try { return wallTime(tz, new Date()).h; } catch (e) { return new Date().getHours(); } };
+
+  // Visitor's location from their IP address
+  async function getLocation(store) {
+    if (store.loc && Date.now() - store.locTs < LOC_TTL) return store.loc;
+    const g = await getJSON('https://get.geojs.io/v1/ip/geo.json', 4000);
+    const lat = parseFloat(g.latitude), lon = parseFloat(g.longitude);
+    if (!isFinite(lat) || !isFinite(lon)) throw new Error('no coordinates');
+    const loc = {
+      city: clean(g.city, 22),   // no city means only the country is known: not precise enough
+      cc: clean(g.country_code, 2).toUpperCase(),
+      tz: clean(g.timezone, 40),
+      lat: +lat.toFixed(2), lon: +lon.toFixed(2)    // city-level is all IP location gives anyway
+    };
+    if (!loc.city) throw new Error('no city');
+    store.loc = loc; store.locTs = Date.now();
+    return loc;
+  }
+
+  // US: latest observation from the nearest NWS stations
+  async function nwsWeather(loc) {
+    if (!loc.stations) {
+      const pt = await getJSON(`https://api.weather.gov/points/${loc.lat},${loc.lon}`);
+      const list = await getJSON(pt.properties.observationStations);
+      loc.stations = (list.features || []).slice(0, 3).map(f => f.properties.stationIdentifier).filter(Boolean);
+      if (!loc.stations.length) throw new Error('no stations');
+    }
+    const usable = (f) => { const p = f && f.properties; return p && p.temperature && typeof p.temperature.value === 'number' ? p : null; };
+    // Some stations send no text description; the icon code still says what it's like
+    const NWS_ICON = { skc: ['Sunny', 'Clear'], few: ['Mostly Sunny', 'Mostly Clear'], sct: ['Partly Cloudy'], bkn: ['Mostly Cloudy'], ovc: ['Overcast'],
+      rain: ['Rain'], rain_showers: ['Showers'], rain_showers_hi: ['Showers'], tsra: ['Thunderstorms'], tsra_sct: ['Thunderstorms'], tsra_hi: ['Thunderstorms'],
+      snow: ['Snow'], rain_snow: ['Rain and Snow'], sleet: ['Sleet'], fzra: ['Freezing Rain'], fog: ['Fog'], haze: ['Haze'], smoke: ['Smoke'], wind_skc: ['Sunny', 'Clear'],
+      wind_few: ['Mostly Sunny', 'Mostly Clear'], wind_sct: ['Partly Cloudy'], wind_bkn: ['Mostly Cloudy'], wind_ovc: ['Overcast'] };
+    const fromIcon = (icon, night) => { const m = /\/(day|night)\/([a-z_]+)/.exec(icon); const t = m && NWS_ICON[m[2]]; return t ? t[night && t[1] ? 1 : 0] : ''; };
+    let fallback = null;
+    for (const id of loc.stations) {
+      const base = `https://api.weather.gov/stations/${encodeURIComponent(id)}/observations`;
+      let p = null;
+      try { p = usable(await getJSON(base + '/latest')); } catch (e) {}
+      // The newest report can arrive before its temperature has cleared quality control
+      if (!p) { try { p = ((await getJSON(base + '?limit=6')).features || []).map(usable).find(Boolean) || null; } catch (e) {} }
+      if (!p) continue;
+      const t = p.temperature;
+      const f = /degF/i.test(String(t.unitCode || '')) ? t.value : t.value * 9 / 5 + 32;
+      const icon = String(p.icon || '');
+      const night = /\/night\//.test(icon) ? true : /\/day\//.test(icon) ? false : (h => h < 6 || h >= 18)(hourIn(loc.tz || 'America/Chicago'));
+      const desc = clean(p.textDescription, 28) || fromIcon(icon, night);
+      const w = { temp: Math.round(f), unit: 'F', desc: desc || 'Current conditions', night, descKnown: !!desc };
+      if (desc) return w;
+      fallback = fallback || w;   // a temperature without conditions: try the next station first
+    }
+    if (fallback) return fallback;
+    throw new Error('no usable observation');
+  }
+
+  // Elsewhere: MET Norway's forecast for the current hour
+  const MET_TEXT = { clearsky: ['Sunny', 'Clear'], fair: ['Mostly Sunny', 'Mostly Clear'], partlycloudy: ['Partly Cloudy'], cloudy: ['Cloudy'], fog: ['Fog'] };
+  function metDescription(code) {
+    const night = /_night|_polartwilight/.test(code);
+    const base = code.replace(/_(day|night|polartwilight)$/, '');
+    if (MET_TEXT[base]) { const t = MET_TEXT[base]; return { desc: t[night && t[1] ? 1 : 0], night }; }
+    const amount = /^light/.test(base) ? 'Light ' : /^heavy/.test(base) ? 'Heavy ' : '';
+    let desc;
+    if (/thunder/.test(base)) desc = 'Thunderstorms';
+    else if (/sleet/.test(base)) desc = amount + 'Sleet';
+    else if (/snow/.test(base)) desc = amount + (/showers/.test(base) ? 'Snow Showers' : 'Snow');
+    else if (/rain/.test(base)) desc = /showers/.test(base) ? amount + 'Showers' : amount + 'Rain';
+    else desc = 'Current conditions';
+    return { desc, night };
+  }
+  async function metWeather(loc) {
+    const d = await getJSON(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${loc.lat}&lon=${loc.lon}`);
+    const now = Date.now() - 3600 * 1000;
+    const step = (d.properties.timeseries || []).find(s => Date.parse(s.time) >= now);
+    const c = step && step.data.instant.details.air_temperature;
+    if (typeof c !== 'number') throw new Error('no temperature');
+    const sym = (step.data.next_1_hours || step.data.next_6_hours || {}).summary;
+    const m = metDescription(String(sym && sym.symbol_code || ''));
+    if (!sym) { const h = hourIn(loc.tz); m.night = h < 6 || h >= 18; }
+    const f = loc.cc === 'US';   // °F only where it's the everyday unit
+    return { temp: Math.round(f ? c * 9 / 5 + 32 : c), unit: f ? 'F' : 'C', desc: m.desc, night: m.night };
+  }
+
   let hasWeather = false;
-  function showWeather(p) {
-    const t = p.temperature;
-    const f = /degF/i.test(String(t.unitCode || '')) ? t.value : t.value * 9 / 5 + 32;
-    let night;
-    if (/\/night\//.test(String(p.icon || ''))) night = true;
-    else if (/\/day\//.test(String(p.icon || ''))) night = false;
-    else { let h = 12; try { h = wallTime('America/Chicago', new Date()).h; } catch (e) {} night = h < 6 || h >= 18; }
-    // The description is text from an outside service: plain text only, kept short
-    const desc = String(p.textDescription || '').trim().slice(0, 28) || 'Current conditions';
-    $('wgTemp').textContent = Math.round(f) + '°';
-    $('wgCond').textContent = desc;
-    $('wgWIcon').innerHTML = ICONS[iconFor(desc, night)];
-    $('wgWeather').setAttribute('aria-label', `Nashville weather: ${Math.round(f)} degrees, ${desc}`);
+  function showWeather(city, w) {
+    document.querySelector('#wgWeather .wg-w-city').textContent = city;
+    $('wgTemp').textContent = w.temp + '°';
+    $('wgCond').textContent = w.desc;
+    $('wgWIcon').innerHTML = ICONS[iconFor(w.desc, w.night)];
+    $('wgWeather').setAttribute('aria-label', `${city} weather: ${w.temp} degrees ${w.unit === 'C' ? 'Celsius' : 'Fahrenheit'}, ${w.desc}`);
     hasWeather = true;
   }
   async function loadWeather() {
-    const usable = (f) => { const p = f && f.properties; return p && p.temperature && typeof p.temperature.value === 'number' ? p : null; };
+    const store = readStore();
+    if (store.wx && Date.now() - store.wxTs < WX_TTL && store.wxCity) { showWeather(store.wxCity, store.wx); return; }
+    let city, w;
     try {
-      let p = null;
-      const latest = await fetch(WX + '/latest');
-      if (latest.ok) p = usable(await latest.json());
-      // The newest report can arrive before its temperature has cleared quality control
-      if (!p) {
-        const recent = await fetch(WX + '?limit=6');
-        if (recent.ok) p = ((await recent.json()).features || []).map(usable).find(Boolean) || null;
-      }
-      if (!p) throw new Error('no usable observation');
-      showWeather(p);
+      const loc = await getLocation(store);
+      if (loc.cc === 'US') {
+        try { w = await nwsWeather(loc); } catch (e) {}
+        // No station nearby reported conditions (or none answered): MET Norway covers the US too
+        if (!w || !w.descKnown) { try { w = await metWeather(loc); } catch (e) { if (!w) throw e; } }
+      } else w = await metWeather(loc);
+      city = loc.city;
     } catch (e) {
-      if (hasWeather) return; // keep the last good reading on a failed refresh
+      // Fall back to Nashville
+      try { w = await nwsWeather({ ...NASHVILLE }); city = NASHVILLE.city; } catch (e2) {}
+    }
+    if (w) {
+      showWeather(city, w);
+      store.wx = w; store.wxCity = city; store.wxTs = Date.now();
+      writeStore(store);
+    } else if (!hasWeather) {   // keep the last good reading on a failed refresh
       $('wgTemp').textContent = '--°';
       $('wgCond').textContent = 'Weather unavailable';
       $('wgWIcon').innerHTML = ICONS.cloud;
@@ -2342,7 +2443,7 @@ document.getElementById('appleMenu').addEventListener('click', () => {
 const tourSteps = [
   { target: '.dock', title: 'This is the Dock.', body: 'Brand apps in the center. Utilities on either side — Hire the team, Files, Terminal. Click any app to open it.', pos: 'top' },
   { target: '#spotlightTrigger', title: 'Search with Spotlight.', body: 'Press ⌘K (or click this icon) to jump to any brand or command.', pos: 'bottom' },
-  { target: '#wgTodo', title: 'Widgets.', body: "Today's date, Nashville weather and the team's clocks; drag any widget to rearrange them. Click the to-do to open Vincent's Substack, or scan the code with your phone.", pos: 'right' },
+  { target: '#wgTodo', title: 'Widgets.', body: "Today's date, your local weather and the team's clocks; drag any widget to rearrange them. Click the to-do to open Vincent's Substack, or scan the code with your phone.", pos: 'right' },
   { target: '#ccTrigger', title: 'Control Center.', body: 'Toggle dark mode, pick a wallpaper, restart this tour anytime.', pos: 'bottom' }
 ];
 let tourIdx = 0;
