@@ -39,6 +39,7 @@ Most software is built for someone else's business. VPV Group builds and runs fo
 
 - Vincent's Substack: https://vpvg.substack.com
 - Dream Starter Kit: https://github.com/vpv-group/dream-starter-kit
+- Book a Consulting Call: https://book.vpvg.com/consulting (a focused 60-minute session with Vincent Phamvan, with tailored guidance and practical next steps)
 - Brand Kit: logos and icons in the Files app
 - Status: https://status.vpvg.com
 

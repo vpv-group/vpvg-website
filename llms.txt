@@ -27,6 +27,7 @@ VPV Group (VPVG) is an independent holding company. Vincent Phamvan is its Presi
 
 - [Full site text for LLMs](https://vpvg.com/llms-full.txt): every page, bio, and document on vpvg.com in Markdown
 - [Vincent's Substack](https://vpvg.substack.com): business, technology, and policy
+- [Book a Consulting Call](https://book.vpvg.com/consulting): a focused 60-minute session with Vincent Phamvan, with tailored guidance and practical next steps
 - [Dream Starter Kit](https://github.com/vpv-group/dream-starter-kit): open-source starter kit for web, iPhone, and Android apps
 - [System status](https://status.vpvg.com)
 - [LinkedIn](https://www.linkedin.com/company/vpvg/)
