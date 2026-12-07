@@ -71,6 +71,8 @@ The page lives in `index.html` and its scripts in `app.js`. Commit a change to `
 - Terminal commands: `terminalCommands` and `runCommand` (in `app.js`).
 - Vincent's headshots and bio downloads: the `media-kit/` folder. Edit `media-kit/vincent-phamvan-bio.md` or replace a `-2000.jpg` headshot, then run `python3 scripts/build-media-kit.py` to rebuild the smaller sizes, the WebP and PNG copies, the bio's .docx and .pdf, and the zip, and commit the results. Copy the new bio text into `fileTexts['/brand-kit/media-kit/vincent-phamvan-bio.md']` in `app.js` too. The Files app lists them through `MEDIA_KIT` (in `app.js`).
 
+Site icons: `favicon.svg`, `favicon.ico` (16/32/48), `favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png` (180, square: iOS rounds it), `icon-192.png` and `icon-512.png` (rounded, transparent corners) and `icon-maskable-512.png` (square with padding, for Android). If you replace them, bump the `?v=` on the icon links in `index.html` and `404.html` so browsers drop the cached ones.
+
 If you change the company description, update the `<meta name="description">`, the Open Graph tags, the JSON-LD block in `<head>`, and `llms.txt` / `llms-full.txt` to match.
 
 ## Contact
