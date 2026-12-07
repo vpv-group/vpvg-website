@@ -572,7 +572,7 @@ function renderFiles(path = '/') {
   const isFile = (name) => name.includes('.');
   const inKit = path === '/brand-kit' || path.startsWith('/brand-kit/');
   return `
-    <div class="files-container" data-files-root>
+    <div class="files-container" data-files-root data-path="${path}">
       <div class="files-sidebar${window.__filesNavOpen ? ' expanded' : ''}">
         <button type="button" class="files-sidebar-toggle" data-files-toggle aria-expanded="${window.__filesNavOpen ? 'true' : 'false'}">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 5 C1 4 2 3 3 3 L6 3 L7 4 L13 4 C14 4 15 5 15 6 L15 12 C15 13 14 14 13 14 L3 14 C2 14 1 13 1 12 Z"/></svg>
@@ -650,7 +650,7 @@ function renderFileViewer(path) {
   const name = path.split('/').pop();
   const backTo = path.slice(0, path.lastIndexOf('/')) || '/';
   const shell = (main) => `
-    <div class="files-container" data-files-root>
+    <div class="files-container" data-files-root data-path="${path}">
       <div class="files-sidebar is-viewer">
         <div class="files-sidebar-item" data-back="${backTo}">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -788,6 +788,44 @@ function renderFileViewer(path) {
   body += relatedHtml;
   return shell(`<div class="file-viewer">${body}${dl}</div>`);
 }
+
+// SHARE — every Files page has a link: vpvg.com/#/files/<path>. The share button opens the system share
+// sheet on phones and tablets, and copies the link with a toast on desktop.
+function filesShareUrl(path) {
+  return location.origin + '/#/files' + (path === '/' ? '/' : path.split('/').map(encodeURIComponent).join('/'));
+}
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-files-share]');
+  if (!btn) return;
+  e.preventDefault(); e.stopPropagation();
+  const scope = btn.closest('.window, .mobile-window') || document;
+  const root = scope.querySelector('[data-files-root]');
+  const path = (root && root.dataset.path) || '/';
+  const url = filesShareUrl(path);
+  const name = path === '/' ? 'vpvg-context' : path.split('/').pop();
+  const h1 = root && root.querySelector('.file-viewer h1');
+  const title = (h1 ? h1.textContent : name) + ' | VPV Group';
+  const touch = matchMedia('(pointer: coarse)').matches || matchMedia('(max-width: 767px)').matches;
+  if (touch && navigator.share) {
+    try { await navigator.share({ title, url }); } catch (err) { /* closed the sheet */ }
+    return;
+  }
+  if (await copyText(url)) vpvToast('Link copied to clipboard', url.replace(/^https?:\/\//, ''));
+  else vpvToast("Couldn't copy the link", url);
+});
+// Opening a shared link: vpvg.com/#/files/brand-kit/... opens Files at that page
+function openSharedFilesLink() {
+  const m = location.hash.match(/^#\/files(\/.*)?$/);
+  if (!m) return;
+  let path = '/';
+  try { path = decodeURIComponent(m[1] || '/').replace(/\/+$/, '') || '/'; } catch (e) {}
+  const exists = path === '/' || filesContent[path] || path in fileTexts || BRAND_KIT.files[path] || MEDIA_KIT.headshots[path] || MEDIA_KIT.docs[path];
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  // Wait for the scroll intro and the laptop to be ready
+  setTimeout(() => openFilesAt(exists ? path : '/'), 900);
+}
+window.addEventListener('hashchange', openSharedFilesLink);
+if (document.readyState === 'complete') openSharedFilesLink(); else window.addEventListener('load', openSharedFilesLink);
 
 // TOAST — a shadcn Sonner-style toast in the bottom-right corner of the page (outside the laptop)
 function vpvToast(title, desc) {
@@ -1843,6 +1881,7 @@ class AppWindow {
             <div class="traffic-light max" data-action="max"></div>
           </div>
           <div class="window-title">${b.title || b.name}</div>
+          ${this.app === 'files' ? `<button type="button" class="titlebar-share" data-files-share aria-label="Share this page" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}
         </div>
         <div class="window-content">${contentHtml}</div>
         <div class="resize-handle resize-n"  data-resize="n"></div>
@@ -1890,7 +1929,7 @@ class AppWindow {
     const titlebar = this.el.querySelector('.titlebar');
     let dragStart = null;
     titlebar.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.traffic-light') || fullScreen.is(this.el)) return;
+      if (e.target.closest('.traffic-light, .titlebar-share') || fullScreen.is(this.el)) return;
       dragStart = { x: e.clientX - this.posX, y: e.clientY - this.posY };
       titlebar.classList.add('dragging');
       windowManager.focus(this);
@@ -3063,6 +3102,7 @@ function openMobileApp(key, iconEl) {
       <button class="mobile-window-close" aria-label="Close">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3 L11 11 M11 3 L3 11" stroke-linecap="round"/></svg>
       </button>
+      ${key === 'files' ? `<button type="button" class="mobile-window-share" data-files-share aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}
       <div class="app-hero-top">
         <div class="app-icon-chip">${b.icon}</div>
         <div class="app-hero-text">

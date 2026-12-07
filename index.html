@@ -906,6 +906,10 @@ input, textarea { user-select: text; }
   color: var(--text-primary);
   pointer-events: none;
 }
+/* Files: share button at the right of the title bar */
+.titlebar-share { margin-left: auto; width: 24px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 5px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.titlebar-share:hover { background: var(--fill-tertiary); color: var(--text-primary); }
+.titlebar-share svg, .mobile-window-share svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .window-content {
   flex: 1;
   overflow-y: auto;
@@ -2292,6 +2296,8 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .mobile-window { position: fixed; inset: 0; background: var(--bg-primary); z-index: 100; overflow: hidden; opacity: 0; transform: scale(0.1); transition: opacity 0.35s var(--ease-smooth), transform 0.4s var(--ease-spring); pointer-events: none; display: flex; flex-direction: column; }
 .mobile-window.open { opacity: 1; transform: scale(1); pointer-events: auto; }
 .mobile-window-head { padding: calc(env(safe-area-inset-top, 0px) + 16px) 20px 16px; color: #fff; position: relative; }
+.mobile-window-share { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 60px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.25); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; border: none; z-index: 2; }
+.mobile-window-share svg { width: 16px; height: 16px; stroke-width: 2.3; margin-top: -2px; }
 .mobile-window-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.25); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; border: none; z-index: 2; }
 .mobile-window-head .app-hero-top { margin-bottom: 0; padding-right: 44px; }
 .mobile-site-row { margin-top: 12px; padding-left: 62px; }
@@ -3334,6 +3340,7 @@ a.site-dropdown-item { text-decoration: none; }
   .site-theme-switch button, .site-agent-btn { position: relative; }
   .site-theme-switch button::before, .site-agent-btn::before, .mobile-window-close::before { content: ""; position: absolute; inset: -10px; }
   .mobile-window-close::before { inset: -6px; }
+  .mobile-window-share::before { content: ""; position: absolute; inset: -6px; }
   .site-footer-tools { gap: 16px; }
   .mobile-window-body .hire-input, .mobile-window-body .hire-select { height: 44px; font-size: 16px; }
   .mobile-window-body .hire-textarea { font-size: 16px; }
@@ -4457,7 +4464,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=1ff9f0eb1f';
+    s.src = '/app.js?v=0bc4aac560';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
