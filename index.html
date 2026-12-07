@@ -1978,6 +1978,37 @@ iframe[src*="/recaptcha/"], iframe[data-substack] { color-scheme: light; }
 .file-viewer p { margin: 8px 0; font-size: var(--t-footnote); line-height: 1.6; color: var(--text-primary); }
 .file-viewer ul { margin: 8px 0 8px 20px; }
 .file-viewer li { font-size: var(--t-footnote); line-height: 1.6; color: var(--text-primary); }
+/* Vincent's bio: each length is a block that copies itself on click */
+.bio-copy { margin: 4px -10px; padding: 2px 10px 4px; border-radius: var(--r-md); cursor: pointer; transition: background .12s; }
+.bio-copy:hover, .bio-copy:focus-visible { background: var(--fill-tertiary); outline: none; }
+.bio-copy:active { background: var(--fill-secondary, var(--fill-tertiary)); }
+.bio-copy h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.bio-copy-hint { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--text-secondary); opacity: 0; transition: opacity .12s; white-space: nowrap; }
+.bio-copy-hint svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bio-copy:hover .bio-copy-hint, .bio-copy:focus-visible .bio-copy-hint { opacity: 1; }
+@media (hover: none) { .bio-copy-hint { opacity: 1; } }
+/* Sonner-style toast (shadcn): bottom-right of the page, above everything */
+.vpv-toaster { position: fixed; right: 24px; bottom: 24px; z-index: 100000; width: 356px; max-width: calc(100vw - 32px); pointer-events: none; }
+.vpv-toast {
+  position: absolute; right: 0; bottom: 0; width: 100%; box-sizing: border-box;
+  display: flex; align-items: flex-start; gap: 8px; padding: 14px 16px;
+  background: var(--ds-background-100); color: var(--ds-gray-1000);
+  border: 1px solid var(--ds-gray-alpha-400); border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: var(--font-sans, inherit); font-size: 13px; line-height: 1.5;
+  opacity: 0; transform: translateY(100%); transition: opacity .25s ease, transform .35s cubic-bezier(.21,1.02,.73,1);
+}
+.vpv-toast.show { opacity: 1; transform: translateY(0); }
+.vpv-toast-icon { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; }
+.vpv-toast-title { font-weight: 500; }
+.vpv-toast-desc { color: var(--ds-gray-900); font-weight: 400; }
+@media (max-width: 767px) {
+  /* On phones Sonner spans the width; here it sits above the tab bar */
+  .vpv-toaster { left: 16px; right: 16px; width: auto; bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px + 24px); }
+  /* An open app sheet hides the tab bar, so the toast drops to the bottom edge */
+  html.sheet-open .vpv-toaster { bottom: max(20px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .vpv-toast { transition: opacity .2s; transform: none; } }
 .file-viewer code { background: var(--fill-tertiary); padding: 1px 5px; border-radius: 3px; font-family: var(--font-mono); font-size: 12px; }
 .file-viewer pre { background: var(--bg-secondary); padding: 10px 14px; border-radius: var(--r-md); overflow-x: auto; font-family: var(--font-mono); font-size: 12px; margin: 10px 0; }
 /* Brand Kit: asset thumbnails, previews and download buttons */
@@ -4414,7 +4445,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=65d1913327';
+    s.src = '/app.js?v=29125746fb';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

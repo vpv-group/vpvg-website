@@ -703,7 +703,35 @@ function renderFileViewer(path) {
     }).join('').replace(/(<li>[\s\S]+?<\/li>)(?!<li>)/g, '<ul>$1</ul>');
   const dl = path.startsWith('/brand-kit/') ? `<div class="bk-actions"><button class="bk-btn" data-bk-save="${path}" data-bk-format="md">Download ${name}</button></div>`
     : path === '/careers.md' ? '<div class="bk-actions"><a class="bk-btn" href="mailto:hi@vpvg.com?subject=Application%20to%20VPV%20Group">Email hi@vpvg.com</a></div>' : '';
-  return shell(`<div class="file-viewer">${html}${dl}</div>`);
+  // Vincent's bio: each length (Short, Medium, Full) is one block that copies itself when clicked
+  const body = path === '/brand-kit/media-kit/vincent-phamvan-bio.md'
+    ? html.replace(/<h2>(Short|Medium|Full)<\/h2>((?:<p>[\s\S]*?<\/p>)+)/g, (m, label, paras) =>
+        `<div class="bio-copy" data-bio-copy="${label}" role="button" tabindex="0" aria-label="Copy the ${label.toLowerCase()} bio"><h2>${label}<span class="bio-copy-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Click to copy</span></h2>${paras}</div>`)
+    : html;
+  return shell(`<div class="file-viewer">${body}${dl}</div>`);
+}
+
+// TOAST — a shadcn Sonner-style toast in the bottom-right corner of the page (outside the laptop)
+function vpvToast(title, desc) {
+  let box = document.getElementById('vpvToaster');
+  if (!box) { box = document.createElement('div'); box.id = 'vpvToaster'; box.className = 'vpv-toaster'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+  box.querySelectorAll('.vpv-toast').forEach(t => close(t));   // one at a time: a new copy replaces the last
+  const t = document.createElement('div');
+  t.className = 'vpv-toast'; t.setAttribute('role', 'status');
+  t.innerHTML = '<svg class="vpv-toast-icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.86-9.81a.75.75 0 0 0-1.22-.88l-3.23 4.53-1.63-1.63a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.09l3.75-5.24Z" clip-rule="evenodd"/></svg><div><div class="vpv-toast-title"></div><div class="vpv-toast-desc"></div></div>';
+  t.querySelector('.vpv-toast-title').textContent = title;
+  const d = t.querySelector('.vpv-toast-desc'); if (desc) d.textContent = desc; else d.remove();
+  box.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  function close(el) { el.classList.remove('show'); setTimeout(() => el.remove(), 250); }
+  setTimeout(() => close(t), 4000);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
 }
 
 // TERMINAL — Claude-CLI-style splash: VPVG wordmark + version/sub/path column
@@ -1184,6 +1212,17 @@ function initFiles(root) {
     });
     const backBtn = container.querySelector('[data-back]');
     if (backBtn) backBtn.addEventListener('click', () => { main.innerHTML = renderFiles(backBtn.dataset.back || '/'); initFiles(main); });
+    container.querySelectorAll('[data-bio-copy]').forEach(el => {
+      const copy = async () => {
+        if (String(window.getSelection()) !== '') return;   // selecting part of the text is not a click
+        const text = [...el.querySelectorAll('p')].map(p => p.textContent).join('\n\n');
+        const label = el.dataset.bioCopy;
+        if (await copyText(text)) vpvToast(`${label} bio copied to clipboard`, text.length > 90 ? text.slice(0, 88).trimEnd() + '…' : text);
+        else vpvToast("Couldn't copy the bio", 'Select the text and copy it instead.');
+      };
+      el.addEventListener('click', copy);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); } });
+    });
     container.querySelectorAll('[data-bk-save]').forEach(el => el.addEventListener('click', () => BRAND_KIT.save(el.dataset.bkSave, el.dataset.bkFormat, el)));
     const zip = container.querySelector('[data-bk-zip]');
     if (zip) zip.addEventListener('click', () => BRAND_KIT.saveZip(zip));
