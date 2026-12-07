@@ -558,7 +558,7 @@ const fileTexts = {
   '/brand-kit/company-descriptions/future-dev/future-dev-description.md': `# Future.dev company description\n\nHow to describe Future.dev, at four lengths. Copy the one that fits the space you have.\n\n## Tagline\n\nAI software built around how your business runs.\n\n## One-liner\n\nYour POS, CRM, EMR, and accounting tools don't talk to each other, so your team fills the gaps by hand. Future.dev builds custom AI software on the systems you already run, so the busywork disappears and you own the code.\n\n## Short\n\nEstablished businesses run on a stack of tools that don't talk to each other, and their teams pay for it in manual work. Future.dev builds custom AI software on top of the systems you already run, starting from FranchiseOS, HealthOS, or ServiceOS. See a demo built for your domain, scope it on a 30-minute call, and start a monthly plan. You own the code.\n\n## Full\n\n### 1. A character\n\nOwners and operators of established businesses: franchisors and multi-unit operators, practices, med spas, and clinics, and trades, distribution, and professional services firms. They want their systems to work together without replacing them.\n\n### 2. Has a problem\n\n- **Villain:** disconnected systems and the busywork between them.\n- **External:** the POS, CRM, EMR, and accounting tools don't talk to each other, so the team fills the gaps by hand.\n- **Internal:** they're tired of paying more every year for software that still leaves the work to their people, and they worry AI is passing them by.\n- **Philosophical:** a business that has earned its way of working shouldn't have to rent software built for someone else. It should own software built around how it runs.\n\n### 3. And meets a guide\n\n- **Empathy:** we know your systems took years to set up, and that ripping them out isn't an option. We build on what you already run.\n- **Authority:** Future.dev is a VPV Group brand, from a team that has built, scaled, and sold software companies. Three launch products: FranchiseOS, HealthOS, and ServiceOS. Every project is scoped with a product manager.\n\n### 4. Who gives them a plan\n\n1. See a demo built for your domain.\n2. Scope it on a 30-minute call with a product manager.\n3. Start a monthly plan from $3,500/month and follow progress in your client portal.\n\n### 5. And calls them to action\n\n- **Direct:** See a demo at future.dev.\n- **Transitional:** See the plan and pricing.\n\n### 6. That ends in success\n\nThe systems you already run finally work together. The busywork disappears, the team gets its time back, and you own the code.\n\n### 7. And helps them avoid failure\n\nAnother year of staff re-keying data between tools, rising subscription bills for software you'll never own, and competitors putting AI to work first.\n\n### Transformation\n\nFrom renting software that doesn't fit, to owning AI software built around how the business runs.`,
   '/brand-kit/company-descriptions/meet-dream/meet-dream-description.md': `# Meet Dream company description\n\nHow to describe Meet Dream, at four lengths. Copy the one that fits the space you have.\n\n## Tagline\n\nAI Chief of Staff for software and app founders.\n\n## One-liner\n\nFounders lose months to setup before they build anything new: company paperwork, developer accounts, login, payments, and admin. Dream AI, your AI Chief of Staff, works through it with you, and the free Dream Starter Kit covers the code, so you launch months sooner.\n\n## Short\n\nEvery founder loses months to the same setup before building anything new: forming the company, opening Apple and Google developer accounts, and wiring up login, payments, and admin. Dream AI is an AI Chief of Staff that works through each step with you, and the free, open-source Dream Starter Kit covers the code for web, iPhone, and Android. Tell Dream AI what you want to launch, start from the kit, and ship months sooner.\n\n## Full\n\n### 1. A character\n\nSoftware and app founders who want to get their idea into customers' hands on web, iPhone, and Android.\n\n### 2. Has a problem\n\n- **Villain:** the months of setup that come before the real work.\n- **External:** company paperwork, Apple and Google developer accounts, login, payments, and admin all have to exist before the product does.\n- **Internal:** they feel buried in steps nobody warned them about, and afraid one mismatched detail will get them rejected by Apple.\n- **Philosophical:** founders should spend their time on what makes their product different, not on rebuilding what every app needs.\n\n### 3. And meets a guide\n\n- **Empathy:** we've launched apps ourselves and lost the same months to the same setup.\n- **Authority:** Dream AI gives the exact values for each step of developer account setup and checks that your name, address, domain, and email match before anything goes to Apple. Nothing is sent without your approval. The Dream Starter Kit is free and open source. Meet Dream is a VPV Group brand, from the team that built Vyten, a no-code app builder acquired by Shoutem.\n\n### 4. Who gives them a plan\n\n1. Tell Dream AI what you want to launch.\n2. Start from the free starter kit.\n3. Launch on web, iPhone, and Android.\n\n### 5. And calls them to action\n\n- **Direct:** Meet Dream AI at meetdream.com.\n- **Transitional:** Get the free Dream Starter Kit on GitHub, or use the idea library and App Store launch checklist.\n\n### 6. That ends in success\n\nThe company is formed, the developer accounts are approved, and login, payments, and admin already work. The founder launches months sooner and spends that time on the product.\n\n### 7. And helps them avoid failure\n\nMonths gone before a single customer sees the product, rejected App Store submissions, and an idea that stalls in setup.\n\n### Plans\n\n- **Free:** Dream AI, the starter kit and its updates, and free modules.\n- **Business, $599 a year per production site:** every paid module and its updates, company formation with an EIN and registered agent, and higher Dream AI limits.\n\n### Transformation\n\nFrom stuck in setup, to launched.`,
   '/brand-kit/company-descriptions/roofcloud/roofcloud-description.md': `# RoofCloud company description\n\nHow to describe RoofCloud (beta), at four lengths. Copy the one that fits the space you have.\n\n## Tagline\n\nUnbiased reports. Continuous watch. Never on your roof.\n\n## One-liner\n\nRoof problems usually show up as leaks after the damage is done, and inspections often come from the people selling the repair. RoofCloud watches commercial roofs every day from satellite, drone, and thermal imaging, so you catch problems early with reports you can trust.\n\n## Short\n\nMost commercial roof problems are found when water comes through the ceiling, and the inspection usually comes from whoever is selling the repair. RoofCloud watches your roof every day from satellite, drone, and thermal imaging, without anyone walking on it. AI flags anomalies and a certified thermographer reviews every report, so you catch problems early and know the findings are unbiased.\n\n## Full\n\n### 1. A character\n\nCommercial roof owners and property managers who want to protect their buildings and budget for repairs before they become emergencies.\n\n### 2. Has a problem\n\n- **Villain:** damage nobody sees until it leaks.\n- **External:** roof problems show up as leaks after the damage is done, and trapped moisture is invisible from the surface.\n- **Internal:** they don't know what condition the roof is really in, and they can't tell whether an inspection is honest when it comes from the people selling the repair.\n- **Philosophical:** a roof owner deserves the truth about their roof from someone with nothing to sell them.\n\n### 3. And meets a guide\n\n- **Empathy:** we know how it feels to hear about a roof problem for the first time from a tenant with a bucket.\n- **Authority:** daily satellite monitoring, drone inspections with thermal imaging for trapped moisture, and AI that flags anomalies and drafts reports. A certified thermographer reviews each one. RoofCloud doesn't sell repairs. It is a VPV Group brand.\n\n### 4. Who gives them a plan\n\n1. Join the beta and add your roof.\n2. RoofCloud watches it every day from satellite, drone, and thermal imaging. Nobody walks on your roof.\n3. Get alerts, condition history, and exportable reports in your dashboard.\n\n### 5. And calls them to action\n\n- **Direct:** Join the beta at roofcloud.io. Now onboarding commercial roof owners and managers in Middle Tennessee, with plans from $2,400 a year per roof.\n- **Transitional:** See what RoofCloud watches at roofcloud.io.\n\n### 6. That ends in success\n\nProblems are caught early, while they're small. Repairs are planned and budgeted, the condition history is on record, and every report can be trusted.\n\n### 7. And helps them avoid failure\n\nFinding out from a leak, paying for emergency repairs and interior damage, and replacing a roof early on the word of someone selling the replacement.\n\n### Transformation\n\nFrom guessing about the roof, to knowing its condition every day.`,
-  '/brand-kit/README.md': `# VPV Group Brand Kit\n\nLogos and icons for VPV Group (VPVG). Every file comes as SVG and PNG; **Download all (.zip)** in this folder saves the whole kit.\n\n## What's inside\n\n- \`logos/\` the VPVG mark (square) and wordmark (horizontal), each in black, white, gray, stone and dark brown\n- \`icons/\` the site icon (the V mark in stone on dark brown, as used for vpvg.com's favicon and home-screen icon), rounded with transparent corners and square, as SVG, PNG from 16 to 2000 px and ICO; and app icons: the mark on a rounded square, in dark, light and gray\n- \`company-descriptions/\` how to describe VPV Group, Future.dev, Meet Dream and RoofCloud, one folder each: tagline, one-liner, short, and full\n- \`vpvg-ascii.md\` the VPVG wordmark as ASCII art in four sizes, for terminals and READMEs\n\n## Colors\n\n- **Black** \`#000000\` on light backgrounds\n- **White** \`#FFFFFF\` on dark backgrounds and photos\n- **Gray** \`#8F8F8F\` for quiet placements, such as partner and press rows\n- **Stone** \`#CBCEC4\` on dark brown backgrounds, as in the site icon\n- **Dark brown** \`#2B2625\` on stone and other light backgrounds\n\n## Using the logo\n\n- Keep clear space around the logo of at least a quarter of its height.\n- Use the wordmark where there is room and the mark where space is tight, such as avatars and favicons.\n- Don't stretch, rotate, outline, or recolor the logo outside the colors above.\n\nQuestions: hi@vpvg.com`,
+  '/brand-kit/README.md': `# VPV Group Brand Kit\n\nLogos and icons for VPV Group (VPVG). Every file comes as SVG and PNG; **Download all (.zip)** in this folder saves the whole kit.\n\n## What's inside\n\n- \`media-kit/\` Vincent Phamvan's bio and headshots, for press and event organizers\n- \`logos/\` the VPVG mark (square) and wordmark (horizontal), each in black, white, gray, stone and dark brown\n- \`icons/\` the site icon (the V mark in stone on dark brown, as used for vpvg.com's favicon and home-screen icon), rounded with transparent corners and square, as SVG, PNG from 16 to 2000 px and ICO; and app icons: the mark on a rounded square, in dark, light and gray\n- \`company-descriptions/\` how to describe VPV Group, Future.dev, Meet Dream and RoofCloud, one folder each: tagline, one-liner, short, and full\n- \`vpvg-ascii.md\` the VPVG wordmark as ASCII art in four sizes, for terminals and READMEs\n\n## Colors\n\n- **Black** \`#000000\` on light backgrounds\n- **White** \`#FFFFFF\` on dark backgrounds and photos\n- **Gray** \`#8F8F8F\` for quiet placements, such as partner and press rows\n- **Stone** \`#CBCEC4\` on dark brown backgrounds, as in the site icon\n- **Dark brown** \`#2B2625\` on stone and other light backgrounds\n\n## Using the logo\n\n- Keep clear space around the logo of at least a quarter of its height.\n- Use the wordmark where there is room and the mark where space is tight, such as avatars and favicons.\n- Don't stretch, rotate, outline, or recolor the logo outside the colors above.\n\nQuestions: hi@vpvg.com`,
   '/README.md': `# vpvg-context\n\nOur shared repository of Markdown that holds how we work, what we are building, and why.\n\n## Map\n\n- \`org/\` organization-wide context\n- \`brands/<slug>/\` per-brand context\n- \`templates/\` doc templates\n- \`ai/\` how AI tools connect\n\n## Rules\n\nA brand doc at the same relative path as an org doc replaces it and declares \`overrides:\`.`,
   '/AGENTS.md': `# AGENTS.md\n\nRules every AI agent follows in this repo.\n\n## Precedence\n\n1. User instructions in-session\n2. Brand-level docs (\`brands/<slug>/\`)\n3. Organization docs (\`org/\`)\n4. Templates\n\n## Writing style\n\n- Markdown, plain\n- Short sections\n- No marketing voice\n- Dates in ISO: 2026-11-16`,
   '/brands/future-dev/context.md': `# future-dev context\n\n## What it is\n\nFuture.dev builds custom AI software that runs on the systems a business already uses (POS, CRM, EMR, accounting), and the client owns the code.\n\n## Who it's for\n\nFranchisors and established US businesses: multi-location brands, health practices, trades, distributors, and professional firms.\n\n## Offer\n\n- **FranchiseOS** for franchisors and multi-unit operators\n- **HealthOS** for practices, med spas, and clinics\n- **ServiceOS** for trades, distribution, and professional services\n\nMonthly plans from $3,500 a month on a 36-month term ($4,000 on 12 months, $5,000 on 3 months), each covering about 25 story points of senior work, with progress tracked in a client portal.`,
@@ -698,34 +698,94 @@ function renderFileViewer(path) {
   const content = fileTexts[path] || `# ${name}\n\n*Private file — not available in this preview.*`;
   // Fenced code blocks are kept verbatim (the ASCII wordmark); everything else is simple markdown
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const dir = backTo;
+  const ARROW = '<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+  // Links. Another file or folder opens here in Files; a web address opens in a new tab, with the arrow.
+  const inLink = (to, inner) => `<a href="#" class="md-link" ${to.folder ? 'data-folder' : 'data-file'}="${to.path}">${inner}</a>`;
+  const exLink = (url, inner) => `<a class="md-ext" href="${url}" target="_blank" rel="noopener">${inner}<span class="md-ext-arrow">\u2060${ARROW}</span></a>`;
+  // A name written in a doc ("logos/", "vpvg-ascii.md", "/brand-kit") as a real file or folder: looked for
+  // from this file's folder upward, then from the root. Never this file itself.
+  const resolve = (ref) => {
+    ref = ref.replace(/\/+$/, '');
+    if (!ref || /[<>&\s]/.test(ref)) return null;
+    const tries = [];
+    if (ref.startsWith('/')) tries.push(ref);
+    else for (let d = dir; ; d = d.slice(0, d.lastIndexOf('/')) || '/') { tries.push((d === '/' ? '' : d) + '/' + ref); if (d === '/') break; }
+    for (const p of tries) {
+      if (p === path) continue;
+      if (filesContent[p]) return { path: p, folder: true };
+      if (p in fileTexts || BRAND_KIT.files[p] || MEDIA_KIT.headshots[p] || MEDIA_KIT.docs[p]) return { path: p, folder: false };
+    }
+    return null;
+  };
+  // Places named in plain words
+  const PHRASES = [[/\bBrand Kit\b/, '/brand-kit'], [/\bmedia kit\b/i, '/brand-kit/media-kit'], [/\bcompany descriptions\b/i, '/brand-kit/company-descriptions']];
+  const inline = (line) => {
+    const toks = [];
+    const tok = (h) => { toks.push(h); return `\u0000${toks.length - 1}\u0000`; };
+    line = line
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, to) => { const r = /^https?:/.test(to) ? null : resolve(to); return /^https?:/.test(to) ? tok(exLink(to, text)) : r ? tok(inLink(r, text)) : text; })
+      .replace(/https?:\/\/[^\s<]+/g, (u) => { const tail = (u.match(/[.,;:)]+$/) || [''])[0]; const url = tail ? u.slice(0, -tail.length) : u; return tok(exLink(url, url)) + tail; })
+      .replace(/[\w.+-]+@[\w-]+\.[\w.-]*\w/g, (m) => tok(`<a class="md-ext" href="mailto:${m}">${m}</a>`))
+      .replace(/\`(.+?)\`/g, (m, code) => { const r = resolve(code); return tok(r ? inLink(r, `<code>${code}</code>`) : `<code>${code}</code>`); })
+      .replace(/\*\*(.+?)\*\*/g, (m, b) => { const r = /^[\w.-]+$/.test(b) ? resolve(b) : null; return r ? tok(inLink(r, `<strong>${b}</strong>`)) : `<strong>${b}</strong>`; });
+    for (const [re, to] of PHRASES) {
+      if (to === dir || to === path) continue;   // already there
+      line = line.replace(re, (m) => tok(inLink({ path: to, folder: true }, m)));
+    }
+    return line.replace(/\u0000(\d+)\u0000/g, (m, n) => toks[+n]).replace(/\u0000(\d+)\u0000/g, (m, n) => toks[+n]);
+  };
   const blocks = [];
   const withoutFences = content.replace(/```[a-z]*\n([\s\S]*?)\n```/g, (m, code) => { blocks.push(code); return `@@BLOCK${blocks.length - 1}@@`; });
-  const html = withoutFences
-    .split('\n').map(line => {
-      const b = line.match(/^@@BLOCK(\d+)@@$/);
-      if (b) return `<pre class="bk-ascii">${esc(blocks[+b[1]])}</pre>`;
-      // Plain text, not markup: a placeholder like <slug> must show as written
-      line = esc(line);
-      if (line.startsWith('### ')) return `<h3>${line.slice(4)}</h3>`;
-      if (line.startsWith('## ')) return `<h2>${line.slice(3)}</h2>`;
-      if (line.startsWith('# ')) return `<h1>${line.slice(2)}</h1>`;
-      if (line.startsWith('- ')) return `<li>${line.slice(2).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\`(.+?)\`/g, '<code>$1</code>')}</li>`;
-      if (line.trim() === '') return '';
-      return `<p>${line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\`(.+?)\`/g, '<code>$1</code>')}</p>`;
-    }).join('').replace(/(<li>[\s\S]+?<\/li>)(?!<li>)/g, '<ul>$1</ul>');
+  // One entry per line: [kind, html]. Sections (an h2 and what follows it) become click-to-copy blocks.
+  const parts = withoutFences.split('\n').map(line => {
+    const b = line.match(/^@@BLOCK(\d+)@@$/);
+    if (b) return ['pre', `<pre class="bk-ascii">${esc(blocks[+b[1]])}</pre>`];
+    // Plain text, not markup: a placeholder like <slug> must show as written
+    line = esc(line);
+    if (line.startsWith('### ')) return ['h3', `<h3>${line.slice(4)}</h3>`];
+    if (line.startsWith('## ')) return ['h2', line.slice(3)];
+    if (line.startsWith('# ')) return ['h1', `<h1>${line.slice(2)}</h1>`];
+    if (line.startsWith('- ')) return ['li', `<li>${inline(line.slice(2))}</li>`];
+    if (line.trim() === '') return null;
+    return ['p', `<p>${inline(line)}</p>`];
+  }).filter(Boolean);
+  const lists = (h) => h.replace(/(<li>[\s\S]+?<\/li>)(?!<li>)/g, '<ul>$1</ul>');
+  // What the toast calls the copied part: "Short bio", "Short description", "Small wordmark", else the heading
+  const what = (label) => path.endsWith('vincent-phamvan-bio.md') && /^(Short|Medium|Full)$/.test(label) ? `${label} bio`
+    : /-description\.md$/.test(path) && /^(Short|Full)$/.test(label) ? `${label} description`
+    : path.endsWith('vpvg-ascii.md') ? `${label} wordmark` : label;
+  const copyBlock = (label, inner) => {
+    const tmp = document.createElement('span'); tmp.innerHTML = label;
+    const plain = tmp.textContent;
+    return `<div class="bio-copy" data-bio-copy="${what(plain).replace(/"/g, '&quot;')}" role="button" tabindex="0" aria-label="Copy ${plain.replace(/"/g, '&quot;')}"><h2>${label}<span class="bio-copy-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Click to copy</span></h2>${lists(inner)}</div>`;
+  };
+  let body = '', label = null, buf = '';
+  const flush = () => { body += label === null ? lists(buf) : buf ? copyBlock(label, buf) : `<h2>${label}</h2>`; buf = ''; };
+  for (const [kind, h] of parts) { if (kind === 'h2') { flush(); label = h; } else buf += h; }
+  flush();
+  // Related: the other files in this folder (or, for a folder with one file, its neighbours' files), the
+  // same brand's other doc, and the brand's own site
+  const isDoc = (n) => n.includes('.');
+  const fileIn = (d) => (filesContent[d] || []).filter(isDoc).map(f => (d === '/' ? '' : d) + '/' + f);
+  let related = fileIn(dir).filter(p => p !== path);
+  const up = dir.slice(0, dir.lastIndexOf('/')) || '/';
+  if (!related.length && dir !== '/') related = (filesContent[up] || []).filter(f => !isDoc(f)).flatMap(f => fileIn((up === '/' ? '' : up) + '/' + f)).filter(p => p !== path).concat(fileIn(up));
+  const slug = (path.match(/\/(future-dev|meet-dream|roofcloud)\//) || [])[1];
+  if (slug) {
+    const twin = path.startsWith('/brands/') ? `/brand-kit/company-descriptions/${slug}/${slug}-description.md` : `/brands/${slug}/context.md`;
+    if (twin !== path && twin in fileTexts && !related.includes(twin)) related.unshift(twin);
+  }
+  related = related.filter(p => p in fileTexts || BRAND_KIT.files[p] || MEDIA_KIT.headshots[p] || MEDIA_KIT.docs[p]).slice(0, 8);
+  const SITES = { 'future-dev': ['future.dev', 'https://www.future.dev'], 'meet-dream': ['meetdream.com', 'https://meetdream.com'], roofcloud: ['roofcloud.io', 'https://roofcloud.io'], 'vpv-group': ['vpvg.com', 'https://vpvg.com'] };
+  const site = SITES[(path.match(/\/(future-dev|meet-dream|roofcloud|vpv-group)\//) || [])[1]];
+  const relName = (p) => { const n = p.split('/').pop(); return n === 'context.md' || n === 'README.md' ? p.split('/').slice(-2).join('/') : n; };
+  const relatedHtml = related.length || site ? `<nav class="md-related" aria-label="Related"><span class="md-related-label">Related</span>${
+    related.map(p => inLink({ path: p, folder: false }, relName(p))).join('')}${site ? exLink(site[1], site[0]) : ''}${
+    dir !== '/' ? inLink({ path: dir, folder: true }, `All of ${dir.split('/').pop()}/`) : ''}</nav>` : '';
   const dl = path.startsWith('/brand-kit/') ? `<div class="bk-actions"><button class="bk-btn" data-bk-save="${path}" data-bk-format="md">Download ${name}</button></div>`
     : path === '/careers.md' ? '<div class="bk-actions"><a class="bk-btn" href="mailto:hi@vpvg.com?subject=Application%20to%20VPV%20Group">Email hi@vpvg.com</a></div>' : '';
-  // Click to copy: each length of Vincent's bio, and each part of a company description, is one block that
-  // copies itself when clicked. `what` is the toast's wording ("Short bio", "Tagline").
-  const copyBlock = (label, what, inner) =>
-    `<div class="bio-copy" data-bio-copy="${what}" role="button" tabindex="0" aria-label="Copy the ${what}"><h2>${label}<span class="bio-copy-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Click to copy</span></h2>${inner}</div>`;
-  let body = html;
-  if (path === '/brand-kit/media-kit/vincent-phamvan-bio.md') {
-    body = html.replace(/<h2>(Short|Medium|Full)<\/h2>((?:<p>[\s\S]*?<\/p>)+)/g, (m, label, paras) => copyBlock(label, `${label} bio`, paras));
-  } else if (/^\/brand-kit\/company-descriptions\/.+-description\.md$/.test(path)) {
-    body = html.replace(/<h2>(Tagline|One-liner|Short)<\/h2>((?:<p>[\s\S]*?<\/p>)+)/g, (m, label, paras) => copyBlock(label, label === 'Short' ? 'Short description' : label, paras))
-      .replace(/<h2>Full<\/h2>([\s\S]*)$/, (m, rest) => copyBlock('Full', 'Full description', rest));
-  }
+  body += relatedHtml;
   return shell(`<div class="file-viewer">${body}${dl}</div>`);
 }
 
@@ -1209,6 +1269,7 @@ function initFiles(root) {
   const rebind = () => {
     const container = main.querySelector('[data-files-root]');
     if (!container) return;
+    container.querySelectorAll('a.md-link').forEach(a => a.addEventListener('click', e => e.preventDefault()));
     container.querySelectorAll('[data-folder]').forEach(el => {
       el.addEventListener('click', () => { main.innerHTML = renderFiles(el.dataset.folder); initFiles(main); });
     });
@@ -1231,15 +1292,21 @@ function initFiles(root) {
     const backBtn = container.querySelector('[data-back]');
     if (backBtn) backBtn.addEventListener('click', () => { main.innerHTML = renderFiles(backBtn.dataset.back || '/'); initFiles(main); });
     container.querySelectorAll('[data-bio-copy]').forEach(el => {
-      const copy = async () => {
+      const copy = async (e) => {
+        if (e && e.target.closest && e.target.closest('a')) return;   // a link inside the block is a link, not a copy
         if (String(window.getSelection()) !== '') return;   // selecting part of the text is not a click
         // Paragraphs and sub-headings as lines, list items as "- " bullets
-        const text = [...el.querySelectorAll('h3, p, ul')].map(n => n.tagName === 'UL' ? [...n.children].map(li => '- ' + li.textContent).join('\n') : n.textContent).join('\n\n');
-        if (await copyText(text)) vpvToast(`${el.dataset.bioCopy} copied to clipboard`, text.length > 90 ? text.slice(0, 88).trimEnd() + '…' : text);
+        // The ASCII wordmark copies as the art alone.
+        const pres = [...el.querySelectorAll('pre')];
+        const text = pres.length ? pres.map(n => n.textContent).join('\n\n')
+          : [...el.querySelectorAll('h3, p, ul')].map(n => n.tagName === 'UL' ? [...n.children].map(li => '- ' + li.textContent).join('\n') : n.textContent).join('\n\n');
+        // The toast previews the text; for the ASCII art it shows that size's note instead
+        const preview = pres.length ? ((el.querySelector('p') || {}).textContent || '') : text;
+        if (await copyText(text.replace(/\u2060/g, ''))) vpvToast(`${el.dataset.bioCopy} copied to clipboard`, preview.length > 90 ? preview.slice(0, 88).trimEnd() + '…' : preview);
         else vpvToast("Couldn't copy that", 'Select the text and copy it instead.');
       };
       el.addEventListener('click', copy);
-      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); } });
+      el.addEventListener('keydown', e => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); copy(); } });
     });
     container.querySelectorAll('[data-bk-save]').forEach(el => el.addEventListener('click', () => BRAND_KIT.save(el.dataset.bkSave, el.dataset.bkFormat, el)));
     const zip = container.querySelector('[data-bk-zip]');

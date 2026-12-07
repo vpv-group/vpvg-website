@@ -1978,7 +1978,18 @@ iframe[src*="/recaptcha/"], iframe[data-substack] { color-scheme: light; }
 .file-viewer p { margin: 8px 0; font-size: var(--t-footnote); line-height: 1.6; color: var(--text-primary); }
 .file-viewer ul { margin: 8px 0 8px 20px; }
 .file-viewer li { font-size: var(--t-footnote); line-height: 1.6; color: var(--text-primary); }
-/* Vincent's bio: each length is a block that copies itself on click */
+/* Links in a document: another file or folder (opens here), or a web address (new tab, with the arrow) */
+.file-viewer a.md-link, .file-viewer a.md-ext { color: var(--accent, #0a84ff); text-decoration: none; cursor: pointer; }
+.file-viewer a.md-link:hover, .file-viewer a.md-ext:hover { text-decoration: underline; }
+.file-viewer a.md-link code { color: inherit; }
+.file-viewer a.md-ext { overflow-wrap: anywhere; }
+.md-ext-arrow { white-space: nowrap; }
+.file-viewer a.md-ext .ext-arrow { width: 0.9em; height: 0.9em; margin-left: 2px; vertical-align: -0.08em; opacity: 0.75; }
+.md-related { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--separator); font-size: 12px; }
+.md-related-label { color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px; margin-right: 2px; }
+.file-viewer .md-related a { padding: 3px 9px; border-radius: 999px; background: var(--fill-tertiary); color: var(--text-primary); }
+.file-viewer .md-related a:hover { background: var(--fill-secondary, var(--fill-tertiary)); text-decoration: none; }
+/* Each section of a document is a block that copies itself on click */
 .bio-copy { margin: 4px -10px; padding: 2px 10px 4px; border-radius: var(--r-md); cursor: pointer; transition: background .12s; }
 .bio-copy:hover, .bio-copy:focus-visible { background: var(--fill-tertiary); outline: none; }
 .bio-copy:active { background: var(--fill-secondary, var(--fill-tertiary)); }
@@ -4446,7 +4457,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=5b41b706c6';
+    s.src = '/app.js?v=1ff9f0eb1f';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
