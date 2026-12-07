@@ -1982,6 +1982,7 @@ iframe[src*="/recaptcha/"], iframe[data-substack] { color-scheme: light; }
 .bio-copy { margin: 4px -10px; padding: 2px 10px 4px; border-radius: var(--r-md); cursor: pointer; transition: background .12s; }
 .bio-copy:hover, .bio-copy:focus-visible { background: var(--fill-tertiary); outline: none; }
 .bio-copy:active { background: var(--fill-secondary, var(--fill-tertiary)); }
+.bio-copy h3:first-of-type { margin-top: 8px; }
 .bio-copy h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
 .bio-copy-hint { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--text-secondary); opacity: 0; transition: opacity .12s; white-space: nowrap; }
 .bio-copy-hint svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -4445,7 +4446,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=29125746fb';
+    s.src = '/app.js?v=321b395e9c';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }
