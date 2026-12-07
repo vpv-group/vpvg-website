@@ -118,7 +118,7 @@ Six headshots (standing, casual, and business; portrait and square), as JPG and 
 
 ### Logos
 
-Every VPVG logo and app icon, in black, white, and gray, as SVG and PNG, is in **Brand Kit**. Use **Download all (.zip)** in the Brand Kit folder for the full set.
+Every VPVG logo and app icon, in black, white, and gray, as SVG and PNG, is in **Brand Kit**, along with the site icon (the V mark in stone #CBCEC4 on dark brown #2B2625, rounded and square, as SVG, PNG from 16 to 2000 px, and ICO). The site icon is also at https://vpvg.com/favicon.svg and https://vpvg.com/icon-512.png. Use **Download all (.zip)** in the Brand Kit folder for the full set.
 
 ### Tagline
 
