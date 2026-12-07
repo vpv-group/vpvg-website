@@ -546,7 +546,7 @@ const fileTexts = {
   '/privacy.md': `# Privacy\n\nThis page explains what vpvg.com does with information when you visit.\n\n## What we collect\n\n- **Nothing through accounts.** The site has no sign-up or login.\n- **Messages you send us.** If you email hi@vpvg.com or use Hire the team, we use what you send only to reply.\n- **Your widget layout.** If you rearrange the desktop widgets, your browser remembers the layout on your own device. It is not sent to us.\n- **Your approximate location, for the weather widget.** The page looks up the city your IP address points to with GeoJS, then asks a weather service for that spot. The city and the reading are kept in your browser for a few hours and are not sent to us.\n\n## Services the page loads\n\n- **GeoJS** to find your approximate city from your IP address\n- **US National Weather Service** for the weather widget in the US, and when your location can't be found (Nashville)\n- **MET Norway** for the weather widget outside the US\n- **GitHub** for the Dream Starter Kit buttons\n- **Substack** for the newsletter signup and the Latest Post widget's cover image\n- **rss2json** to read the latest post from the Substack feed\n\nEach of these receives the standard information a browser sends when it loads something, such as your IP address. Their own privacy policies apply.\n\n## Questions\n\nEmail **hi@vpvg.com**.`,
   '/terms.md': `# Terms\n\nBy using vpvg.com you agree to these terms.\n\n## Content\n\n- The site, its text, and the VPV Group logos are owned by VPV Group. The Brand Kit files may be used to refer to VPV Group.\n- Other names and logos shown, including press and partner logos, belong to their owners.\n\n## Links\n\nThe site links to other websites, including our brands, GitHub, LinkedIn, and Substack. We aren't responsible for their content or policies.\n\n## No warranty\n\nThe site is provided as is. Information on it may change without notice.\n\n## Contact\n\nEmail **hi@vpvg.com**.`,
   '/careers.md': `# Careers at VPV Group\n\nWant to build software people keep using, with a team that sticks around? We're always glad to hear from engineers, designers, marketers, and operators.\n\n## How to apply\n\nEmail **hi@vpvg.com** with:\n\n- your GitHub profile or LinkedIn profile\n- a line or two on what you'd like to work on\n\nWe read every message and reply when there's a fit.`,
-  '/brand-kit/README.md': `# VPV Group Brand Kit\n\nLogos and icons for VPV Group (VPVG). Every file comes as SVG and PNG; **Download all (.zip)** in this folder saves the whole kit.\n\n## What's inside\n\n- \`logos/\` the VPVG mark (square) and wordmark (horizontal), each in black, white, gray, stone and dark brown\n- \`icons/\` the site icon (the V mark in stone on dark brown, as used for vpvg.com's favicon and home-screen icon), rounded with transparent corners and square, as SVG, PNG from 16 to 2000 px and ICO; and app icons: the mark on a rounded square, in dark, light and gray\n- \`vpvg-ascii.md\` the VPVG wordmark as ASCII art, for terminals and READMEs\n\n## Colors\n\n- **Black** \`#000000\` on light backgrounds\n- **White** \`#FFFFFF\` on dark backgrounds and photos\n- **Gray** \`#8F8F8F\` for quiet placements, such as partner and press rows\n- **Stone** \`#CBCEC4\` on dark brown backgrounds, as in the site icon\n- **Dark brown** \`#2B2625\` on stone and other light backgrounds\n\n## Using the logo\n\n- Keep clear space around the logo of at least a quarter of its height.\n- Use the wordmark where there is room and the mark where space is tight, such as avatars and favicons.\n- Don't stretch, rotate, outline, or recolor the logo outside the colors above.\n\nQuestions: hi@vpvg.com`,
+  '/brand-kit/README.md': `# VPV Group Brand Kit\n\nLogos and icons for VPV Group (VPVG). Every file comes as SVG and PNG; **Download all (.zip)** in this folder saves the whole kit.\n\n## What's inside\n\n- \`logos/\` the VPVG mark (square) and wordmark (horizontal), each in black, white, gray, stone and dark brown\n- \`icons/\` the site icon (the V mark in stone on dark brown, as used for vpvg.com's favicon and home-screen icon), rounded with transparent corners and square, as SVG, PNG from 16 to 2000 px and ICO; and app icons: the mark on a rounded square, in dark, light and gray\n- \`vpvg-ascii.md\` the VPVG wordmark as ASCII art in four sizes, for terminals and READMEs\n\n## Colors\n\n- **Black** \`#000000\` on light backgrounds\n- **White** \`#FFFFFF\` on dark backgrounds and photos\n- **Gray** \`#8F8F8F\` for quiet placements, such as partner and press rows\n- **Stone** \`#CBCEC4\` on dark brown backgrounds, as in the site icon\n- **Dark brown** \`#2B2625\` on stone and other light backgrounds\n\n## Using the logo\n\n- Keep clear space around the logo of at least a quarter of its height.\n- Use the wordmark where there is room and the mark where space is tight, such as avatars and favicons.\n- Don't stretch, rotate, outline, or recolor the logo outside the colors above.\n\nQuestions: hi@vpvg.com`,
   '/README.md': `# vpvg-context\n\nOur shared repository of Markdown that holds how we work, what we are building, and why.\n\n## Map\n\n- \`org/\` organization-wide context\n- \`brands/<slug>/\` per-brand context\n- \`templates/\` doc templates\n- \`ai/\` how AI tools connect\n\n## Rules\n\nA brand doc at the same relative path as an org doc replaces it and declares \`overrides:\`.`,
   '/AGENTS.md': `# AGENTS.md\n\nRules every AI agent follows in this repo.\n\n## Precedence\n\n1. User instructions in-session\n2. Brand-level docs (\`brands/<slug>/\`)\n3. Organization docs (\`org/\`)\n4. Templates\n\n## Writing style\n\n- Markdown, plain\n- Short sections\n- No marketing voice\n- Dates in ISO: 2026-11-16`,
   '/brands/future-dev/context.md': `# future-dev context\n\n## What it is\n\nFuture.dev builds custom AI software that runs on the systems a business already uses (POS, CRM, EMR, accounting), and the client owns the code.\n\n## Who it's for\n\nFranchisors and established US businesses: multi-location brands, health practices, trades, distributors, and professional firms.\n\n## Offer\n\n- **FranchiseOS** for franchisors and multi-unit operators\n- **HealthOS** for practices, med spas, and clinics\n- **ServiceOS** for trades, distribution, and professional services\n\nMonthly plans from $3,500 a month on a 36-month term ($4,000 on 12 months, $5,000 on 3 months), each covering about 25 story points of senior work, with progress tracked in a client portal.`,
@@ -723,7 +723,57 @@ const VPVG_ASCII = [
   " `\"YVVVVVVVVP\"'     PPPPPPPPP            `\"YVVVVVVVVP\"'       `\"YGGGGGGGGGGbdG"
 ].join('\n');
 // Brand Kit copy of the art (fileTexts is declared before this constant exists)
-fileTexts['/brand-kit/vpvg-ascii.md'] = '# VPVG ASCII wordmark\n\nThe VPVG wordmark in ASCII art, as shown in the VPV OS terminal. Set it in a monospace font; it is 78 columns by 9 rows.\n\n```text\n' + VPVG_ASCII + '\n```';
+// The same wordmark at other sizes, for the Brand Kit file only. Small is the smallest that still shows the
+// slits in the V's and the leaf cuts in the P and G; large and extra large are traced from the logo artwork.
+const VPVG_ASCII_SMALL = [
+  "VVVVV. ,dVVVVV  PPPPPPPPPPPPPP  VVVVV. ,dVVVVV   ,adGGGGGGGGGG",
+  "VVVVVV dVVVVVV  PPP.Yb.`YPPPPP  VVVVVV dVVVVVV  dGGGGGGGGGGGGP",
+  "VVVVV[ VVVVVVV  PPPb YPb.`\"YPP  VVVVV[ VVVVVVV  GGGGP\"\"\"\"\"\"YP\"",
+  "VVVVV[]VVVVVVV  PPPPb YPPb. ]P  VVVVV[]VVVVVVV  GGGGGb. ,aaaaa",
+  "VVVVV[dVVVVVVP  PPPPP.`\"YPPP\"   VVVVV[dVVVVVVP  YGGGGGGb.`YGGG",
+  "`VVVVbVVVVVVP'  PPPPPb          `VVVVbVVVVVVP'  `YGGGGGGGb.YGG",
+  " `\"YVVVVVVP\"'   PPPPPPP          `\"YVVVVVVP\"'     `\"YGGGGGGGbdG"
+].join('\n');
+const VPVG_ASCII_LARGE = [
+  "VVVVVVVVa    ,adVVVVVVVV  PPPPPPPPPPPPPPPPPPPPPPPP  VVVVVVVVa    ,adVVVVVVVV      aaGGGGGGGGGGGGGGGGGG",
+  "VVVVVVVVVV  ,VVVVVVVVVVV  PPPPPPPPPYPPPPPPPPPPPPPP  VVVVVVVVVb  aVVVVVVVVVVV   ,dGGGGGGGGGGGGGGGGGGGGG",
+  "VVVVVVVVVV  VVVVVVVVVVVV  PPPPPbYPPP.\"PPPPPPPPPPPP  VVVVVVVVVV ,VVVVVVVVVVVV  ,GGGGGGGGGGGGGGGGGGGGGGP",
+  "VVVVVVVVVV ]VVVVVVVVVVVV  PPPPPP/PPPPb.'YPPPPPPPPP  VVVVVVVVVP ]VVVVVVVVVVVV  dGGGGGGGP\"\"\"\"\"YGGGGGGG\"",
+  "VVVVVVVVV[ VVVVVVVVVVVVV  PPPPPPP'PPPPPb. \"PPPPPPP  VVVVVVVVV[ VVVVVVVVVVVVV  GGGGGGGGGa  ,aaaaa",
+  "VVVVVVVVV[,VVVVVVVVVVVVV  PPPPPPPb'PPPPPPb. 'YPPPP  VVVVVVVVV[]VVVVVVVVVVVVV  GGGGGGGGGGGa YGGGGGGGGGG",
+  "VVVVVVVVV[dVVVVVVVVVVVVV  PPPPPPPP['PPPPPPPb. ]PP`  VVVVVVVVV`dVVVVVVVVVVVVV  GGGGGGGGGGGGG.'GGGGGGGGG",
+  "VVVVVVVVV VVVVVVVVVVVVVP  PPPPPPPPP.'YPPPPPPPPPP`   VVVVVVVVV,VVVVVVVVVVVVVP  GGGGGGGGGGGGGGb.YGGGGGGG",
+  "VVVVVVVVV]VVVVVVVVVVVVV`  PPPPPPPPPb  '\"YPPP\"\"`     VVVVVVVVV]VVVVVVVVVVVVV`  ]GGGGGGGGGGGGGGGb/GGGGGG",
+  "YVVVVVVVVdVVVVVVVVVVVV`   PPPPPPPPPPb               YVVVVVVVVVVVVVVVVVVVVV`    YGGGGGGGGGGGGGGGGbYGGGG",
+  " YVVVVVVVVVVVVVVVVVV\"     PPPPPPPPPPP.               YVVVVVVVVVVVVVVVVVV\"       'YGGGGGGGGGGGGGGGGGGGG",
+  "   \"YVVVVVVVVVVV\"\"`       PPPPPPPPPPP[                '\"YVVVVVVVVVVV\"\"`            \"\"GGGGGGGGGGGGGGGGG"
+].join('\n');
+const VPVG_ASCII_XL = [
+  "VVVVVVVVVVVba        ,adVVVVVVVVVVVV   PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP   VVVVVVVVVVVba        ,adVVVVVVVVVVVV          aadGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "VVVVVVVVVVVVVV.    ,VVVVVVVVVVVVVVVV   PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP   VVVVVVVVVVVVVV.    ,VVVVVVVVVVVVVVVV       adGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "VVVVVVVVVVVVVVV   ,VVVVVVVVVVVVVVVVV   PPPPPPPPPPPPb/YPPPPPPPPPPPPPPPPPPPPP   VVVVVVVVVVVVVVV   dVVVVVVVVVVVVVVVVV     aGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "VVVVVVVVVVVVVVV   VVVVVVVVVVVVVVVVVV   PPPPPPPP/PPPPPb.\"PPPPPPPPPPPPPPPPPPP   VVVVVVVVVVVVVVV  ,VVVVVVVVVVVVVVVVVV    dGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGP",
+  "VVVVVVVVVVVVVVV  ]VVVVVVVVVVVVVVVVVV   PPPPPPPPP'PPPPPPb.'YPPPPPPPPPPPPPPPP   VVVVVVVVVVVVVVV  ]VVVVVVVVVVVVVVVVVV   ]GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGP`",
+  "VVVVVVVVVVVVVVP  VVVVVVVVVVVVVVVVVVV   PPPPPPPPPb'PPPPPPPb. \"PPPPPPPPPPPPPP   VVVVVVVVVVVVVV[  VVVVVVVVVVVVVVVVVVV   GGGGGGGGGGGGa  \"\"\"\"\"\"\"\"YGGGGGGGGP\"",
+  "VVVVVVVVVVVVVV[ ,VVVVVVVVVVVVVVVVVVV   PPPPPPPPPP.'PPPPPPPPb. 'YPPPPPPPPPPP   VVVVVVVVVVVVVV[ ]VVVVVVVVVVVVVVVVVVV   GGGGGGGGGGGGGb.    aa.",
+  "VVVVVVVVVVVVVV[ dVVVVVVVVVVVVVVVVVVV   PPPPPPPPPPP.'PPPPPPPPPb.  \"PPPPPPPPP   VVVVVVVVVVVVVV[ dVVVVVVVVVVVVVVVVVVV   GGGGGGGGGGGGGGGb. 'GGGGGGGGGGaaaaaaa",
+  "VVVVVVVVVVVVVV` VVVVVVVVVVVVVVVVVVVV   PPPPPPPPPPPb YPPPPPPPPPPb.  'YPPPPP[   VVVVVVVVVVVVVV ,VVVVVVVVVVVVVVVVVVVV   GGGGGGGGGGGGGGGGGb  YGGGGGGGGGGGGGGG",
+  "VVVVVVVVVVVVVV ]VVVVVVVVVVVVVVVVVVVV   PPPPPPPPPPPP[ YPPPPPPPPPPPb.  'PPPP`   VVVVVVVVVVVVVV ]VVVVVVVVVVVVVVVVVVVV   GGGGGGGGGGGGGGGGGGGa 'GGGGGGGGGGGGGG",
+  "VVVVVVVVVVVVVV VVVVVVVVVVVVVVVVVVVVV   PPPPPPPPPPPPP. YPPPPPPPPPPPPbadPPP`    VVVVVVVVVVVVVP VVVVVVVVVVVVVVVVVVVVP   GGGGGGGGGGGGGGGGGGGGGa YGGGGGGGGGGGG",
+  "VVVVVVVVVVVVV[,VVVVVVVVVVVVVVVVVVVV[   PPPPPPPPPPPPPP  'PPPPPPPPPPPPPPPP`     VVVVVVVVVVVVV[]VVVVVVVVVVVVVVVVVVVV[   GGGGGGGGGGGGGGGGGGGGGGb.'GGGGGGGGGGG",
+  "VVVVVVVVVVVVV[dVVVVVVVVVVVVVVVVVVVV    PPPPPPPPPPPPPPb   \"\"PPPPPPPPPP\"        VVVVVVVVVVVVV[dVVVVVVVVVVVVVVVVVVVP    ]GGGGGGGGGGGGGGGGGGGGGGGb.YGGGGGGGGG",
+  "YVVVVVVVVVVVV[VVVVVVVVVVVVVVVVVVVV`    PPPPPPPPPPPPPPP[      '\"\"\"`            VVVVVVVVVVVVV`VVVVVVVVVVVVVVVVVVVV`     YGGGGGGGGGGGGGGGGGGGGGGGGb'GGGGGGGG",
+  "'VVVVVVVVVVVV]VVVVVVVVVVVVVVVVVVP`     PPPPPPPPPPPPPPPP.                      ]VVVVVVVVVVVV]VVVVVVVVVVVVVVVVVVP        YGGGGGGGGGGGGGGGGGGGGGGGGGa\"GGGGGG",
+  " 'VVVVVVVVVVVVVVVVVVVVVVVVVVVVP\"       PPPPPPPPPPPPPPPPb                       \"VVVVVVVVVVVVVVVVVVVVVVVVVVVVP`          'GGGGGGGGGGGGGGGGGGGGGGGGGGdGGGGG",
+  "  'YVVVVVVVVVVVVVVVVVVVVVVVV\"`         PPPPPPPPPPPPPPPPP[                       'YVVVVVVVVVVVVVVVVVVVVVVVV\"`              'YGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "     \"\"YVVVVVVVVVVVVVVV\"\"\"             PPPPPPPPPPPPPPPPP`                          \"\"YVVVVVVVVVVVVVVV\"\"\"                     '\"\"YGGGGGGGGGGGGGGGGGGGGGGGG"
+].join('\n');
+fileTexts['/brand-kit/vpvg-ascii.md'] = '# VPVG ASCII wordmark\n\nThe VPVG wordmark in ASCII art, in four sizes. Set it in a monospace font, and pick the largest size that fits the line width you have. Don\'t go smaller than Small: below that, the slits in the V\'s and the leaf cuts in the P and G disappear and it stops looking like the logo.\n\n' +
+  [['Small', '63 columns by 7 rows. The smallest size, for narrow terminals, email signatures and code comments.', VPVG_ASCII_SMALL],
+   ['Medium', '78 columns by 9 rows. Fits a standard 80-column terminal; this is the one the VPV OS terminal shows.', VPVG_ASCII],
+   ['Large', '102 columns by 12 rows. For READMEs and wide terminals.', VPVG_ASCII_LARGE],
+   ['Extra large', '153 columns by 18 rows. For banners and splash screens.', VPVG_ASCII_XL]]
+    .map(([name, note, art]) => '## ' + name + '\n\n' + note + '\n\n```text\n' + art + '\n```').join('\n\n');
 const VPVG_SPLASH_HTML =
   '<div class="terminal-splash terminal-splash-ascii">' +
     '<pre class="terminal-ascii-wordmark" aria-label="VPVG">' + VPVG_ASCII + '</pre>' +
