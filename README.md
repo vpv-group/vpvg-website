@@ -69,6 +69,7 @@ The page lives in `index.html` and its scripts in `app.js`. Commit a change to `
 - Brand apps: the `brands` object and `bodyRenderers` (in `app.js`).
 - Files app documents (media kit, careers, privacy, terms): the `fileTexts` object (in `app.js`).
 - Terminal commands: `terminalCommands` and `runCommand` (in `app.js`).
+- Vincent's headshots and bio downloads: the `media-kit/` folder. Edit `media-kit/vincent-phamvan-bio.md` or replace a `-2000.jpg` headshot, then run `python3 scripts/build-media-kit.py` to rebuild the smaller sizes, the WebP and PNG copies, the bio's .docx and .pdf, and the zip, and commit the results. Copy the new bio text into `fileTexts['/brand-kit/media-kit/vincent-phamvan-bio.md']` in `app.js` too. The Files app lists them through `MEDIA_KIT` (in `app.js`).
 
 If you change the company description, update the `<meta name="description">`, the Open Graph tags, the JSON-LD block in `<head>`, and `llms.txt` / `llms-full.txt` to match.
 

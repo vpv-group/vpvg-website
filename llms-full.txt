@@ -101,13 +101,17 @@ He is a three-time Chief Marketing Officer, formerly at Thrive Health Tech, whic
 Vincent is a 40 Under 40 Award recipient from the Nashville Business Journal and a Forbes Council member, and his work has been featured in Forbes, Inc., Entrepreneur, Fast Company, and The Tennessean. He holds a BA in Communication Studies from UCLA. His nonprofit interests are supporting and fundraising for at-risk youth development through organizations like Water Walkers, UCLA Unicamp, and St. Jude Children's Research Hospital.
 
 - **Forbes profile:** https://councils.forbes.com/profile/Vincent-Phamvan-Founder-Future-dev/6c2e2c5b-93f3-462d-9b27-5dc98af18e81
-- **LinkedIn:** https://www.linkedin.com/company/vpvg/
+- **VPV Group on LinkedIn:** https://www.linkedin.com/company/vpvg/
+- **LinkedIn:** https://www.linkedin.com/in/vincentpv/
+- **Instagram:** https://instagram.com/vincentpv
+- **X:** https://x.com/vphamvan
+- **YouTube:** https://www.youtube.com/vincentpv
 - **GitHub:** https://github.com/vincentpv2
-- **Newsletter:** Vincent's Substack, https://vpvg.substack.com
+- **Substack:** https://vpvg.substack.com
 
 ### Headshots
 
-High-resolution headshots (business, casual, and standing; square 2500×2500 and portrait 3840×5760) are available on request from **hi@vpvg.com**.
+Six headshots (standing, casual, and business; portrait and square), as JPG and WebP at 2000, 1000, and 500 px and PNG at 1000 and 500 px, under https://vpvg.com/media-kit/headshots/ (for example https://vpvg.com/media-kit/headshots/vincent-phamvan-business-square-2000.jpg). Everything, with this bio as .md, .docx, and .pdf, in one zip: https://vpvg.com/media-kit/vincent-phamvan-media-kit.zip. Higher-resolution originals are available on request from **hi@vpvg.com**.
 
 ## Company
 
