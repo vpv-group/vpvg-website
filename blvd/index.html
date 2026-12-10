@@ -74,33 +74,90 @@
   }
   .app-view.active { display: block; }
 
-  /* Reserve view: UNCHANGED full-screen Boulevard booking iframe */
+  /* Reserve view: Native iOS full-screen modal with unified #0A0A0A top bar + unobstructed Boulevard iframe */
   .reserve-view {
+    display: none;
+    flex-direction: column;
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     padding-bottom: 0;
-    z-index: 10;
+    z-index: 260;
     background: var(--vs-white);
-    visibility: hidden;
-    pointer-events: none;
   }
   .reserve-view.active {
-    display: block;
-    visibility: visible;
-    pointer-events: auto;
+    display: flex;
+  }
+  .reserve-modal-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    padding: env(safe-area-inset-top, 0px) 10px 0;
+    background: var(--vs-black);
+    color: var(--vs-white);
+    position: relative;
+    z-index: 2;
+  }
+  .reserve-bar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--vs-white);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.15s ease, opacity 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .reserve-bar-btn:hover, .reserve-bar-btn:active { color: var(--vs-light-tan); }
+  .reserve-bar-btn--account { color: var(--vs-light-tan); }
+  .reserve-bar-btn--account:hover, .reserve-bar-btn--account:active { color: var(--vs-white); }
+  .reserve-bar-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .reserve-frame-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--vs-white);
   }
   .blvd-frame {
     position: absolute;
-    inset: 0;
+    top: -48px;
+    left: 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% + 48px);
     border: 0;
     display: block;
     background: var(--vs-white);
   }
-  html.is-reserve, html.is-reserve body { overflow: hidden; height: 100%; background: var(--vs-white); }
+  html.is-reserve, html.is-reserve body { overflow: hidden; height: 100%; background: var(--vs-black); }
+  html.is-reserve .m-tabbar,
+  html.is-reserve .m-tab-more,
+  html.is-reserve .site-mobile-menu { display: none; }
   html.sheet-open, html.sheet-open body { overflow: hidden; }
 
   .ios-canvas {
@@ -1593,15 +1650,36 @@
     </div>
   </main>
 
-  <!-- ==================== VIEW 2: RESERVE (UNCHANGED Full-Screen Boulevard Iframe) ==================== -->
+  <!-- ==================== VIEW 2: RESERVE (Native iOS Modal + Unobstructed Boulevard Iframe) ==================== -->
   <section class="app-view reserve-view" id="view-reserve" data-view="reserve" aria-label="Book a Reservation">
-    <iframe
-      class="blvd-frame"
-      src="https://www.joinblvd.com/b/vbarbershop/widget#/locations"
-      title="V’s Barbershop Reservations"
-      allow="geolocation; payment"
-      referrerpolicy="no-referrer-when-downgrade"
-    ></iframe>
+    <header class="reserve-modal-bar">
+      <button type="button" class="reserve-bar-btn" id="reserveBackBtn" aria-label="Back to Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span id="reserveBackLabel">Home</span>
+      </button>
+      <a
+        class="reserve-bar-btn reserve-bar-btn--account"
+        href="https://blvd.app/@vbarbershop/login"
+        target="_blank"
+        rel="noopener"
+      >
+        <span>My Reservations</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 5h5v5"/>
+          <path d="M10 14 19 5"/>
+          <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
+        </svg>
+      </a>
+    </header>
+    <div class="reserve-frame-wrap">
+      <iframe
+        class="blvd-frame"
+        src="https://www.joinblvd.com/b/vbarbershop/widget#/locations"
+        title="V’s Barbershop Reservations"
+        allow="geolocation; payment"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
   </section>
 
   <!-- ==================== VIEW 3: SERVICES (iOS HIG Inset Grouped Lists + Native Detail Sheet · 100% Real vbarbershop.com/pages/services) ==================== -->
@@ -2118,6 +2196,11 @@
         <span class="menu-link-text">Book a Reservation</span>
         <svg class="menu-trail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </button>
+      <a class="site-mobile-link" href="https://blvd.app/@vbarbershop/login" target="_blank" rel="noopener">
+        <svg class="menu-lead-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="menu-link-text">My Reservations</span>
+        <svg class="menu-trail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
       <button type="button" class="site-mobile-link" data-go-tab="services">
         <svg class="menu-lead-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.75"/><circle cx="6.5" cy="17.5" r="2.75"/><path d="M8.6 8.6 19.5 19M8.6 15.4 19.5 5"/></svg>
         <span class="menu-link-text">Menu of Services</span>
@@ -2284,8 +2367,13 @@
   var toast = document.getElementById('vsToast');
   var svcSheet = document.getElementById('svcSheet');
   var patronSheet = document.getElementById('patronSheet');
+  var reserveBackBtn = document.getElementById('reserveBackBtn');
+  var reserveBackLabel = document.getElementById('reserveBackLabel');
   var toastTimer = null;
   var currentTab = 'home';
+  var lastNonReserveTab = 'home';
+  var savedScrollY = 0;
+  var tabLabels = { home: 'Home', services: 'Services', rewards: 'Rewards' };
 
   function showToast(msg) {
     toast.textContent = msg;
@@ -2322,10 +2410,21 @@
     document.documentElement.classList.add('sheet-open');
   }
 
-  function setActiveTab(key) {
+  function setActiveTab(key, restoreScroll) {
+    var prevTab = currentTab;
     var idx = tabs.findIndex(function (t) { return t.dataset.mTab === key; });
     if (idx < 0) idx = 0;
-    currentTab = tabs[idx].dataset.mTab;
+    var nextTab = tabs[idx].dataset.mTab;
+    if (nextTab === 'reserve' && prevTab !== 'reserve') {
+      lastNonReserveTab = prevTab;
+      savedScrollY = window.scrollY || 0;
+      var backName = tabLabels[lastNonReserveTab] || 'Home';
+      if (reserveBackLabel) reserveBackLabel.textContent = backName;
+      if (reserveBackBtn) reserveBackBtn.setAttribute('aria-label', 'Back to ' + backName);
+    } else if (nextTab !== 'reserve') {
+      lastNonReserveTab = nextTab;
+    }
+    currentTab = nextTab;
     tabs.forEach(function (t, i) {
       if (i === idx) t.setAttribute('aria-current', 'page');
       else t.removeAttribute('aria-current');
@@ -2335,11 +2434,23 @@
       v.classList.toggle('active', v.dataset.view === currentTab);
     });
     document.documentElement.classList.toggle('is-reserve', currentTab === 'reserve');
-    document.documentElement.classList.remove('is-scrolled');
     closeSheets();
     setMenu(false);
     setCompact(false);
-    if (currentTab !== 'reserve') window.scrollTo({ top: 0, behavior: 'instant' });
+    if (currentTab !== 'reserve') {
+      var targetY = restoreScroll ? savedScrollY : 0;
+      window.scrollTo({ top: targetY, behavior: 'instant' });
+      document.documentElement.classList.toggle('is-scrolled', targetY > 8);
+    } else {
+      document.documentElement.classList.remove('is-scrolled');
+    }
+  }
+
+  /* Reserve modal Back button */
+  if (reserveBackBtn) {
+    reserveBackBtn.addEventListener('click', function () {
+      setActiveTab(lastNonReserveTab, true);
+    });
   }
 
   /* Bottom tab navigation */
@@ -2374,6 +2485,7 @@
     if (e.key === 'Escape') {
       setMenu(false);
       closeSheets();
+      if (currentTab === 'reserve') setActiveTab(lastNonReserveTab, true);
     }
   });
 
