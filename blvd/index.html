@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Reserve — V's Barbershop (Menu Test)</title>
+<style>
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/geist-latin.woff2') format('woff2'); }
+
+  :root {
+    --font-geist-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    --ds-gray-900: #666666;
+    --ds-gray-1000: #171717;
+    --ds-gray-alpha-200: rgba(0, 0, 0, 0.08);
+    --ds-gray-alpha-300: rgba(0, 0, 0, 0.14);
+  }
+  [data-theme="dark"] {
+    --ds-gray-900: #a1a1a1;
+    --ds-gray-1000: #ededed;
+    --ds-gray-alpha-200: rgba(255, 255, 255, 0.09);
+    --ds-gray-alpha-300: rgba(255, 255, 255, 0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: var(--font-geist-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Full-screen Boulevard booking widget background */
+  .blvd-frame {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #ffffff;
+    z-index: 1;
+  }
+
+  /* ============ Liquid Glass material (matching vpvg.com) ============ */
+  .glass-surface {
+    --glass-bg: rgba(245, 245, 247, 0.72);
+    --glass-backdrop: saturate(220%) blur(16px);
+    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.14);
+    --glass-stroke: #000;
+    --glass-stroke-alpha: .12;
+    --tab-selected-bg: rgba(0, 0, 0, 0.07);
+    position: fixed;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-theme="dark"] .glass-surface {
+    --glass-bg: rgba(38, 38, 40, 0.60);
+    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.20);
+    --glass-stroke: #fff;
+    --glass-stroke-alpha: .25;
+    --tab-selected-bg: rgba(255, 255, 255, 0.10);
+  }
+  .glass-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+    box-shadow: var(--glass-shadow);
+    pointer-events: none;
+  }
+  .glass-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+    opacity: var(--glass-stroke-alpha);
+    pointer-events: none;
+    box-shadow:
+      inset .5px .5px var(--glass-stroke),
+      inset .5px -.5px var(--glass-stroke),
+      inset -.5px .5px var(--glass-stroke),
+      inset -.5px -.5px var(--glass-stroke);
+  }
+  .glass-surface > * { position: relative; z-index: 3; }
+
+  @media (prefers-contrast: more) {
+    .glass-surface::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .glass-surface::after { box-shadow: none; opacity: 1; border: 1px solid var(--glass-stroke); }
+  }
+
+  /* ============ Bottom tab bar: 62px glass pill + 62px glass circle, 28px horizontal inset ============ */
+  .m-tabbar {
+    display: flex;
+    z-index: 230;
+    left: max(28px, env(safe-area-inset-left));
+    width: calc(100% - max(28px, env(safe-area-inset-left)) - max(28px, env(safe-area-inset-right)) - 62px - 10px);
+    bottom: max(5px, env(safe-area-inset-bottom));
+    height: 62px;
+    padding: 4px;
+    border-radius: 1000px;
+    font-family: -apple-system, system-ui, "SF Pro", var(--font-geist-sans), sans-serif;
+    transition: left .32s cubic-bezier(.2,.9,.25,1), width .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1), transform .3s cubic-bezier(.2,.9,.25,1), opacity .2s;
+  }
+  .m-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 54px;
+    padding: 0 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--ds-gray-1000);
+    text-decoration: none;
+    border-radius: 1000px;
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: transform .15s ease, color .2s;
+  }
+  .m-tab:active { transform: scale(.94); }
+  .m-tab svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .m-tab span {
+    max-width: 100%;
+    max-height: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .m-tab[aria-current="page"] { color: #007aff; }
+  [data-theme="dark"] .m-tab[aria-current="page"] { color: #0a84ff; }
+
+  .m-tab-indicator {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 4);
+    transform: translateX(calc(var(--tab-i, 1) * 100%));
+    background: var(--tab-selected-bg);
+    border-radius: 1000px;
+    opacity: 1;
+    pointer-events: none;
+    transition: transform .42s cubic-bezier(.2,.9,.25,1.15), opacity .15s;
+  }
+
+  .m-tab-more {
+    display: grid;
+    place-items: center;
+    z-index: 230;
+    width: 62px;
+    height: 62px;
+    padding: 0;
+    border: 0;
+    border-radius: 1000px;
+    right: max(28px, env(safe-area-inset-right));
+    bottom: max(5px, env(safe-area-inset-bottom));
+    background: transparent;
+    color: var(--ds-gray-1000);
+    cursor: pointer;
+    transition: right .32s cubic-bezier(.2,.9,.25,1), width .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1), transform .15s ease, opacity .2s;
+  }
+  .m-tab-more:active { transform: scale(.94); }
+  .m-tab-more svg {
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .m-tab-more svg path { transition: transform .2s ease; transform-origin: 12px 12px; }
+  .m-tab-more[aria-expanded="true"] .m1 { transform: rotate(45deg) translateY(4px); }
+  .m-tab-more[aria-expanded="true"] .m3 { transform: rotate(-45deg) translateY(-4px); }
+
+  /* Popup menu matching the bar's 28px insets */
+  .site-mobile-menu {
+    position: fixed;
+    top: auto;
+    left: max(28px, env(safe-area-inset-left));
+    right: max(28px, env(safe-area-inset-right));
+    bottom: calc(max(5px, env(safe-area-inset-bottom)) + 62px + 12px);
+    max-height: calc(100dvh - 180px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 26px;
+    padding: 8px;
+    background: rgba(246, 246, 246, .78);
+    -webkit-backdrop-filter: blur(60px) saturate(210%);
+    backdrop-filter: blur(60px) saturate(210%);
+    border: 0;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 8px 40px rgba(0,0,0,.18);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px) scale(.98);
+    transform-origin: bottom right;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    z-index: 229;
+  }
+  [data-theme="dark"] .site-mobile-menu {
+    background: rgba(40, 40, 40, .70);
+    -webkit-backdrop-filter: blur(60px) saturate(220%);
+    backdrop-filter: blur(60px) saturate(220%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 8px 40px rgba(0,0,0,.55);
+  }
+  .site-mobile-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  .site-mobile-menu-label {
+    padding: 8px 10px 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ds-gray-900);
+  }
+  .site-mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ds-gray-1000);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-align: left;
+    cursor: pointer;
+  }
+  .site-mobile-link:hover, .site-mobile-link:active { background: var(--ds-gray-alpha-200); }
+  .menu-sep { height: 1px; background: var(--ds-gray-alpha-300); margin: 4px 0; }
+
+  /* On wider screens (tablet/desktop), keep the bar neatly centered at iPhone width */
+  @media (min-width: 520px) {
+    .m-tabbar {
+      left: calc(50% - 173px);
+      width: 274px;
+    }
+    .m-tab-more {
+      right: calc(50% - 173px);
+    }
+    .site-mobile-menu {
+      left: calc(50% - 173px);
+      right: calc(50% - 173px);
+    }
+  }
+</style>
+</head>
+<body>
+  <iframe
+    class="blvd-frame"
+    src="https://www.joinblvd.com/b/vbarbershop/widget#/locations"
+    title="V's Barbershop Booking"
+    allow="geolocation; payment"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+
+  <div class="site-mobile-menu" id="blvdMenu" aria-hidden="true" inert>
+    <div class="site-mobile-menu-label">V's Barbershop</div>
+    <button type="button" class="site-mobile-link" data-noop>Locations</button>
+    <button type="button" class="site-mobile-link" data-noop>Gift Cards</button>
+    <button type="button" class="site-mobile-link" data-noop>Memberships</button>
+    <div class="menu-sep"></div>
+    <div class="site-mobile-menu-label">More</div>
+    <button type="button" class="site-mobile-link" data-noop>About Us</button>
+    <button type="button" class="site-mobile-link" data-noop>Contact</button>
+  </div>
+
+  <nav class="m-tabbar glass-surface" id="mTabbar" aria-label="Primary" style="--tab-i: 1">
+    <span class="m-tab-indicator" aria-hidden="true"></span>
+    <a class="m-tab" href="#" data-m-tab="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3.5 10.5 12 3.5l8.5 7"/>
+        <path d="M5.5 9v10.5a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V9"/>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a class="m-tab" href="#" data-m-tab="reserve" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
+        <path d="M3.5 10h17"/>
+        <path d="M8 3v4M16 3v4"/>
+        <path d="m9.5 15 1.8 1.8 3.5-3.6"/>
+      </svg>
+      <span>Reserve</span>
+    </a>
+    <a class="m-tab" href="#" data-m-tab="services">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="6.5" cy="6.5" r="2.75"/>
+        <circle cx="6.5" cy="17.5" r="2.75"/>
+        <path d="M8.6 8.6 19.5 19"/>
+        <path d="M8.6 15.4 19.5 5"/>
+      </svg>
+      <span>Services</span>
+    </a>
+    <a class="m-tab" href="#" data-m-tab="rewards">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.5" y="8" width="17" height="4" rx="1"/>
+        <path d="M12 8v12.5"/>
+        <path d="M5.5 12v7a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-7"/>
+        <path d="M12 8H8.8a2.3 2.3 0 1 1 0-4.6C11 3.4 12 8 12 8Z"/>
+        <path d="M12 8h3.2a2.3 2.3 0 1 0 0-4.6C13 3.4 12 8 12 8Z"/>
+      </svg>
+      <span>Rewards</span>
+    </a>
+  </nav>
+  <button type="button" class="m-tab-more glass-surface" id="mTabMore" aria-label="More" aria-expanded="false" aria-controls="blvdMenu">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="m1" d="M5 8h14"/>
+      <path class="m3" d="M5 16h14"/>
+    </svg>
+  </button>
+
+<script>
+(function () {
+  var menu = document.getElementById('blvdMenu');
+  var more = document.getElementById('mTabMore');
+  var tabs = document.querySelectorAll('.m-tab');
+
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menu.inert = !open;
+    more.setAttribute('aria-expanded', String(open));
+    more.setAttribute('aria-label', open ? 'Close menu' : 'More');
+  }
+
+  more.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    setMenu(!menu.classList.contains('open'));
+  });
+
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('.site-mobile-link')) setMenu(false);
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      setMenu(false);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) && !more.contains(e.target)) setMenu(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setMenu(false);
+  });
+})();
+</script>
+</body>
+</html>
