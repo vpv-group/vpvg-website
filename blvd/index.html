@@ -96,7 +96,7 @@
     justify-content: space-between;
     gap: 8px;
     min-height: 48px;
-    padding: env(safe-area-inset-top, 0px) 10px 0;
+    padding: env(safe-area-inset-top, 0px) 0 0;
     background: var(--vs-black);
     color: var(--vs-white);
     position: relative;
@@ -105,10 +105,10 @@
   .reserve-bar-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
     min-height: 44px;
     min-width: 44px;
-    padding: 0 8px;
+    padding: 0 12px 0 max(13px, env(safe-area-inset-left));
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -124,17 +124,28 @@
     -webkit-tap-highlight-color: transparent;
   }
   .reserve-bar-btn:hover, .reserve-bar-btn:active { color: var(--vs-light-tan); }
-  .reserve-bar-btn--account { color: var(--vs-light-tan); }
+  .reserve-bar-btn--account {
+    color: var(--vs-light-tan);
+    gap: 7px;
+    padding: 0 max(13px, env(safe-area-inset-right)) 0 12px;
+  }
   .reserve-bar-btn--account:hover, .reserve-bar-btn--account:active { color: var(--vs-white); }
   .reserve-bar-btn svg {
-    width: 18px;
-    height: 18px;
     flex-shrink: 0;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  .reserve-chevron-svg {
+    width: 7px;
+    height: 12px;
+    stroke-width: 2.4;
+  }
+  .reserve-ext-svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 1.9;
   }
   .reserve-frame-wrap {
     position: relative;
@@ -1654,7 +1665,7 @@
   <section class="app-view reserve-view" id="view-reserve" data-view="reserve" aria-label="Book a Reservation">
     <header class="reserve-modal-bar">
       <button type="button" class="reserve-bar-btn" id="reserveBackBtn" aria-label="Back to Home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <svg class="reserve-chevron-svg" viewBox="8 5 8 14" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         <span id="reserveBackLabel">Home</span>
       </button>
       <a
@@ -1664,7 +1675,7 @@
         rel="noopener"
       >
         <span>My Reservations</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="reserve-ext-svg" viewBox="4 4 16 16" aria-hidden="true">
           <path d="M14 5h5v5"/>
           <path d="M10 14 19 5"/>
           <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
