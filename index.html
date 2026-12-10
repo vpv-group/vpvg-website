@@ -3278,7 +3278,7 @@ a.site-dropdown-item { text-decoration: none; }
     display: flex; z-index: 230;
     left: max(16px, env(safe-area-inset-left));
     width: calc(100% - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right)) - 62px - 12px);
-    bottom: max(20px, env(safe-area-inset-bottom)); height: 62px; padding: 4px; border-radius: 1000px;
+    bottom: max(5px, env(safe-area-inset-bottom)); height: 62px; padding: 4px; border-radius: 1000px;
     font-family: -apple-system, system-ui, "SF Pro", var(--font-geist-sans), sans-serif;
     transition: left .32s cubic-bezier(.2,.9,.25,1), width .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1), transform .3s cubic-bezier(.2,.9,.25,1), opacity .2s;
   }
@@ -3302,7 +3302,7 @@ a.site-dropdown-item { text-decoration: none; }
   }
   .m-tab-more {
     display: grid; place-items: center; z-index: 230; width: 62px; height: 62px; padding: 0; border: 0; border-radius: 1000px;
-    right: max(16px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom));
+    right: max(16px, env(safe-area-inset-right)); bottom: max(5px, env(safe-area-inset-bottom));
     background: transparent; color: var(--ds-gray-1000); cursor: pointer;
     transition: right .32s cubic-bezier(.2,.9,.25,1), width .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1), transform .15s ease, opacity .2s;
   }
@@ -3330,7 +3330,7 @@ a.site-dropdown-item { text-decoration: none; }
   html.sheet-open .m-tabbar, html.sheet-open .m-tab-more { opacity: 0; pointer-events: none; transform: translateY(24px); }
   /* The header hamburger moves into the glass circle; the page leaves room for the bar */
   .site-menu-btn { display: none !important; }
-  body { padding-bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px + 12px); }
+  body { padding-bottom: calc(max(5px, env(safe-area-inset-bottom)) + 62px + 12px); }
   /* Top bar scrolls away with the VPVG logo (no fixed bar or background);
      only the Liquid Glass avatar circle stays fixed in the top-right corner. */
   .site-header,
@@ -3347,6 +3347,7 @@ a.site-dropdown-item { text-decoration: none; }
     z-index: 230;
     transition: transform .3s cubic-bezier(.2,.9,.25,1), opacity .2s;
   }
+  .site-header.scrolled .site-avatar-wrap { transform: translateY(-5px); }
   html.sheet-open .site-header .site-avatar-wrap { opacity: 0; pointer-events: none; transform: translateY(-16px); }
   .site-avatar {
     --glass-bg: rgba(245, 245, 247, 0.55);
@@ -3383,7 +3384,7 @@ a.site-dropdown-item { text-decoration: none; }
   /* The menu opens above the bar in the thicker menu material */
   .site-mobile-menu {
     position: fixed; top: auto; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
-    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px + 12px);
+    bottom: calc(max(5px, env(safe-area-inset-bottom)) + 62px + 12px);
     max-height: calc(100dvh - 180px); border-radius: 26px; padding: 8px;
     background: rgba(246, 246, 246, .72); -webkit-backdrop-filter: blur(60px) saturate(210%); backdrop-filter: blur(60px) saturate(210%);
     border: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 8px 40px rgba(0,0,0,.25);
