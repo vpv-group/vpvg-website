@@ -3314,6 +3314,55 @@ a.site-dropdown-item { text-decoration: none; }
   /* The header hamburger moves into the glass circle; the page leaves room for the bar */
   .site-menu-btn { display: none !important; }
   body { padding-bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px + 12px); }
+  /* Top bar scrolls away with the VPVG logo (no fixed bar or background);
+     only the Liquid Glass avatar circle stays fixed in the top-right corner. */
+  .site-header,
+  .site-header.scrolled {
+    position: static;
+    z-index: auto;
+    background: transparent;
+    box-shadow: none;
+  }
+  .site-avatar-wrap {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    right: max(16px, env(safe-area-inset-right, 0px));
+    z-index: 230;
+    transition: transform .3s cubic-bezier(.2,.9,.25,1), opacity .2s;
+  }
+  html.sheet-open .site-avatar-wrap { opacity: 0; pointer-events: none; transform: translateY(-16px); }
+  .site-avatar {
+    --glass-bg: rgba(245, 245, 247, 0.55);
+    --glass-backdrop: saturate(220%) blur(16px);
+    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.10);
+    --glass-stroke: #000;
+    --glass-stroke-alpha: .1;
+    overflow: visible;
+    isolation: isolate;
+    background: transparent;
+    color: var(--ds-gray-1000);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease;
+  }
+  [data-theme="dark"] .site-avatar {
+    --glass-bg: rgba(38, 38, 40, 0.60);
+    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.20);
+    --glass-stroke: #fff;
+    --glass-stroke-alpha: .25;
+  }
+  .site-avatar:hover { background: transparent; }
+  .site-avatar:active { transform: scale(.94); }
+  .site-avatar::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit;
+    background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-backdrop); backdrop-filter: var(--glass-backdrop);
+    box-shadow: var(--glass-shadow); pointer-events: none;
+  }
+  .site-avatar::after {
+    content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit;
+    opacity: var(--glass-stroke-alpha); pointer-events: none;
+    box-shadow: inset .5px .5px var(--glass-stroke), inset .5px -.5px var(--glass-stroke), inset -.5px .5px var(--glass-stroke), inset -.5px -.5px var(--glass-stroke);
+  }
+  .site-avatar > * { position: relative; z-index: 3; }
   /* The menu opens above the bar in the thicker menu material */
   .site-mobile-menu {
     position: fixed; top: auto; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
@@ -3325,6 +3374,10 @@ a.site-dropdown-item { text-decoration: none; }
   }
   [data-theme="dark"] .site-mobile-menu { background: rgba(40, 40, 40, .70); -webkit-backdrop-filter: blur(60px) saturate(220%); backdrop-filter: blur(60px) saturate(220%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 8px 40px rgba(0,0,0,.55); }
   .site-mobile-menu.open { transform: none; }
+}
+@media (max-width: 767px) and (prefers-contrast: more) {
+  .site-avatar::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-avatar::after { box-shadow: none; opacity: 1; border: 1px solid var(--glass-stroke); }
 }
 
 /* ============ iOS HIG on phones: 44pt minimum hit targets, 16px+ form text (no auto-zoom) ============ */
