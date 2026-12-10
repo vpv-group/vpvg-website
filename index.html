@@ -3307,10 +3307,10 @@ a.site-dropdown-item { text-decoration: none; }
     transition: right .32s cubic-bezier(.2,.9,.25,1), width .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1), transform .15s ease, opacity .2s;
   }
   .m-tab-more:active { transform: scale(.94); }
-  .m-tab-more svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transition: width .28s cubic-bezier(.2,.9,.25,1), height .28s cubic-bezier(.2,.9,.25,1); }
+  .m-tab-more svg { width: 26px; height: 26px; pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transition: width .28s cubic-bezier(.2,.9,.25,1), height .28s cubic-bezier(.2,.9,.25,1); }
   .m-tab-more svg path { transition: transform .2s ease; transform-origin: 12px 12px; }
-  .m-tab-more[aria-expanded="true"] .m1 { transform: translateY(4px) rotate(45deg); }
-  .m-tab-more[aria-expanded="true"] .m3 { transform: translateY(-4px) rotate(-45deg); }
+  .m-tab-more[aria-expanded="true"] .m1 { transform: rotate(45deg) translateY(4px); }
+  .m-tab-more[aria-expanded="true"] .m3 { transform: rotate(-45deg) translateY(-4px); }
   /* Scrolling down condenses the bottom bar into a narrower icon-only capsule centered with the More button */
   html.m-nav-compact .m-tabbar {
     left: calc(50% - 131px);
@@ -3381,9 +3381,9 @@ a.site-dropdown-item { text-decoration: none; }
     box-shadow: inset .5px .5px var(--glass-stroke), inset .5px -.5px var(--glass-stroke), inset -.5px .5px var(--glass-stroke), inset -.5px -.5px var(--glass-stroke);
   }
   .site-avatar > * { position: relative; z-index: 3; }
-  /* The menu opens above the bar in the thicker menu material */
+  /* The menu opens above the bar in the thicker menu material, matching the bar's 28px insets */
   .site-mobile-menu {
-    position: fixed; top: auto; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
+    position: fixed; top: auto; left: max(28px, env(safe-area-inset-left)); right: max(28px, env(safe-area-inset-right));
     bottom: calc(max(5px, env(safe-area-inset-bottom)) + 62px + 12px);
     max-height: calc(100dvh - 180px); border-radius: 26px; padding: 8px;
     background: rgba(246, 246, 246, .72); -webkit-backdrop-filter: blur(60px) saturate(210%); backdrop-filter: blur(60px) saturate(210%);
@@ -4535,7 +4535,7 @@ a.site-dropdown-item { text-decoration: none; }
   function go() {
     if (started) return; started = true;
     var s = document.createElement('script');
-    s.src = '/app.js?v=764539849a';
+    s.src = '/app.js?v=9cd94af756';
     document.body.appendChild(s);
   }
   function check() { if (loaded && painted) requestAnimationFrame(function () { setTimeout(go, 0); }); }

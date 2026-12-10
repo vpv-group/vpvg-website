@@ -4284,6 +4284,8 @@ boot();
   // ----- Phone menu (hamburger) -----
   const menuBtn = document.getElementById('siteMenuBtn');
   const mMenu = document.getElementById('siteMobileMenu');
+  const mMore = document.getElementById('mTabMore');
+  let setMobileMenu = () => {};
   if (menuBtn && mMenu) {
     const brandsBox = document.getElementById('siteMobileBrands');
     document.querySelectorAll('.site-dropdown .site-dropdown-item[data-brand-url]').forEach(item => {
@@ -4307,10 +4309,21 @@ boot();
       menuBtn.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
       menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (mMore) {
+        mMore.setAttribute('aria-expanded', String(open));
+        mMore.setAttribute('aria-label', open ? 'Close menu' : 'More');
+      }
       mMenu.setAttribute('aria-hidden', String(!open));
       mMenu.inert = !open;   // closed menu's links can't take focus
+      if (open) document.documentElement.classList.remove('m-nav-compact');
     };
-    menuBtn.addEventListener('click', () => setMenu(!mMenu.classList.contains('open')));
+    setMobileMenu = setMenu;
+    const toggleMenu = (e) => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      setMenu(!mMenu.classList.contains('open'));
+    };
+    menuBtn.addEventListener('click', toggleMenu);
+    if (mMore) mMore.addEventListener('click', toggleMenu);
     mMenu.addEventListener('click', (e) => {
       const chip = e.target.closest('[data-chip-url]');
       const brand = e.target.closest('[data-brand-url]');
@@ -4323,7 +4336,9 @@ boot();
       else return;
       setMenu(false);
     });
-    document.addEventListener('click', (e) => { if (!mMenu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+    document.addEventListener('click', (e) => {
+      if (!mMenu.contains(e.target) && !menuBtn.contains(e.target) && !(mMore && mMore.contains(e.target))) setMenu(false);
+    });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
     window.addEventListener('resize', () => { if (!isPhone()) setMenu(false); });
     // Opening the account menu closes this one (its own handler stops the click from bubbling)
@@ -4334,7 +4349,7 @@ boot();
 
   // ----- Phone tab bar (Liquid Glass) -----
   (function initTabbar() {
-    const bar = document.getElementById('mTabbar'), more = document.getElementById('mTabMore');
+    const bar = document.getElementById('mTabbar');
     if (!bar) return;
     const ind = bar.querySelector('.m-tab-indicator');
     const tabs = [...bar.querySelectorAll('.m-tab')];
@@ -4357,7 +4372,7 @@ boot();
     let lastY = Math.max(0, window.scrollY), accum = 0;
     const onScrollDir = () => {
       if (!isPhone() || document.documentElement.classList.contains('sheet-open')) return;
-      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { setCompact(false); return; }
+      if (mMenu && mMenu.classList.contains('open')) { setCompact(false); return; }
       const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const rawY = window.scrollY;
       // Ignore iOS elastic rubber-band overscroll past the bottom edge
@@ -4374,6 +4389,7 @@ boot();
     };
     tabs.forEach(t => t.addEventListener('click', (e) => {
       const k = t.dataset.mTab;
+      setMobileMenu(false);
       if (k === 'home') { e.preventDefault(); pinned = null; setCompact(false); window.scrollTo({ top: 0, behavior: 'smooth' }); setActive('home'); }
       else if (k === 'newsletter') { e.preventDefault(); pinned = null; document.getElementById('newsletter').scrollIntoView({ behavior: 'smooth', block: 'start' }); setActive('newsletter'); }
       else { pinned = k; setActive(k); }
@@ -4385,15 +4401,6 @@ boot();
     addEventListener('scroll', onScrollDir, { passive: true });
     addEventListener('resize', () => { fromScroll(); if (!isPhone()) setCompact(false); });
     setTimeout(fromScroll, 300);
-    // The glass circle opens the existing menu (the header hamburger is hidden on phones)
-    if (more && menuBtn) {
-      more.addEventListener('click', (e) => { e.stopPropagation(); menuBtn.click(); });
-      new MutationObserver(() => {
-        const exp = menuBtn.getAttribute('aria-expanded') || 'false';
-        more.setAttribute('aria-expanded', exp);
-        if (exp === 'true') setCompact(false);
-      }).observe(menuBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
-    }
   })();
 
   // ----- Avatar dropdown menu (shadcn-style) with theme switcher -----
