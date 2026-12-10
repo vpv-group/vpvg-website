@@ -210,7 +210,7 @@
 
   /* ============ iOS HIG Large Title Navigation Header ============ */
   .ios-nav-header {
-    padding: calc(env(safe-area-inset-top, 0px) + 18px) 0 14px;
+    padding: calc(env(safe-area-inset-top, 0px) + 18px) 58px 14px 0;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -236,30 +236,40 @@
     color: var(--vs-black);
     margin: 0;
   }
+  /* Fixed Liquid Glass top-right circle (10px at top, 5px on scroll — safe above Safari 26's 4px edge sampler) */
   .ios-header-btn {
-    flex-shrink: 0;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    right: max(16px, env(safe-area-inset-right, 0px));
+    z-index: 230;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
-    border: 1px solid var(--vs-gray-medium);
-    background: var(--vs-white);
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
     color: var(--vs-green);
     display: grid;
     place-items: center;
     cursor: pointer;
-    box-shadow: var(--ios-shadow);
-    transition: background 0.2s ease, transform 0.14s ease, border-color 0.2s ease;
+    transition: transform .3s cubic-bezier(.2,.9,.25,1), opacity .2s;
   }
-  .ios-header-btn:hover { background: var(--vs-light-tan); border-color: var(--vs-tan); }
+  html.is-scrolled .ios-header-btn { transform: translateY(-5px); }
   .ios-header-btn:active { transform: scale(0.93); }
+  html.is-scrolled .ios-header-btn:active { transform: translateY(-5px) scale(0.93); }
+  .ios-header-btn:focus:not(:focus-visible) { outline: none; }
+  html.sheet-open .ios-header-btn { opacity: 0; pointer-events: none; transform: translateY(-16px); }
   .ios-header-btn svg {
     width: 21px;
     height: 21px;
+    pointer-events: none;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  @media (min-width: 540px) {
+    .ios-header-btn { right: calc(50% - 254px); }
   }
 
   /* ============ iOS HIG Section Headers & Inset Grouped Cards ============ */
@@ -396,17 +406,9 @@
     box-shadow: 0 2px 8px rgba(10, 10, 10, 0.10);
   }
 
-  /* Sticky iOS Filter Bar */
+  /* iOS Filter Bar (in-flow so it never triggers iOS Safari's fixed/sticky top chrome bar) */
   .ios-sticky-bar {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    margin: 0 calc(var(--ios-gutter) * -1) 14px;
-    padding: 10px var(--ios-gutter);
-    background: rgba(249, 249, 249, 0.90);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    backdrop-filter: blur(18px) saturate(180%);
-    border-bottom: 1px solid var(--ios-hairline);
+    margin: 18px 0 6px;
   }
 
   /* ============ HOME SCREEN (App Store "Today" + Apple Store App HIG) ============ */
@@ -1013,22 +1015,22 @@
   }
   .mascot-ios-img { width: 82px; height: auto; flex-shrink: 0; object-fit: contain; }
 
-  /* ============ iOS Native Bottom Sheet (Service Detail & Apple Wallet Patron Pass) ============ */
+  /* ============ iOS Native Bottom Sheet (display: none when closed so Safari 26 keeps full-screen top scroll) ============ */
   .ios-sheet-backdrop {
+    display: none;
     position: fixed;
     inset: 0;
     z-index: 320;
     background: rgba(10, 10, 10, 0.48);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.22s ease;
-    display: flex;
     align-items: flex-end;
     justify-content: center;
   }
-  .ios-sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+  .ios-sheet-backdrop.open {
+    display: flex;
+    animation: iosSheetFade 0.2s ease both;
+  }
   .ios-sheet {
     width: 100%;
     max-width: 540px;
@@ -1036,10 +1038,12 @@
     border-radius: 26px 26px 0 0;
     padding: 10px 22px calc(max(22px, env(safe-area-inset-bottom)) + 8px);
     box-shadow: 0 -10px 40px rgba(10, 10, 10, 0.22);
-    transform: translateY(100%);
-    transition: transform 0.32s cubic-bezier(.2,.9,.25,1);
   }
-  .ios-sheet-backdrop.open .ios-sheet { transform: translateY(0); }
+  .ios-sheet-backdrop.open .ios-sheet {
+    animation: iosSheetUp 0.28s cubic-bezier(.2,.9,.25,1) both;
+  }
+  @keyframes iosSheetFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes iosSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
   .ios-grabber {
     width: 38px;
     height: 5px;
@@ -1370,7 +1374,7 @@
           <p class="ios-nav-kicker"><span class="vs">V’s</span> Barbershop · Est. 1999</p>
           <h1 class="ios-large-title">bringing back handsome™</h1>
         </div>
-        <button type="button" class="ios-header-btn" data-open-patron aria-label="Show Patron Card">
+        <button type="button" class="ios-header-btn glass-surface" data-open-patron aria-label="Show Patron Card">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
@@ -1608,7 +1612,7 @@
           <p class="ios-nav-kicker">Classic Charm</p>
           <h1 class="ios-large-title">premium services</h1>
         </div>
-        <button type="button" class="ios-header-btn" data-go-tab="reserve" aria-label="Book a Reservation">
+        <button type="button" class="ios-header-btn glass-surface" data-go-tab="reserve" aria-label="Book a Reservation">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
             <path d="M3.5 10h17M8 3v4M16 3v4"/>
@@ -1884,7 +1888,7 @@
           <p class="ios-nav-kicker">Patron Loyalty</p>
           <h1 class="ios-large-title">handsome rewards</h1>
         </div>
-        <button type="button" class="ios-header-btn" data-open-patron aria-label="Show Patron Pass">
+        <button type="button" class="ios-header-btn glass-surface" data-open-patron aria-label="Show Patron Pass">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2.5"/>
             <path d="M7 10h2M7 14h4M15 10h2M15 14h2"/>
@@ -2331,6 +2335,7 @@
       v.classList.toggle('active', v.dataset.view === currentTab);
     });
     document.documentElement.classList.toggle('is-reserve', currentTab === 'reserve');
+    document.documentElement.classList.remove('is-scrolled');
     closeSheets();
     setMenu(false);
     setCompact(false);
@@ -2372,9 +2377,10 @@
     }
   });
 
-  /* Scroll-direction condense / expand on scrollable views */
+  /* Scroll-direction condense / expand + top-right glass button 5px nudge */
   var lastY = 0, accum = 0;
   window.addEventListener('scroll', function () {
+    document.documentElement.classList.toggle('is-scrolled', window.scrollY > 8);
     if (currentTab === 'reserve' || menu.classList.contains('open') || document.documentElement.classList.contains('sheet-open')) {
       setCompact(false);
       return;
