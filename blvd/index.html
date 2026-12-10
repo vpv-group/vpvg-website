@@ -4,22 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Reserve — V's Barbershop (Menu Test)</title>
+<title>V’s Barbershop | Bringing Back Handsome</title>
 <style>
-  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/geist-latin.woff2') format('woff2'); }
+  /* ============ V's Brand Fonts (V's Brand Guide V2.0-2026) — 3 typefaces max ============ */
+  @font-face { font-family: 'Brandon Grotesque'; font-style: normal; font-weight: 300; font-display: swap; src: url('https://cdn.shopify.com/s/files/1/0554/7579/8113/files/Brandon_light.woff2?v=1780604505') format('woff2'); }
+  @font-face { font-family: 'Brandon Grotesque'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://cdn.shopify.com/s/files/1/0554/7579/8113/files/Brandon_reg.woff2?v=1780604505') format('woff2'); }
+  @font-face { font-family: 'Brandon Grotesque'; font-style: normal; font-weight: 500; font-display: swap; src: url('https://cdn.shopify.com/s/files/1/0554/7579/8113/files/Brandon_med.woff2?v=1780604505') format('woff2'); }
+  @font-face { font-family: 'Brandon Grotesque'; font-style: normal; font-weight: 700; font-display: swap; src: url('https://cdn.shopify.com/s/files/1/0554/7579/8113/files/Brandon_bld.woff2?v=1780604505') format('woff2'); }
+  @font-face { font-family: 'Brandon Grotesque'; font-style: normal; font-weight: 900; font-display: swap; src: url('https://cdn.shopify.com/s/files/1/0554/7579/8113/files/Brandon_blk.woff2?v=1780604505') format('woff2'); }
+  @font-face { font-family: 'LHF Robusto'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://cdn.shopify.com/s/files/1/0554/7579/8113/files/LHFrobustoregular.woff2?v=1780604505') format('woff2'); }
+  @font-face { font-family: 'LHF Elixir'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://cdn.shopify.com/s/files/1/0554/7579/8113/files/LHFelixirregular.woff2?v=1780604505') format('woff2'); }
 
+  /* ============ V's Brand Color & Type Tokens (strictly per vbarbershop.com/pages/brand) ============ */
   :root {
-    --font-geist-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-    --ds-gray-900: #666666;
-    --ds-gray-1000: #171717;
-    --ds-gray-alpha-200: rgba(0, 0, 0, 0.08);
-    --ds-gray-alpha-300: rgba(0, 0, 0, 0.14);
-  }
-  [data-theme="dark"] {
-    --ds-gray-900: #a1a1a1;
-    --ds-gray-1000: #ededed;
-    --ds-gray-alpha-200: rgba(255, 255, 255, 0.09);
-    --ds-gray-alpha-300: rgba(255, 255, 255, 0.14);
+    --vs-black: #0A0A0A;
+    --vs-tan: #91805D;
+    --vs-tan-hover: #726549;
+    --vs-green: #2C4F44;
+    --vs-green-hover: #1B2E28;
+    --vs-green-end: #102A24;
+    --vs-red: #872419; /* Accent only — NEVER used as a background */
+    --vs-white: #FFFFFF;
+    --vs-light-tan: #EDE8DC;
+    --vs-gray-medium: #D3D3D3;
+    --vs-gray-off: #F9F9F9;
+
+    --font-display: 'Brandon Grotesque', system-ui, -apple-system, sans-serif;
+    --font-headline: 'LHF Robusto', Georgia, serif;
+    --font-accent: 'LHF Elixir', Georgia, serif;
+    --font-body: 'Brandon Grotesque', system-ui, -apple-system, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -27,43 +40,1078 @@
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #ffffff;
-    font-family: var(--font-geist-sans);
+    min-height: 100%;
+    background: var(--vs-white);
+    color: var(--vs-black);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 1px;
     -webkit-font-smoothing: antialiased;
   }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
 
-  /* Full-screen Boulevard booking widget background */
-  .blvd-frame {
+  /* Brand-name casing lock: V’s ALWAYS has capital V + apostrophe + lowercase s */
+  .vs { text-transform: none !important; }
+
+  /* ============ View Container Shell (single URL at /blvd) ============ */
+  .app-view {
+    display: none;
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--vs-white);
+    padding-bottom: calc(max(5px, env(safe-area-inset-bottom)) + 96px);
+  }
+  .app-view.active { display: block; }
+
+  /* Reserve view: full-screen interactive Boulevard iframe kept mounted for instant switching */
+  .reserve-view {
     position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding-bottom: 0;
+    z-index: 10;
+    background: var(--vs-white);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .reserve-view.active {
+    display: block;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .blvd-frame {
+    position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
     display: block;
-    background: #ffffff;
-    z-index: 1;
+    background: var(--vs-white);
+  }
+  html.is-reserve { overflow: hidden; height: 100%; }
+  html.is-reserve body { overflow: hidden; height: 100%; }
+
+  /* Desktop/tablet framing for non-iframe views */
+  .view-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--vs-white);
   }
 
-  /* ============ Liquid Glass material (matching vpvg.com) ============ */
+  /* ============ Typography Patterns (Brand Guide Hierarchy) ============ */
+  /* H1 / Brand statement: LHF Robusto, ALWAYS lowercase, >= 18px, 2px letter-spacing */
+  .type-robusto {
+    font-family: var(--font-headline);
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: 2px;
+    line-height: 1.08;
+    margin: 0;
+  }
+  /* LHF Elixir accent: ALWAYS lowercase (except .vs), >= 18px, 1px letter-spacing */
+  .type-elixir {
+    font-family: var(--font-accent);
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: 1px;
+    line-height: 1.15;
+    margin: 0;
+  }
+  /* H2 / Section headline: Brandon Grotesque Bold, ALL CAPS, 2px letter-spacing */
+  .type-h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  /* H3 / Sub-headline: Brandon Grotesque Medium, ALL CAPS, 1.5px-2px letter-spacing */
+  .type-eyebrow {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--vs-tan);
+    margin: 0;
+  }
+  .type-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: 1px;
+    margin: 0;
+  }
+
+  /* ============ Buttons (Brand Guide: 8px radius, 14px 35px pad, Brandon Med 14px 1px ALL CAPS) ============ */
+  .vs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 35px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vs-btn:active { transform: scale(0.98); }
+  .vs-btn-primary {
+    background: var(--vs-green);
+    color: var(--vs-white);
+    border-color: var(--vs-green);
+  }
+  .vs-btn-primary:hover { background: var(--vs-green-hover); border-color: var(--vs-green-hover); }
+
+  .vs-btn-tan {
+    background: var(--vs-tan);
+    color: var(--vs-white);
+    border-color: var(--vs-tan);
+  }
+  .vs-btn-tan:hover { background: var(--vs-tan-hover); border-color: var(--vs-tan-hover); }
+
+  .vs-btn-outline-green {
+    background: transparent;
+    color: var(--vs-green);
+    border-color: var(--vs-green);
+  }
+  .vs-btn-outline-green:hover { background: var(--vs-green); color: var(--vs-white); }
+
+  .vs-btn-outline-tan {
+    background: transparent;
+    color: var(--vs-tan);
+    border-color: var(--vs-tan);
+  }
+  .vs-btn-outline-tan:hover { background: var(--vs-tan); color: var(--vs-white); }
+
+  /* Outline 3 (White): dark or photographic backgrounds ONLY */
+  .vs-btn-outline-white {
+    background: transparent;
+    color: var(--vs-white);
+    border-color: var(--vs-white);
+  }
+  .vs-btn-outline-white:hover { background: var(--vs-white); color: var(--vs-green); }
+
+  .vs-btn-full { width: 100%; }
+  .vs-btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  /* Text Link (Brand Guide) */
+  .vs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--vs-tan);
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    padding: 4px 0;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  .vs-link:hover { text-decoration: underline; }
+  .vs-link:active { opacity: 0.7; }
+
+  /* ============ Section & Accent Blocks ============ */
+  .vs-section {
+    padding: 40px 20px;
+    background: var(--vs-white);
+    border-top: 1px solid var(--vs-gray-medium);
+  }
+  .vs-section-off { background: var(--vs-gray-off); }
+  .vs-section-tan { background: var(--vs-light-tan); }
+  .vs-section-flush { border-top: 0; }
+
+  .vs-flourish {
+    height: 16px;
+    width: auto;
+    margin: 0 auto 18px;
+  }
+  .vs-line-break {
+    height: 12px;
+    width: auto;
+    margin: 24px auto;
+  }
+
+  /* Brand promises bar */
+  .vs-promise-strip {
+    background: var(--vs-black);
+    color: var(--vs-light-tan);
+    padding: 12px 16px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ============ HOME SCREEN ============ */
+  .home-hero {
+    background: linear-gradient(135deg, var(--vs-green) 0%, var(--vs-green-end) 100%);
+    color: var(--vs-white);
+    padding: calc(env(safe-area-inset-top, 0px) + 44px) 24px 40px;
+    text-align: center;
+  }
+  /* Logo clear-space rule: minimum 40px on every side */
+  .hero-logo-wrap {
+    padding: 0 40px 40px;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-logo {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+  }
+  .home-hero .type-robusto {
+    font-size: 38px;
+    color: var(--vs-white);
+    margin-bottom: 16px;
+  }
+  .home-hero .type-body {
+    color: var(--vs-light-tan);
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+
+  /* 4 Real Action Tiles */
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 20px;
+    background: var(--vs-gray-off);
+    border-bottom: 1px solid var(--vs-gray-medium);
+  }
+  .action-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 12px;
+    background: var(--vs-white);
+    border: 1px solid var(--vs-gray-medium);
+    border-radius: 0;
+    text-decoration: none;
+    color: var(--vs-black);
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .action-tile:hover { background: var(--vs-light-tan); border-color: var(--vs-tan); }
+  .action-tile img { width: 44px; height: 44px; object-fit: contain; }
+
+  .feature-photo {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--vs-gray-medium);
+    margin: 20px 0;
+  }
+
+  /* Best Sellers Horizontal Rail */
+  .product-rail {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 18px 20px 8px;
+    margin: 0 -20px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .product-rail::-webkit-scrollbar { display: none; }
+  .product-card {
+    flex: 0 0 210px;
+    scroll-snap-align: start;
+    background: var(--vs-white);
+    border: 1px solid var(--vs-gray-medium);
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--vs-black);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .product-card:hover { border-color: var(--vs-tan); transform: translateY(-2px); }
+  .product-thumb {
+    width: 100%;
+    height: 180px;
+    background: var(--vs-white);
+    padding: 16px;
+    border-bottom: 1px solid var(--vs-gray-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-thumb img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .product-info {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .product-tagline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--vs-tan-hover);
+    letter-spacing: 1px;
+    line-height: 1.35;
+  }
+  .product-price {
+    margin-top: auto;
+    padding-top: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--vs-green);
+    letter-spacing: 1px;
+  }
+
+  /* Shave Routine 4-Step Switcher */
+  .step-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 18px 0 16px;
+  }
+  .step-tab {
+    padding: 12px 6px;
+    border: 1px solid var(--vs-gray-medium);
+    border-radius: 8px;
+    background: var(--vs-white);
+    color: var(--vs-black);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .step-tab:hover { border-color: var(--vs-green); }
+  .step-tab.active {
+    background: var(--vs-green);
+    color: var(--vs-white);
+    border-color: var(--vs-green);
+  }
+  .step-panel {
+    background: var(--vs-white);
+    border: 1px solid var(--vs-gray-medium);
+    border-left: 4px solid var(--vs-tan);
+    padding: 18px;
+  }
+  .step-panel-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+
+  /* Groom U Articles */
+  .groom-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .groom-card {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    background: var(--vs-gray-off);
+    border: 1px solid var(--vs-gray-medium);
+    text-decoration: none;
+    color: var(--vs-black);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .groom-card:hover { background: var(--vs-light-tan); border-color: var(--vs-tan); }
+  .groom-card img {
+    width: 84px;
+    height: 64px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--vs-gray-medium);
+  }
+  .groom-card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .groom-card-sub {
+    font-size: 14px;
+    color: var(--vs-tan-hover);
+    letter-spacing: 1px;
+  }
+
+  /* Coming Soon Cities */
+  .city-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 22px;
+  }
+  .city-pill {
+    padding: 8px 14px;
+    background: var(--vs-light-tan);
+    border: 1px solid var(--vs-tan);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--vs-black);
+  }
+
+  /* Footer */
+  .vs-footer {
+    background: var(--vs-black);
+    color: var(--vs-light-tan);
+    padding: 40px 24px 36px;
+    text-align: center;
+  }
+  .vs-footer-logo-wrap {
+    padding: 0 40px 28px;
+    display: flex;
+    justify-content: center;
+  }
+  .vs-footer-logo { width: 72px; height: 72px; object-fit: contain; }
+  .vs-footer-copy {
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    color: var(--vs-light-tan);
+    margin: 0 0 10px;
+  }
+  .vs-footer-legal {
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: var(--vs-tan);
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  /* ============ SERVICES SCREEN ============ */
+  .services-hero {
+    position: relative;
+    background: linear-gradient(135deg, rgba(44, 79, 68, 0.90) 0%, rgba(16, 42, 36, 0.94) 100%),
+      url('https://vbarbershop.com/cdn/shop/files/services.jpg?v=1707435300&width=1600') center / cover no-repeat;
+    color: var(--vs-white);
+    padding: calc(env(safe-area-inset-top, 0px) + 44px) 24px 36px;
+    text-align: center;
+  }
+  .services-hero .type-robusto {
+    font-size: 40px;
+    color: var(--vs-white);
+    margin: 10px 0 14px;
+  }
+  .services-hero .type-body {
+    color: var(--vs-light-tan);
+    margin-bottom: 24px;
+  }
+
+  .vs-quote {
+    margin: 20px 0 0;
+    padding: 18px 20px;
+    background: var(--vs-light-tan);
+    border-left: 4px solid var(--vs-tan);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--vs-black);
+  }
+
+  /* Filter Chips */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 16px 20px 4px;
+    margin: 0 -20px 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    flex: 0 0 auto;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1.5px solid var(--vs-gray-medium);
+    background: var(--vs-white);
+    color: var(--vs-black);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .filter-chip:hover { border-color: var(--vs-green); }
+  .filter-chip.active {
+    background: var(--vs-green);
+    color: var(--vs-white);
+    border-color: var(--vs-green);
+  }
+
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--vs-gray-medium);
+  }
+  .service-row {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--vs-gray-medium);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .service-row[hidden] { display: none; }
+  .service-row-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .service-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--vs-black);
+  }
+  .service-tag {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    background: var(--vs-light-tan);
+    border: 1px solid var(--vs-tan);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--vs-green);
+  }
+  .service-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: 1px;
+    color: var(--vs-black);
+    margin: 0;
+  }
+
+  /* Featured Packages */
+  .pkg-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .pkg-card {
+    background: var(--vs-white);
+    border: 1px solid var(--vs-gray-medium);
+    border-radius: 0;
+  }
+  .pkg-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid var(--vs-gray-medium);
+  }
+  .pkg-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pkg-body .type-robusto { font-size: 26px; color: var(--vs-green); }
+
+  /* Military Banner */
+  .military-banner {
+    background: linear-gradient(135deg, rgba(10, 10, 10, 0.80) 0%, rgba(16, 42, 36, 0.88) 100%),
+      url('https://vbarbershop.com/cdn/shop/files/military-dark-2000x1126.jpg?v=1703187353&width=1600') center / cover no-repeat;
+    color: var(--vs-white);
+    padding: 36px 24px;
+    border-top: 4px solid var(--vs-tan);
+  }
+  .military-banner .type-h2 { color: var(--vs-white); margin: 8px 0 12px; }
+  .military-banner .type-body { color: var(--vs-light-tan); }
+
+  /* FAQ Accordion */
+  .faq-list {
+    margin-top: 16px;
+    border-top: 1px solid var(--vs-gray-medium);
+  }
+  .faq-item { border-bottom: 1px solid var(--vs-gray-medium); }
+  .faq-item summary {
+    list-style: none;
+    padding: 16px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--vs-black);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--vs-tan);
+    flex-shrink: 0;
+  }
+  .faq-item[open] summary::after { content: "−"; color: var(--vs-green); }
+  .faq-answer {
+    padding: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    color: var(--vs-black);
+    margin: 0;
+  }
+
+  /* ============ REWARDS SCREEN (Starbucks / Sephora / Ulta style, strictly V's Brand System) ============ */
+  .rewards-hero {
+    background: linear-gradient(135deg, var(--vs-green) 0%, var(--vs-green-end) 100%);
+    color: var(--vs-white);
+    padding: calc(env(safe-area-inset-top, 0px) + 36px) 20px 30px;
+  }
+  .rewards-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .rewards-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--vs-tan);
+    background: rgba(145, 128, 93, 0.18);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--vs-light-tan);
+  }
+  .rewards-red-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 2px solid var(--vs-red); /* V's Red accent sparingly, NOT as a background */
+    display: inline-block;
+  }
+  .rewards-monogram { width: 40px; height: 40px; object-fit: contain; }
+  .rewards-hero .type-elixir { font-size: 26px; color: var(--vs-light-tan); margin-bottom: 4px; }
+  .rewards-balance-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 6px 0 16px;
+  }
+  .rewards-pts-num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--vs-white);
+  }
+  .rewards-pts-label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--vs-light-tan);
+  }
+
+  /* Starbucks-style Progress Track */
+  .progress-wrap { margin-bottom: 22px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--vs-light-tan);
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    position: relative;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--vs-tan);
+    border-radius: 8px;
+    transition: width 0.35s ease;
+  }
+  .progress-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--vs-light-tan);
+  }
+
+  /* Starbucks-style Redeemable Point Tier Selector */
+  .pts-tier-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 18px 0 16px;
+  }
+  .pts-tier-tab {
+    padding: 12px 4px;
+    border: 1.5px solid var(--vs-gray-medium);
+    border-radius: 8px;
+    background: var(--vs-white);
+    color: var(--vs-black);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .pts-tier-tab:hover { border-color: var(--vs-tan); }
+  .pts-tier-tab.active {
+    background: var(--vs-black);
+    color: var(--vs-light-tan);
+    border-color: var(--vs-black);
+  }
+  .reward-showcase {
+    background: var(--vs-gray-off);
+    border: 1px solid var(--vs-gray-medium);
+    border-left: 4px solid var(--vs-green);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .reward-showcase-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .reward-status-pill {
+    padding: 4px 10px;
+    border: 1px solid var(--vs-green);
+    background: var(--vs-white);
+    color: var(--vs-green);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .reward-status-pill.locked {
+    border-color: var(--vs-red);
+    color: var(--vs-red);
+  }
+
+  /* Sephora / Ulta 3-Tier Status Comparison */
+  .status-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 18px 0 16px;
+  }
+  .status-tab {
+    padding: 12px 6px;
+    border: 1.5px solid var(--vs-gray-medium);
+    border-radius: 8px;
+    background: var(--vs-white);
+    color: var(--vs-black);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .status-tab:hover { border-color: var(--vs-green); }
+  .status-tab.active {
+    background: var(--vs-green);
+    color: var(--vs-white);
+    border-color: var(--vs-green);
+  }
+  .status-card {
+    background: var(--vs-white);
+    border: 1px solid var(--vs-gray-medium);
+    padding: 20px;
+  }
+  .status-rate {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--vs-tan);
+    margin: 0 0 12px;
+  }
+  .vs-rule-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vs-rule-list li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: 1px;
+  }
+  .vs-rule-list li::before {
+    content: "//";
+    position: absolute;
+    left: 0;
+    color: var(--vs-tan);
+    font-weight: 700;
+  }
+
+  /* Bonus Challenges (Ulta / Starbucks Bonus Offers) */
+  .offer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .offer-card {
+    background: var(--vs-white);
+    border: 1px solid var(--vs-gray-medium);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .offer-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .offer-bonus {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--vs-green);
+  }
+  .streak-dots {
+    display: flex;
+    gap: 8px;
+    margin: 4px 0;
+  }
+  .streak-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--vs-tan);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--vs-tan);
+  }
+  .streak-dot.done {
+    background: var(--vs-green);
+    border-color: var(--vs-green);
+    color: var(--vs-white);
+  }
+
+  /* Activity Ledger */
+  .ledger-list {
+    border-top: 1px solid var(--vs-gray-medium);
+    margin-top: 16px;
+  }
+  .ledger-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--vs-gray-medium);
+  }
+  .ledger-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .ledger-sub {
+    font-size: 14px;
+    color: var(--vs-tan-hover);
+    letter-spacing: 1px;
+  }
+  .ledger-pts {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--vs-green);
+  }
+  .ledger-pts.debit { color: var(--vs-tan-hover); }
+
+  /* Vic Mascot Welcome Card — strictly on Light Tan (#EDE8DC), uncropped, alongside V's badge, max 1 mascot */
+  .mascot-card {
+    background: var(--vs-light-tan);
+    border: 1px solid var(--vs-gray-medium);
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .mascot-img {
+    width: 88px;
+    height: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  /* Patron Barcode Modal */
+  .patron-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    background: rgba(10, 10, 10, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .patron-modal-backdrop.open { display: flex; }
+  .patron-modal {
+    width: 100%;
+    max-width: 340px;
+    background: var(--vs-white);
+    border: 1px solid var(--vs-gray-medium);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .barcode-bars {
+    height: 64px;
+    margin: 20px 0 10px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--vs-black) 0 3px, transparent 3px 6px,
+      var(--vs-black) 6px 8px, transparent 8px 12px,
+      var(--vs-black) 12px 17px, transparent 17px 20px,
+      var(--vs-black) 20px 22px, transparent 22px 27px
+    );
+  }
+
+  /* Brand Guide Toast Notification */
+  .vs-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(max(5px, env(safe-area-inset-bottom)) + 84px);
+    transform: translate(-50%, 16px);
+    background: var(--vs-black);
+    color: var(--vs-white);
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    max-width: calc(100% - 56px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.25s ease;
+    z-index: 310;
+  }
+  .vs-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ============ Liquid Glass Bottom Menu (exact vpvg.com material + V's Brand colors) ============ */
   .glass-surface {
-    --glass-bg: rgba(245, 245, 247, 0.72);
+    --glass-bg: rgba(249, 249, 249, 0.78);
     --glass-backdrop: saturate(220%) blur(16px);
-    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.14);
-    --glass-stroke: #000;
+    --glass-shadow: 0 10px 40px rgba(10, 10, 10, 0.14);
+    --glass-stroke: #0A0A0A;
     --glass-stroke-alpha: .12;
-    --tab-selected-bg: rgba(0, 0, 0, 0.07);
+    --tab-selected-bg: rgba(44, 79, 68, 0.11);
     position: fixed;
     isolation: isolate;
     -webkit-tap-highlight-color: transparent;
-  }
-  [data-theme="dark"] .glass-surface {
-    --glass-bg: rgba(38, 38, 40, 0.60);
-    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.20);
-    --glass-stroke: #fff;
-    --glass-stroke-alpha: .25;
-    --tab-selected-bg: rgba(255, 255, 255, 0.10);
   }
   .glass-surface::before {
     content: "";
@@ -98,7 +1146,6 @@
     .glass-surface::after { box-shadow: none; opacity: 1; border: 1px solid var(--glass-stroke); }
   }
 
-  /* ============ Bottom tab bar: 62px glass pill + 62px glass circle, 28px horizontal inset ============ */
   .m-tabbar {
     display: flex;
     z-index: 230;
@@ -108,7 +1155,7 @@
     height: 62px;
     padding: 4px;
     border-radius: 1000px;
-    font-family: -apple-system, system-ui, "SF Pro", var(--font-geist-sans), sans-serif;
+    font-family: var(--font-display);
     transition: left .32s cubic-bezier(.2,.9,.25,1), width .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1), transform .3s cubic-bezier(.2,.9,.25,1), opacity .2s;
   }
   .m-tab {
@@ -121,25 +1168,28 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    color: var(--ds-gray-1000);
+    color: var(--vs-black);
     text-decoration: none;
     border-radius: 1000px;
     font-size: 10px;
     line-height: 12px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    transition: transform .15s ease, color .2s;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: transform .15s ease, color .2s, height .32s cubic-bezier(.2,.9,.25,1), gap .25s ease, padding .25s ease;
   }
   .m-tab:active { transform: scale(.94); }
+  .m-tab:focus:not(:focus-visible), .m-tab-more:focus:not(:focus-visible) { outline: none; }
   .m-tab svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
+    transition: width .28s cubic-bezier(.2,.9,.25,1), height .28s cubic-bezier(.2,.9,.25,1);
   }
   .m-tab span {
     max-width: 100%;
@@ -147,9 +1197,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    opacity: 1;
+    transition: opacity .16s ease, max-height .26s cubic-bezier(.2,.9,.25,1);
   }
-  .m-tab[aria-current="page"] { color: #007aff; }
-  [data-theme="dark"] .m-tab[aria-current="page"] { color: #0a84ff; }
+  .m-tab[aria-current="page"] { color: var(--vs-green); }
 
   .m-tab-indicator {
     position: absolute !important;
@@ -158,7 +1209,7 @@
     bottom: 4px;
     left: 4px;
     width: calc((100% - 8px) / 4);
-    transform: translateX(calc(var(--tab-i, 1) * 100%));
+    transform: translateX(calc(var(--tab-i, 0) * 100%));
     background: var(--tab-selected-bg);
     border-radius: 1000px;
     opacity: 1;
@@ -178,7 +1229,7 @@
     right: max(28px, env(safe-area-inset-right));
     bottom: max(5px, env(safe-area-inset-bottom));
     background: transparent;
-    color: var(--ds-gray-1000);
+    color: var(--vs-black);
     cursor: pointer;
     transition: right .32s cubic-bezier(.2,.9,.25,1), width .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1), transform .15s ease, opacity .2s;
   }
@@ -191,28 +1242,45 @@
     stroke: currentColor;
     stroke-width: 1.8;
     stroke-linecap: round;
+    transition: width .28s cubic-bezier(.2,.9,.25,1), height .28s cubic-bezier(.2,.9,.25,1);
   }
   .m-tab-more svg path { transition: transform .2s ease; transform-origin: 12px 12px; }
   .m-tab-more[aria-expanded="true"] .m1 { transform: rotate(45deg) translateY(4px); }
   .m-tab-more[aria-expanded="true"] .m3 { transform: rotate(-45deg) translateY(-4px); }
 
-  /* Popup menu matching the bar's 28px insets */
+  /* Condensed scroll-down state */
+  html.m-nav-compact .m-tabbar {
+    left: calc(50% - 131px);
+    width: 200px;
+    height: 52px;
+  }
+  html.m-nav-compact .m-tab { height: 44px; padding: 0; gap: 0; }
+  html.m-nav-compact .m-tab svg { width: 24px; height: 24px; }
+  html.m-nav-compact .m-tab span { opacity: 0; max-height: 0; pointer-events: none; }
+  html.m-nav-compact .m-tab-more {
+    right: calc(50% - 131px);
+    width: 52px;
+    height: 52px;
+  }
+  html.m-nav-compact .m-tab-more svg { width: 24px; height: 24px; }
+
+  /* More Popup Menu (exact 28px insets, real vbarbershop.com navigation) */
   .site-mobile-menu {
     position: fixed;
     top: auto;
     left: max(28px, env(safe-area-inset-left));
     right: max(28px, env(safe-area-inset-right));
     bottom: calc(max(5px, env(safe-area-inset-bottom)) + 62px + 12px);
-    max-height: calc(100dvh - 180px);
+    max-height: calc(100dvh - 150px);
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: 26px;
-    padding: 8px;
-    background: rgba(246, 246, 246, .78);
+    padding: 12px;
+    background: rgba(255, 255, 255, .90);
     -webkit-backdrop-filter: blur(60px) saturate(210%);
     backdrop-filter: blur(60px) saturate(210%);
-    border: 0;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 8px 40px rgba(0,0,0,.18);
+    border: 1px solid var(--vs-gray-medium);
+    box-shadow: 0 12px 40px rgba(10, 10, 10, 0.18);
     opacity: 0;
     pointer-events: none;
     transform: translateY(8px) scale(.98);
@@ -220,24 +1288,36 @@
     transition: opacity 0.16s ease, transform 0.16s ease;
     z-index: 229;
   }
-  [data-theme="dark"] .site-mobile-menu {
-    background: rgba(40, 40, 40, .70);
-    -webkit-backdrop-filter: blur(60px) saturate(220%);
-    backdrop-filter: blur(60px) saturate(220%);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 8px 40px rgba(0,0,0,.55);
-  }
   .site-mobile-menu.open {
     opacity: 1;
     pointer-events: auto;
     transform: none;
   }
-  .site-mobile-menu-label {
-    padding: 8px 10px 4px;
-    font-size: 10.5px;
-    font-weight: 600;
+  .site-mobile-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px 10px;
+    border-bottom: 1px solid var(--vs-gray-medium);
+    margin-bottom: 6px;
+  }
+  .site-mobile-menu-head img { height: 28px; width: auto; }
+  .site-mobile-menu-est {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ds-gray-900);
+    color: var(--vs-tan);
+  }
+  .site-mobile-menu-label {
+    padding: 10px 10px 4px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--vs-tan);
   }
   .site-mobile-link {
     display: flex;
@@ -247,20 +1327,36 @@
     min-height: 44px;
     padding: 10px;
     border: 0;
-    border-radius: 10px;
+    border-radius: 8px;
     background: transparent;
-    color: var(--ds-gray-1000);
-    font-family: inherit;
-    font-size: 15px;
+    color: var(--vs-black);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     text-align: left;
     cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
   }
-  .site-mobile-link:hover, .site-mobile-link:active { background: var(--ds-gray-alpha-200); }
-  .menu-sep { height: 1px; background: var(--ds-gray-alpha-300); margin: 4px 0; }
+  .site-mobile-link:hover, .site-mobile-link:active {
+    background: var(--vs-light-tan);
+    color: var(--vs-green);
+  }
+  .site-mobile-link svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--vs-tan);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    flex-shrink: 0;
+  }
+  .menu-sep { height: 1px; background: var(--vs-gray-medium); margin: 6px 0; }
 
-  /* On wider screens (tablet/desktop), keep the bar neatly centered at iPhone width */
+  /* Center floating bar cleanly on wider tablet/desktop screens */
   @media (min-width: 520px) {
     .m-tabbar {
       left: calc(50% - 173px);
@@ -277,35 +1373,694 @@
 </style>
 </head>
 <body>
-  <iframe
-    class="blvd-frame"
-    src="https://www.joinblvd.com/b/vbarbershop/widget#/locations"
-    title="V's Barbershop Booking"
-    allow="geolocation; payment"
-    referrerpolicy="no-referrer-when-downgrade"
-  ></iframe>
 
-  <div class="site-mobile-menu" id="blvdMenu" aria-hidden="true" inert>
-    <div class="site-mobile-menu-label">V's Barbershop</div>
-    <button type="button" class="site-mobile-link" data-noop>Locations</button>
-    <button type="button" class="site-mobile-link" data-noop>Gift Cards</button>
-    <button type="button" class="site-mobile-link" data-noop>Memberships</button>
-    <div class="menu-sep"></div>
-    <div class="site-mobile-menu-label">More</div>
-    <button type="button" class="site-mobile-link" data-noop>About Us</button>
-    <button type="button" class="site-mobile-link" data-noop>Contact</button>
+  <!-- ==================== VIEW 1: HOME (100% real content from vbarbershop.com) ==================== -->
+  <main class="app-view active" id="view-home" data-view="home">
+    <div class="view-inner">
+      <section class="home-hero">
+        <div class="hero-logo-wrap">
+          <img
+            class="hero-logo"
+            src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/vs-main-round-white.png?v=1780604456"
+            alt="V’s Barbershop"
+          >
+        </div>
+        <h1 class="type-robusto">bringing back handsome™</h1>
+        <p class="type-body">
+          Since 1999, <span class="vs">V’s</span> Barbershop has been on a mission to redefine the men’s grooming industry. With over 60 authentic barbershops nationwide, a curated selection of men’s grooming products and premium service offerings… <span class="vs">V’s</span> is bringing back handsome. One gentleman at a time.
+        </p>
+        <div class="vs-btn-stack">
+          <button type="button" class="vs-btn vs-btn-tan vs-btn-full" data-go-tab="reserve">Book a Reservation</button>
+          <button type="button" class="vs-btn vs-btn-outline-white vs-btn-full" data-go-tab="services">View Services</button>
+        </div>
+      </section>
+
+      <div class="vs-promise-strip">Walk-ins always welcome · Neck shaves always free</div>
+
+      <!-- 4 Quick Actions from vbarbershop.com -->
+      <section class="action-grid" aria-label="Quick actions">
+        <button type="button" class="action-tile" data-go-tab="reserve">
+          <img src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/VBarbershop-Icon-Location.svg?v=1706053933&width=160" alt="">
+          <span>Find a Location</span>
+        </button>
+        <button type="button" class="action-tile" data-go-tab="reserve">
+          <img src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/VBarbershop-Icon-Reservation.svg?v=1706053933&width=160" alt="">
+          <span>Book a Reservation</span>
+        </button>
+        <button type="button" class="action-tile" data-go-tab="reserve">
+          <img src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/VBarbershop-Icon-GiftCard.svg?v=1706053933&width=160" alt="">
+          <span>Buy a Gift Card</span>
+        </button>
+        <a class="action-tile" href="https://qrco.de/bbcemi" target="_blank" rel="noopener">
+          <img src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/VBarbershop-Icon-App.svg?v=1706053933&width=160" alt="">
+          <span>Download the App</span>
+        </a>
+      </section>
+
+      <!-- Authentic & Old-Fashioned -->
+      <section class="vs-section vs-section-flush">
+        <img class="vs-flourish" src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/diamond-flourish.png?v=1780604445" alt="" aria-hidden="true">
+        <p class="type-eyebrow" style="text-align:center;margin-bottom:6px;">The Authority in Men’s Grooming</p>
+        <h2 class="type-robusto" style="font-size:32px;text-align:center;margin-bottom:14px;">authentic and old-fashioned</h2>
+        <p class="type-body">
+          At <span class="vs">V’s</span>, we bring you nostalgia with a modern twist. From the authentic barber chairs, our old-fashioned hot lather and straightedge razor shaves to our relaxing head and neck massages, <span class="vs">V’s</span> Barbershop sets a new standard for barbershops. Whether you’re looking for a traditional short haircut or a more contemporary men’s hairstyle, we invite you to visit one of our barbers and experience for yourself why <span class="vs">V’s</span> is simply a cut above the rest!
+        </p>
+        <img
+          class="feature-photo"
+          src="https://vbarbershop.com/cdn/shop/files/premiumservices.jpg?v=1706131394&width=1200"
+          alt="V’s Barbershop barber performing a traditional facial treatment"
+          loading="lazy"
+        >
+        <button type="button" class="vs-btn vs-btn-primary vs-btn-full" data-go-tab="reserve">Book a Reservation</button>
+      </section>
+
+      <!-- Shop Best Sellers -->
+      <section class="vs-section vs-section-off">
+        <p class="type-eyebrow">Bring the Barbershop Home™</p>
+        <h2 class="type-h2" style="margin-top:6px;">Shop Best Sellers</h2>
+        <div class="product-rail">
+          <a class="product-card" href="https://vbarbershop.com/products/vs-authentic-barbershop-tonic-12oz-bottle" target="_blank" rel="noopener">
+            <div class="product-thumb"><img src="https://vbarbershop.com/cdn/shop/products/V_s-Tonic-Front.jpg?v=1681152969&width=300" alt="V’s Authentic Barbershop Tonic" loading="lazy"></div>
+            <div class="product-info">
+              <div class="product-name"><span class="vs">V’s</span> Authentic Barbershop Tonic</div>
+              <div class="product-tagline">Barbershop in a Bottle™</div>
+              <div class="product-price">$18.00</div>
+            </div>
+          </a>
+          <a class="product-card" href="https://vbarbershop.com/products/layrite-natural-matte-cream" target="_blank" rel="noopener">
+            <div class="product-thumb"><img src="https://vbarbershop.com/cdn/shop/files/Layrite_Natural_Matte.jpg?v=1769633987&width=300" alt="Layrite Natural Matte Cream" loading="lazy"></div>
+            <div class="product-info">
+              <div class="product-name">Layrite Natural Matte Cream</div>
+              <div class="product-tagline">Look Fine Without the Shine</div>
+              <div class="product-price">From $12.50</div>
+            </div>
+          </a>
+          <a class="product-card" href="https://vbarbershop.com/products/vs-shave-prep-6oz-retail" target="_blank" rel="noopener">
+            <div class="product-thumb"><img src="https://vbarbershop.com/cdn/shop/files/vs-barbershop-shave-prep-tube-original-1-a1b2c3d4_077adb3a-d938-46f0-949c-4dff82634c3c.jpg?v=1778529626&width=300" alt="V’s Barbershop #1 Shave Prep" loading="lazy"></div>
+            <div class="product-info">
+              <div class="product-name"><span class="vs">V’s</span> Barbershop #1 Shave Prep</div>
+              <div class="product-tagline">Where Every Great Shave Begins</div>
+              <div class="product-price">$15.00</div>
+            </div>
+          </a>
+          <a class="product-card" href="https://vbarbershop.com/products/suavecito-firme-strong-hold-pomade" target="_blank" rel="noopener">
+            <div class="product-thumb"><img src="https://vbarbershop.com/cdn/shop/files/Suavecito_Strong_Firme_Pomade.jpg?v=1769632456&width=300" alt="Suavecito Firme Hold Pomade" loading="lazy"></div>
+            <div class="product-info">
+              <div class="product-name">Suavecito Firme Hold Pomade</div>
+              <div class="product-tagline">Firm and Strong</div>
+              <div class="product-price">$14.99</div>
+            </div>
+          </a>
+          <a class="product-card" href="https://vbarbershop.com/products/suavecito-matte-pomade" target="_blank" rel="noopener">
+            <div class="product-thumb"><img src="https://vbarbershop.com/cdn/shop/files/Suavecito_matte_pomade.jpg?v=1769632543&width=300" alt="Suavecito Matte Pomade" loading="lazy"></div>
+            <div class="product-info">
+              <div class="product-name">Suavecito Matte Pomade</div>
+              <div class="product-tagline">Naturally Matte. Seriously Smooth.</div>
+              <div class="product-price">$14.99</div>
+            </div>
+          </a>
+          <a class="product-card" href="https://vbarbershop.com/products/brosh-feather-weight-fiber-pomade" target="_blank" rel="noopener">
+            <div class="product-thumb"><img src="https://vbarbershop.com/cdn/shop/files/Brosh_Featherweight_Essential.jpg?v=1769635452&width=300" alt="Brosh Feather Weight Fiber Pomade" loading="lazy"></div>
+            <div class="product-info">
+              <div class="product-name">Brosh Feather Weight Fiber Pomade</div>
+              <div class="product-tagline">Effortless Texture, All Day</div>
+              <div class="product-price">From $16.00</div>
+            </div>
+          </a>
+        </div>
+        <div style="margin-top:16px;">
+          <a class="vs-link" href="https://vbarbershop.com/collections/vs-barbershop" target="_blank" rel="noopener">Shop All Products →</a>
+        </div>
+      </section>
+
+      <!-- The Perfect Shave Routine (4 real steps from vbarbershop.com) -->
+      <section class="vs-section vs-section-tan">
+        <p class="type-eyebrow">Tested by Barbers. Approved by Men.</p>
+        <h2 class="type-robusto" style="font-size:30px;margin-top:6px;">the perfect shave routine</h2>
+        <img
+          class="feature-photo"
+          src="https://vbarbershop.com/cdn/shop/files/JPP_8703_1.jpg?v=1706138334&width=1200"
+          alt="V’s Barbershop shave prep, shave cream, clay mask, and authentic barbershop tonic"
+          loading="lazy"
+        >
+        <div class="step-tabs" role="tablist" aria-label="Shave routine steps">
+          <button type="button" class="step-tab active" role="tab" aria-selected="true" data-shave-step="0">Step 1</button>
+          <button type="button" class="step-tab" role="tab" aria-selected="false" data-shave-step="1">Step 2</button>
+          <button type="button" class="step-tab" role="tab" aria-selected="false" data-shave-step="2">Step 3</button>
+          <button type="button" class="step-tab" role="tab" aria-selected="false" data-shave-step="3">Step 4</button>
+        </div>
+        <div class="step-panel" id="shaveStepPanel">
+          <h3 class="step-panel-title" id="shaveStepTitle"><span class="vs">V’s</span> Shave Prep</h3>
+          <p class="type-body" id="shaveStepDesc">Prepares the face and lifts the whiskers. Simply wet your face with warm water either in the shower or at your sink. Then squeeze a dollop of V’s Shave Prep onto your hands and apply it to your face.</p>
+        </div>
+      </section>
+
+      <!-- Groom University -->
+      <section class="vs-section">
+        <p class="type-elixir" style="font-size:28px;color:var(--vs-tan);margin-bottom:8px;">welcome to groom university™</p>
+        <p class="type-body">
+          Are you a dude who doesn’t know what the #$@% to do once you get home from the barbershop? Don’t worry! We’re here to teach you everything we know about men’s grooming.
+        </p>
+        <img
+          class="feature-photo"
+          src="https://vbarbershop.com/cdn/shop/files/groomu2.jpg?v=1706296255&width=1200"
+          alt="Pouring V’s Authentic Barbershop Tonic"
+          loading="lazy"
+        >
+        <div class="groom-list">
+          <a class="groom-card" href="https://vbarbershop.com/" target="_blank" rel="noopener">
+            <img src="https://vbarbershop.com/cdn/shop/articles/featherweight-fiber-pomade-2.png?v=1753727089&width=400" alt="Wahl Micro Power Shaver" loading="lazy">
+            <div>
+              <div class="groom-card-title">Unboxing the NEW Wahl Micro Power Shaver!</div>
+              <div class="groom-card-sub">Barber review · Read more →</div>
+            </div>
+          </a>
+          <a class="groom-card" href="https://vbarbershop.com/" target="_blank" rel="noopener">
+            <img src="https://vbarbershop.com/cdn/shop/articles/productjapan_broshpomade_a223e377-def0-4813-9600-f944efb093fa.png?v=1741889737&width=400" alt="BROSH Pomade" loading="lazy">
+            <div>
+              <div class="groom-card-title">Meet BROSH! Japan’s #1 Grooming Brand</div>
+              <div class="groom-card-sub">New at V’s Barbershop · Read more →</div>
+            </div>
+          </a>
+          <a class="groom-card" href="https://vbarbershop.com/" target="_blank" rel="noopener">
+            <img src="https://vbarbershop.com/cdn/shop/articles/easiestbeardwash3x.png?v=1738174799&width=400" alt="Reuzel Beard Wash" loading="lazy">
+            <div>
+              <div class="groom-card-title">The Easiest Way to Wash Your Beard</div>
+              <div class="groom-card-sub">Reuzel Refresh No-Rinse · Read more →</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Coming Soon Locations -->
+      <section class="vs-section vs-section-off">
+        <p class="type-eyebrow">America’s Best Barbershop™</p>
+        <h2 class="type-robusto" style="font-size:32px;margin:6px 0 12px;">coming soon!</h2>
+        <p class="type-body">We’re currently working on opening barbershops in the following cities:</p>
+        <div class="city-pills">
+          <span class="city-pill">Laveen, Arizona</span>
+          <span class="city-pill">Mesa, Arizona</span>
+          <span class="city-pill">San Tan, Arizona</span>
+          <span class="city-pill">Surprise, Arizona</span>
+          <span class="city-pill">Gilbert, Arizona</span>
+        </div>
+        <img
+          class="feature-photo"
+          src="https://vbarbershop.com/cdn/shop/files/charlotte_c69ccda9-21cc-4492-8cac-e0a6d915a6d7.jpg?v=1706144815&width=1200"
+          alt="Exterior of a V’s Barbershop location"
+          loading="lazy"
+        >
+        <a class="vs-btn vs-btn-outline-green vs-btn-full" href="https://vbarbershop.com/pages/store-locator" target="_blank" rel="noopener">View All Locations</a>
+      </section>
+
+      <!-- Brand Footer (All-White round logo on Black — strictly obeying logo color rule!) -->
+      <footer class="vs-footer">
+        <div class="vs-footer-logo-wrap">
+          <img
+            class="vs-footer-logo"
+            src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/vs-main-round-white.png?v=1780604456"
+            alt="V’s Barbershop"
+            loading="lazy"
+          >
+        </div>
+        <p class="vs-footer-copy">© 2026, <span class="vs">V’s</span> Barbershop</p>
+        <p class="vs-footer-legal">Our products and services are available to all members of the public regardless of race, gender or sexual orientation.</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: RESERVE (Full-Screen Boulevard Iframe) ==================== -->
+  <section class="app-view reserve-view" id="view-reserve" data-view="reserve" aria-label="Book a Reservation">
+    <iframe
+      class="blvd-frame"
+      src="https://www.joinblvd.com/b/vbarbershop/widget#/locations"
+      title="V’s Barbershop Reservations"
+      allow="geolocation; payment"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </section>
+
+  <!-- ==================== VIEW 3: SERVICES (100% real content from vbarbershop.com/pages/services) ==================== -->
+  <section class="app-view" id="view-services" data-view="services" aria-label="Services">
+    <div class="view-inner">
+      <div class="services-hero">
+        <p class="type-eyebrow" style="color:var(--vs-light-tan);">Classic Charm</p>
+        <h1 class="type-robusto">premium services</h1>
+        <p class="type-body">
+          From the moment you walk through the front door, the <span class="vs">V’s</span> experience begins. Relax in our vintage leather chairs, enjoy the old-school ambiance, and leave feeling not just renewed, but authentically you.
+        </p>
+        <div class="vs-btn-stack">
+          <button type="button" class="vs-btn vs-btn-tan vs-btn-full" data-go-tab="reserve">Book a Reservation</button>
+          <a class="vs-btn vs-btn-outline-white vs-btn-full" href="https://vbarbershop.com/pages/store-locator" target="_blank" rel="noopener">Find a Location</a>
+        </div>
+      </div>
+
+      <div class="vs-promise-strip">Walk-ins always welcome · Neck shaves always free</div>
+
+      <!-- More Than Just a Haircut -->
+      <div class="vs-section vs-section-flush">
+        <h2 class="type-h2" style="margin-bottom:12px;">More Than Just a Haircut</h2>
+        <p class="type-body">
+          We’re a full service barbershop here at <span class="vs">V’s</span> and that means we do much more than provide a great haircut. From the real barber chairs to our old-fashioned hot lather and straight-edge razor shaves… <span class="vs">V’s</span> Barbershop sets a new standard for barbershops.
+        </p>
+        <img
+          class="feature-photo"
+          src="https://vbarbershop.com/cdn/shop/files/VsBarberShop-Services-Hero3.png?v=1706565969&width=1200"
+          alt="Barber performing a classic shave at V’s Barbershop"
+          loading="lazy"
+        >
+        <blockquote class="vs-quote">
+          We believe a haircut should be a ritual, a nostalgic experience harkening back to a simpler day.
+        </blockquote>
+      </div>
+
+      <!-- Complete Menu of Services (all 16 real services) -->
+      <div class="vs-section vs-section-off">
+        <img class="vs-flourish" src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/diamond-flourish.png?v=1780604445" alt="" aria-hidden="true">
+        <p class="type-eyebrow" style="text-align:center;">It’s a Guy Thing™</p>
+        <h2 class="type-robusto" style="font-size:32px;text-align:center;margin-top:4px;">menu of services</h2>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter services">
+          <button type="button" class="filter-chip active" data-svc-filter="all">All (16)</button>
+          <button type="button" class="filter-chip" data-svc-filter="haircuts">Haircuts</button>
+          <button type="button" class="filter-chip" data-svc-filter="shaves">Shaves &amp; Beards</button>
+          <button type="button" class="filter-chip" data-svc-filter="packages">Packages</button>
+        </div>
+
+        <div class="service-list" id="serviceList">
+          <article class="service-row" data-svc-cat="haircuts">
+            <div class="service-row-head"><span class="service-name">Men’s Haircut</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">A standard haircut for men with relatively short hair, including a neck trim.</p>
+          </article>
+          <article class="service-row" data-svc-cat="haircuts">
+            <div class="service-row-head"><span class="service-name">Men’s Haircut: Skin / Bald Fade</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">A specialized haircut for men which requires a straight or foil razor (often called “zero”, “bald” or “skin” fades) above the hairline.</p>
+          </article>
+          <article class="service-row" data-svc-cat="haircuts">
+            <div class="service-row-head"><span class="service-name">Kid’s Haircut</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">A standard haircut for kids with relatively short hair, plus cartoons and candy.</p>
+          </article>
+          <article class="service-row" data-svc-cat="haircuts">
+            <div class="service-row-head"><span class="service-name">Kid’s Haircut: Skin / Bald Fade</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">A specialized haircut for kids which requires a straight or foil razor (often called “zero”, “bald” or “skin” fades) above the hairline, plus cartoons and candy.</p>
+          </article>
+          <article class="service-row" data-svc-cat="haircuts">
+            <div class="service-row-head"><span class="service-name">Senior Haircut</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">The same service as our Men’s Haircut but with a generous discount for our senior patrons.</p>
+          </article>
+          <article class="service-row" data-svc-cat="haircuts">
+            <div class="service-row-head"><span class="service-name">Edge Up</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">We’ll clean up the hairline along the forehead, temples, and neckline to create nice, sharp edges.</p>
+          </article>
+
+          <article class="service-row" data-svc-cat="shaves">
+            <div class="service-row-head"><span class="service-name">Straight Razor Shave</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">An old-fashioned, straight razor shave with loads of hot lather and hot towels.</p>
+          </article>
+          <article class="service-row" data-svc-cat="shaves">
+            <div class="service-row-head"><span class="service-name">Facial &amp; Massage</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">A masculine facial complete with hot towels, our <span class="vs">V’s</span> Clay Mask and a relaxing head and neck massage.</p>
+          </article>
+          <article class="service-row" data-svc-cat="shaves">
+            <div class="service-row-head"><span class="service-name">Standard Beard Trim</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">Beard looking a little messy? We’ll give you a full beard clean up with clippers only.</p>
+          </article>
+          <article class="service-row" data-svc-cat="shaves">
+            <div class="service-row-head"><span class="service-name">Deluxe Beard Trim</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">Full beard cleanup with clippers, lined up with a straight razor and loads of hot lather.</p>
+          </article>
+          <article class="service-row" data-svc-cat="shaves">
+            <div class="service-row-head"><span class="service-name">Moustache Trim</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">A good trim will have your ’stache looking and feeling better than ever before.</p>
+          </article>
+          <article class="service-row" data-svc-cat="shaves">
+            <div class="service-row-head"><span class="service-name">Head Shave</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">Complete removal of hair from your scalp using clippers and a straight razor. Move over Mr. Clean!</p>
+          </article>
+          <article class="service-row" data-svc-cat="shaves">
+            <div class="service-row-head"><span class="service-name">Neck Shave</span><span class="service-tag">Always Free</span></div>
+            <p class="service-desc">Need your neck shaved between haircuts? No problem, it’s on the house!</p>
+          </article>
+
+          <article class="service-row" data-svc-cat="packages">
+            <div class="service-row-head"><span class="service-name">Haircut &amp; Shave</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">Shampoo and haircut with an old-fashioned, hot lather straight razor shave.</p>
+          </article>
+          <article class="service-row" data-svc-cat="packages">
+            <div class="service-row-head"><span class="service-name">Haircut &amp; Deluxe Beard Trim</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">Get a shampoo, haircut, and deluxe beard trim with a straight-edge lineup for a polished finish.</p>
+          </article>
+          <article class="service-row" data-svc-cat="packages">
+            <div class="service-row-head"><span class="service-name">Haircut, Shave &amp; Facial</span><button type="button" class="vs-link" data-go-tab="reserve">Reserve →</button></div>
+            <p class="service-desc">Shampoo and haircut with an old-fashioned, hot lather straight razor shave and a facial.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:24px;">
+          <a class="vs-btn vs-btn-outline-green vs-btn-full" href="https://vbarbershop.com/pages/store-locator" target="_blank" rel="noopener">View Locations for Pricing</a>
+        </div>
+      </div>
+
+      <!-- Featured Packages (all 4 real packages from vbarbershop.com/pages/services) -->
+      <div class="vs-section">
+        <p class="type-eyebrow">Get That Authentic Barbershop Feeling</p>
+        <h2 class="type-robusto" style="font-size:32px;margin-top:6px;">we’re the whole package</h2>
+        <div class="pkg-grid">
+          <article class="pkg-card">
+            <img src="https://vbarbershop.com/cdn/shop/files/VsBarberShop-Services-Package.png?v=1706576034&width=1000" alt="Haircut and Deluxe Beard Trim" loading="lazy">
+            <div class="pkg-body">
+              <h3 class="type-robusto">haircut &amp; deluxe beard trim</h3>
+              <p class="type-body">Shampoo and haircut with a deluxe beard trim. Includes a beard clean up with clippers, a line up with a straight razor, loads of hot lather, and hot towels.</p>
+              <button type="button" class="vs-btn vs-btn-primary vs-btn-full" data-go-tab="reserve">Book a Reservation</button>
+            </div>
+          </article>
+          <article class="pkg-card">
+            <img src="https://vbarbershop.com/cdn/shop/files/VsBarberShop-Services-Hero4b_ed108389-ea86-422d-912c-530544e212a5.png?v=1706566714&width=1000" alt="Haircut and Shave" loading="lazy">
+            <div class="pkg-body">
+              <h3 class="type-robusto">haircut &amp; shave</h3>
+              <p class="type-body">Shampoo and haircut finished with an old-fashioned, hot lather straight-edge shave.</p>
+              <button type="button" class="vs-btn vs-btn-primary vs-btn-full" data-go-tab="reserve">Book a Reservation</button>
+            </div>
+          </article>
+          <article class="pkg-card">
+            <img src="https://vbarbershop.com/cdn/shop/files/VsBarberShop-Services-Hero2.png?v=1706565832&width=1000" alt="Haircut, Shave and Facial" loading="lazy">
+            <div class="pkg-body">
+              <h3 class="type-robusto">haircut, shave &amp; facial</h3>
+              <p class="type-body">Shampoo and haircut with an old-fashioned straight-edge shave, with loads of hot lather. We finish with hot towels, plus a relaxing masculine facial and face massage. All the best of <span class="vs">V’s</span> in one relaxing package!</p>
+              <button type="button" class="vs-btn vs-btn-primary vs-btn-full" data-go-tab="reserve">Book a Reservation</button>
+            </div>
+          </article>
+          <article class="pkg-card">
+            <img src="https://vbarbershop.com/cdn/shop/files/VsBarberShop-Services-BigDay.png?v=1706575665&width=1000" alt="The Big Day groomsmen package" loading="lazy">
+            <div class="pkg-body">
+              <h3 class="type-robusto">the big day</h3>
+              <p class="type-body">Getting married? Have <span class="vs">V’s</span> give you and your groomsmen a haircut and shave. The cigars are on us!</p>
+              <button type="button" class="vs-btn vs-btn-primary vs-btn-full" data-go-tab="reserve">Book a Reservation</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Military & First Responders -->
+      <div class="military-banner">
+        <p class="type-eyebrow" style="color:var(--vs-light-tan);">Honoring Those Who Serve</p>
+        <h2 class="type-h2">Military &amp; First Responders</h2>
+        <p class="type-body"><span class="vs">V’s</span> Barbershop honors military personnel and first responders every day with a 20% discount on haircuts.</p>
+      </div>
+
+      <!-- Real Service FAQs -->
+      <div class="vs-section">
+        <p class="type-eyebrow">Dude Diligence™</p>
+        <h2 class="type-h2" style="margin-top:6px;">Service FAQs</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What should I expect during my barbershop visit?</summary>
+            <p class="faq-answer">During your visit, you can expect a warm welcome, a comfortable seat, and a consultation with your barber to discuss your desired style.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I describe the haircut style I want?</summary>
+            <p class="faq-answer">Feel free to bring reference images or describe your desired haircut in detail.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the benefit of including a shave?</summary>
+            <p class="faq-answer">A haircut involves trimming and styling the hair on your head, while a shave focuses on facial hair removal, using a straight razor.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is a straight-razor shave better than a safety-razor shave?</summary>
+            <p class="faq-answer">A straight-razor shave provides a close, smooth shave and a sense of luxury and relaxation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How should I prepare for my shave?</summary>
+            <p class="faq-answer">To prepare for a shave, arrive with clean skin.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if I’m not sure about my beard style?</summary>
+            <p class="faq-answer">Your barber can offer recommendations based on your facial structure and preferences.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I style my hair between visits?</summary>
+            <p class="faq-answer">Your barber can recommend grooming products and techniques to maintain your style at home.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need a reservation or can I walk in?</summary>
+            <p class="faq-answer">While walk-ins are welcome, making a reservation ensures you receive timely service and reduces wait times, especially during peak hours. We’ll hold your reservation for seven minutes, after which you’ll simply be added to our walk-in queue as a courtesy to our barbers and patrons.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What payment methods are accepted?</summary>
+            <p class="faq-answer"><span class="vs">V’s</span> Barbershop accepts cash and major credit/debit cards. Check with your specific barbershop for their preferred payment methods.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: REWARDS (Fictitious Starbucks/Sephora/Ulta-style loyalty program in V's Brand System) ==================== -->
+  <section class="app-view" id="view-rewards" data-view="rewards" aria-label="Rewards">
+    <div class="view-inner">
+      <div class="rewards-hero">
+        <div class="rewards-top-row">
+          <span class="rewards-badge-pill"><span class="rewards-red-dot" aria-hidden="true"></span> Gentleman Tier · 1.25×</span>
+          <img
+            class="rewards-monogram"
+            src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/vs-main-round-white.png?v=1780604456"
+            alt="V’s Barbershop"
+          >
+        </div>
+        <p class="type-elixir"><span class="vs">V’s</span> handsome rewards</p>
+        <div class="rewards-balance-row">
+          <span class="rewards-pts-num" id="rewardsPts">640</span>
+          <span class="rewards-pts-label">Points</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Gentleman Status</span>
+            <span id="rewardsToNext">360 pts to Mr. <span class="vs">V’s</span> Reserve</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="rewardsProgressFill" style="width: 64%;"></div>
+          </div>
+          <div class="progress-ticks">
+            <span>0</span>
+            <span>150</span>
+            <span>300</span>
+            <span>500</span>
+            <span>750</span>
+            <span>1,000</span>
+          </div>
+        </div>
+
+        <div class="vs-btn-stack">
+          <button type="button" class="vs-btn vs-btn-tan vs-btn-full" id="openPatronCard">Show Patron Card</button>
+          <button type="button" class="vs-btn vs-btn-outline-white vs-btn-full" data-go-tab="reserve">Book &amp; Earn Points</button>
+        </div>
+      </div>
+
+      <div class="vs-promise-strip">Earn on every chair visit &amp; bottle · Neck shaves always free</div>
+
+      <!-- Starbucks-style Point Tier Redemption -->
+      <div class="vs-section vs-section-flush">
+        <p class="type-eyebrow">Redeem Your Points</p>
+        <h2 class="type-h2" style="margin-top:6px;">Rewards Menu</h2>
+        <div class="pts-tier-tabs" role="tablist" aria-label="Reward point tiers">
+          <button type="button" class="pts-tier-tab" data-pts-tier="150">150</button>
+          <button type="button" class="pts-tier-tab" data-pts-tier="300">300</button>
+          <button type="button" class="pts-tier-tab active" data-pts-tier="500">500</button>
+          <button type="button" class="pts-tier-tab" data-pts-tier="750">750</button>
+          <button type="button" class="pts-tier-tab" data-pts-tier="1000">1000</button>
+        </div>
+        <div class="reward-showcase" id="rewardShowcase">
+          <div class="reward-showcase-head">
+            <span class="type-eyebrow" id="rewardTierPts">500 Points</span>
+            <span class="reward-status-pill" id="rewardTierStatus">Unlocked</span>
+          </div>
+          <h3 class="type-robusto" id="rewardTierTitle" style="font-size:26px;color:var(--vs-black);">free haircut or straight razor shave</h3>
+          <p class="type-body" id="rewardTierDesc">Redeem for a complimentary Men’s Haircut or an old-fashioned hot-lather Straight Razor Shave at any participating <span class="vs">V’s</span> shop.</p>
+          <button type="button" class="vs-btn vs-btn-primary vs-btn-full" id="redeemRewardBtn">Redeem 500 Points</button>
+        </div>
+      </div>
+
+      <!-- Sephora / Ulta-style 3-Tier Status Comparison -->
+      <div class="vs-section vs-section-off">
+        <img class="vs-flourish" src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/diamond-flourish.png?v=1780604445" alt="" aria-hidden="true">
+        <p class="type-eyebrow" style="text-align:center;">Annual Membership Tiers</p>
+        <h2 class="type-h2" style="text-align:center;margin-top:6px;">Patron Status Perks</h2>
+        <div class="status-tabs" role="tablist" aria-label="Membership tiers">
+          <button type="button" class="status-tab" data-status-tier="patron">Patron</button>
+          <button type="button" class="status-tab active" data-status-tier="gentleman">Gentleman</button>
+          <button type="button" class="status-tab" data-status-tier="reserve">Reserve</button>
+        </div>
+        <div class="status-card" id="statusCard">
+          <p class="status-rate" id="statusRate">1.25 Points Per $1 · $300 Annual Spend · Current Tier</p>
+          <ul class="vs-rule-list" id="statusPerks">
+            <li>1.25× points on every haircut, shave, package, and grooming product</li>
+            <li>Complimentary birthday Straight Razor Shave or $20 grooming credit</li>
+            <li>Priority weekend reservation window 14 days ahead</li>
+            <li>Member-exclusive Double Points Days every month</li>
+            <li>Walk-ins always welcome and neck shaves always free</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bonus Point Challenges & Offers (Starbucks Bonus Stars / Ulta Offers) -->
+      <div class="vs-section">
+        <p class="type-eyebrow">Earn Faster</p>
+        <h2 class="type-h2" style="margin-top:6px;">Bonus Point Offers</h2>
+        <div class="offer-list">
+          <article class="offer-card">
+            <div class="offer-card-top">
+              <span class="offer-bonus">2× Points Weekend</span>
+              <span class="type-eyebrow">Ends Sunday</span>
+            </div>
+            <p class="type-body">Earn double points on any Haircut &amp; Shave or Haircut &amp; Deluxe Beard Trim reservation booked Friday through Sunday.</p>
+            <button type="button" class="vs-btn vs-btn-outline-green vs-btn-full" data-offer-btn>Activate Offer</button>
+          </article>
+          <article class="offer-card">
+            <div class="offer-card-top">
+              <span class="offer-bonus">+100 Bonus Points</span>
+              <span class="type-eyebrow">In-Shop &amp; Online</span>
+            </div>
+            <p class="type-body">Pick up any full-size bottle from the Perfect Shave Routine at your next shop visit or on vbarbershop.com.</p>
+            <button type="button" class="vs-btn vs-btn-outline-tan vs-btn-full" data-offer-btn>Activate Offer</button>
+          </article>
+          <article class="offer-card">
+            <div class="offer-card-top">
+              <span class="offer-bonus">+250 Streak Bonus</span>
+              <span class="type-eyebrow">2 of 3 Visits</span>
+            </div>
+            <p class="type-body">Complete 3 shop reservations within 90 days to unlock 250 bonus points toward your next service.</p>
+            <div class="streak-dots" aria-label="2 of 3 reservations completed">
+              <span class="streak-dot done">✓</span>
+              <span class="streak-dot done">✓</span>
+              <span class="streak-dot">3</span>
+            </div>
+            <button type="button" class="vs-btn vs-btn-primary vs-btn-full" data-go-tab="reserve">Book Visit 3</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Recent Points Ledger -->
+      <div class="vs-section vs-section-off">
+        <p class="type-eyebrow">Patron History</p>
+        <h2 class="type-h2" style="margin-top:6px;">Recent Activity</h2>
+        <div class="ledger-list" id="rewardsLedger">
+          <div class="ledger-row">
+            <div>
+              <div class="ledger-title">Haircut &amp; Deluxe Beard Trim</div>
+              <div class="ledger-sub">Cadence Eastmark · 1.25× Gentleman</div>
+            </div>
+            <span class="ledger-pts">+85 pts</span>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <div class="ledger-title"><span class="vs">V’s</span> Authentic Barbershop Tonic</div>
+              <div class="ledger-sub">12oz Bottle · In-Shop Purchase</div>
+            </div>
+            <span class="ledger-pts">+23 pts</span>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <div class="ledger-title">Men’s Haircut</div>
+              <div class="ledger-sub">Medina Station · 1.25× Gentleman</div>
+            </div>
+            <span class="ledger-pts">+56 pts</span>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <div class="ledger-title">Streak Check-In Bonus</div>
+              <div class="ledger-sub">2-Visit Milestone Unlocked</div>
+            </div>
+            <span class="ledger-pts">+100 pts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single Mascot Card: Vic Open Hand on Light Tan (#EDE8DC) alongside V's badge -->
+      <div class="vs-section">
+        <div class="mascot-card">
+          <img
+            class="mascot-img"
+            src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/vic-open-hand.png?v=1780604463"
+            alt="Vic, V’s Barbershop mascot"
+            loading="lazy"
+          >
+          <div>
+            <p class="type-eyebrow" style="margin-bottom:4px;">Welcome to the Chair</p>
+            <p class="type-body">Show your Patron Card at any <span class="vs">V’s</span> location or book through Reserve to earn points automatically on every cut, shave, and bottle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PATRON CARD MODAL ==================== -->
+  <div class="patron-modal-backdrop" id="patronModal" aria-hidden="true">
+    <div class="patron-modal" role="dialog" aria-modal="true" aria-labelledby="patronModalTitle">
+      <img
+        src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/vs-horizontal.png?v=1780604456"
+        alt="V’s Barbershop"
+        style="height:32px;width:auto;margin:0 auto 14px;"
+      >
+      <p class="type-eyebrow" id="patronModalTitle">Gentleman Patron Card</p>
+      <div class="barcode-bars" aria-hidden="true"></div>
+      <p class="type-body" style="font-weight:700;letter-spacing:2px;margin-bottom:6px;">V-1999-0482-7104</p>
+      <p class="type-body" style="color:var(--vs-tan-hover);margin-bottom:20px;">Scan at any <span class="vs">V’s</span> shop to earn or redeem points.</p>
+      <button type="button" class="vs-btn vs-btn-primary vs-btn-full" id="closePatronCard">Done</button>
+    </div>
   </div>
 
-  <nav class="m-tabbar glass-surface" id="mTabbar" aria-label="Primary" style="--tab-i: 1">
+  <div class="vs-toast" id="vsToast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== MORE POPUP MENU (100% real vbarbershop.com links) ==================== -->
+  <div class="site-mobile-menu" id="blvdMenu" aria-hidden="true" inert>
+    <div class="site-mobile-menu-head">
+      <img src="https://cdn.shopify.com/s/files/1/0554/7579/8113/files/vs-horizontal.png?v=1780604456" alt="V’s Barbershop">
+      <span class="site-mobile-menu-est">Est. 1999</span>
+    </div>
+
+    <div class="site-mobile-menu-label">In the Shop</div>
+    <button type="button" class="site-mobile-link" data-go-tab="reserve">Book a Reservation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button type="button" class="site-mobile-link" data-go-tab="services">Menu of Services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button type="button" class="site-mobile-link" data-go-tab="rewards">Handsome Rewards <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/store-locator" target="_blank" rel="noopener">Find a Location <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+
+    <div class="menu-sep"></div>
+    <div class="site-mobile-menu-label">Shop Grooming</div>
+    <a class="site-mobile-link" href="https://vbarbershop.com/collections/hair" target="_blank" rel="noopener">Hair <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/collections/face" target="_blank" rel="noopener">Face &amp; Shaving <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/collections/beard" target="_blank" rel="noopener">Beard <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/collections/bundles" target="_blank" rel="noopener">Bundles &amp; Sets <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/collections/apparel" target="_blank" rel="noopener">Apparel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/holiday-gift-guide-for-men-v-s-barbershop" target="_blank" rel="noopener">Holiday Gift Guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+
+    <div class="menu-sep"></div>
+    <div class="site-mobile-menu-label">Our Company</div>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/about" target="_blank" rel="noopener"><span>About <span class="vs">V’s</span></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/coming-soon" target="_blank" rel="noopener">Coming Soon Locations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/employment" target="_blank" rel="noopener">Employment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/franchise-home" target="_blank" rel="noopener">Franchise <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://account.vbarbershop.com/" target="_blank" rel="noopener">Wholesale <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+
+    <div class="menu-sep"></div>
+    <div class="site-mobile-menu-label">Need Help?</div>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/faqs" target="_blank" rel="noopener">FAQs <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/contact" target="_blank" rel="noopener">Contact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/shipping-policy" target="_blank" rel="noopener">Shipping <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/return-policy" target="_blank" rel="noopener">Returns &amp; Exchanges <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    <a class="site-mobile-link" href="https://vbarbershop.com/pages/brand" target="_blank" rel="noopener">Brand Guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+  </div>
+
+  <!-- ==================== LIQUID GLASS BOTTOM NAVIGATION ==================== -->
+  <nav class="m-tabbar glass-surface" id="mTabbar" aria-label="Primary" style="--tab-i: 0">
     <span class="m-tab-indicator" aria-hidden="true"></span>
-    <a class="m-tab" href="#" data-m-tab="home">
+    <a class="m-tab" href="#" data-m-tab="home" aria-current="page">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3.5 10.5 12 3.5l8.5 7"/>
         <path d="M5.5 9v10.5a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V9"/>
       </svg>
       <span>Home</span>
     </a>
-    <a class="m-tab" href="#" data-m-tab="reserve" aria-current="page">
+    <a class="m-tab" href="#" data-m-tab="reserve">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
         <path d="M3.5 10h17"/>
@@ -343,9 +2098,25 @@
 
 <script>
 (function () {
+  var bar = document.getElementById('mTabbar');
   var menu = document.getElementById('blvdMenu');
   var more = document.getElementById('mTabMore');
-  var tabs = document.querySelectorAll('.m-tab');
+  var tabs = Array.prototype.slice.call(bar.querySelectorAll('.m-tab'));
+  var views = Array.prototype.slice.call(document.querySelectorAll('.app-view'));
+  var toast = document.getElementById('vsToast');
+  var toastTimer = null;
+  var currentTab = 'home';
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+  }
+
+  function setCompact(on) {
+    document.documentElement.classList.toggle('m-nav-compact', !!on);
+  }
 
   function setMenu(open) {
     menu.classList.toggle('open', open);
@@ -353,32 +2124,270 @@
     menu.inert = !open;
     more.setAttribute('aria-expanded', String(open));
     more.setAttribute('aria-label', open ? 'Close menu' : 'More');
+    if (open) setCompact(false);
   }
 
+  function setActiveTab(key) {
+    var idx = tabs.findIndex(function (t) { return t.dataset.mTab === key; });
+    if (idx < 0) idx = 0;
+    currentTab = tabs[idx].dataset.mTab;
+    tabs.forEach(function (t, i) {
+      if (i === idx) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+    bar.style.setProperty('--tab-i', String(idx));
+    views.forEach(function (v) {
+      v.classList.toggle('active', v.dataset.view === currentTab);
+    });
+    document.documentElement.classList.toggle('is-reserve', currentTab === 'reserve');
+    setMenu(false);
+    setCompact(false);
+    if (currentTab !== 'reserve') window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* Bottom tab navigation */
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      setActiveTab(t.dataset.mTab);
+    });
+  });
+
+  /* In-page CTA tab jumps (Book a Reservation, View Services, etc.) */
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-go-tab]');
+    if (!trigger) return;
+    e.preventDefault();
+    setActiveTab(trigger.dataset.goTab);
+  });
+
+  /* Hamburger toggle & close */
   more.addEventListener('click', function (e) {
     e.preventDefault();
     e.stopPropagation();
     setMenu(!menu.classList.contains('open'));
   });
-
   menu.addEventListener('click', function (e) {
-    if (e.target.closest('.site-mobile-link')) setMenu(false);
+    if (e.target.closest('a.site-mobile-link')) setMenu(false);
   });
-
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function (e) {
-      e.preventDefault();
-      setMenu(false);
-    });
-  });
-
   document.addEventListener('click', function (e) {
     if (!menu.contains(e.target) && !more.contains(e.target)) setMenu(false);
   });
-
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
+    if (e.key === 'Escape') {
+      setMenu(false);
+      closeModal();
+    }
   });
+
+  /* Scroll-direction condense / expand on scrollable views (matching vpvg.com) */
+  var lastY = 0, accum = 0;
+  window.addEventListener('scroll', function () {
+    if (currentTab === 'reserve' || menu.classList.contains('open')) { setCompact(false); return; }
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var rawY = window.scrollY;
+    if (rawY > maxY) { lastY = maxY; accum = 0; return; }
+    var y = Math.max(0, rawY);
+    if (y <= 32) { setCompact(false); lastY = y; accum = 0; return; }
+    var dy = y - lastY;
+    lastY = y;
+    if (!dy) return;
+    if ((dy > 0 && accum < 0) || (dy < 0 && accum > 0)) accum = 0;
+    accum += dy;
+    if (accum >= 18 && y > 48) { setCompact(true); accum = 0; }
+    else if (accum <= -12) { setCompact(false); accum = 0; }
+  }, { passive: true });
+
+  /* Home: 4-step Perfect Shave Routine switcher (real verbatim copy) */
+  var shaveSteps = [
+    {
+      title: '<span class="vs">V’s</span> Shave Prep',
+      desc: 'Prepares the face and lifts the whiskers. Simply wet your face with warm water either in the shower or at your sink. Then squeeze a dollop of V’s Shave Prep onto your hands and apply it to your face.'
+    },
+    {
+      title: '<span class="vs">V’s</span> Shave Cream',
+      desc: 'Allows the blade to glide smoothly over your face. Just squeeze a dollop onto your hands and apply it to your face — every spot you’d like to shave. Then shave with a sharp razor and reapply as needed. Wipe away any excess product and pat dry.'
+    },
+    {
+      title: '<span class="vs">V’s</span> Clay Mask',
+      desc: 'Unclogs pores while cleansing and moisturizing your skin. Start by applying a thin layer to your face and let it harden for 5 to 10 minutes. Then, splash your face with warm water to loosen the mask before using a clean towel to remove any excess product.'
+    },
+    {
+      title: '<span class="vs">V’s</span> Authentic Barbershop Tonic',
+      desc: 'Our signature tonic, known for its refreshing fragrance, helps close pores after shaving. Pour into your hands and gently pat it over your face and neck. It also doubles as cologne, leaving you feeling fresh and confident.'
+    }
+  ];
+  var stepBtns = document.querySelectorAll('[data-shave-step]');
+  stepBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var idx = Number(btn.dataset.shaveStep);
+      stepBtns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      document.getElementById('shaveStepTitle').innerHTML = shaveSteps[idx].title;
+      document.getElementById('shaveStepDesc').textContent = shaveSteps[idx].desc;
+    });
+  });
+
+  /* Services: Category filter chips */
+  var filterChips = document.querySelectorAll('[data-svc-filter]');
+  var svcRows = document.querySelectorAll('#serviceList .service-row');
+  filterChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var cat = chip.dataset.svcFilter;
+      filterChips.forEach(function (c) { c.classList.toggle('active', c === chip); });
+      svcRows.forEach(function (row) {
+        row.hidden = cat !== 'all' && row.dataset.svcCat !== cat;
+      });
+    });
+  });
+
+  /* Rewards: Interactive Points, Redemption Tiers, Status Perks, Offers & Patron Card */
+  var points = 640;
+  var selectedPtsTier = 500;
+  var rewardCatalog = {
+    150: {
+      title: 'travel-size tonic or beard upgrade',
+      desc: 'Redeem for a 3oz Travel-Size V’s Authentic Barbershop Tonic or a complimentary Standard Beard Trim with your haircut.'
+    },
+    300: {
+      title: 'facial & massage or styling favorite',
+      desc: 'Redeem for a hot-towel Facial & Massage with V’s Clay Mask or any Suavecito or Layrite grooming staple.'
+    },
+    500: {
+      title: 'free haircut or straight razor shave',
+      desc: 'Redeem for a complimentary Men’s Haircut or an old-fashioned hot-lather Straight Razor Shave at any participating V’s shop.'
+    },
+    750: {
+      title: 'haircut & deluxe beard trim',
+      desc: 'Shampoo, haircut, and a straight-razor Deluxe Beard Trim with loads of hot lather and hot towels — on the house.'
+    },
+    1000: {
+      title: 'the whole package + full-size tonic',
+      desc: 'Redeem for our Haircut, Shave & Facial package plus a full-size 12oz bottle of V’s Authentic Barbershop Tonic.'
+    }
+  };
+
+  function renderRewards() {
+    document.getElementById('rewardsPts').textContent = String(points);
+    var pct = Math.min(100, Math.round((points / 1000) * 100));
+    document.getElementById('rewardsProgressFill').style.width = pct + '%';
+    var rem = Math.max(0, 1000 - points);
+    document.getElementById('rewardsToNext').innerHTML = rem > 0
+      ? rem + ' pts to Mr. <span class="vs">V’s</span> Reserve'
+      : 'Mr. <span class="vs">V’s</span> Reserve Unlocked';
+
+    var item = rewardCatalog[selectedPtsTier];
+    var unlocked = points >= selectedPtsTier;
+    document.getElementById('rewardTierPts').textContent = selectedPtsTier + ' Points';
+    document.getElementById('rewardTierTitle').textContent = item.title;
+    document.getElementById('rewardTierDesc').textContent = item.desc;
+
+    var statusEl = document.getElementById('rewardTierStatus');
+    statusEl.textContent = unlocked ? 'Unlocked' : ('Need ' + (selectedPtsTier - points) + ' More');
+    statusEl.classList.toggle('locked', !unlocked);
+
+    var redeemBtn = document.getElementById('redeemRewardBtn');
+    redeemBtn.textContent = unlocked ? ('Redeem ' + selectedPtsTier + ' Points') : ('Earn ' + (selectedPtsTier - points) + ' More Points');
+    redeemBtn.disabled = !unlocked;
+    redeemBtn.style.opacity = unlocked ? '1' : '0.55';
+  }
+
+  var ptsTabs = document.querySelectorAll('[data-pts-tier]');
+  ptsTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectedPtsTier = Number(btn.dataset.ptsTier);
+      ptsTabs.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      renderRewards();
+    });
+  });
+
+  document.getElementById('redeemRewardBtn').addEventListener('click', function () {
+    if (points < selectedPtsTier) return;
+    var item = rewardCatalog[selectedPtsTier];
+    points -= selectedPtsTier;
+    var ledger = document.getElementById('rewardsLedger');
+    var row = document.createElement('div');
+    row.className = 'ledger-row';
+    row.innerHTML = '<div><div class="ledger-title">Redeemed: ' + item.title + '</div><div class="ledger-sub">Applied to Patron Card · Just now</div></div><span class="ledger-pts debit">-' + selectedPtsTier + ' pts</span>';
+    ledger.insertBefore(row, ledger.firstChild);
+    renderRewards();
+    showToast('Reward voucher added to your Patron Card');
+  });
+
+  /* Status tier comparison tabs */
+  var statusTiers = {
+    patron: {
+      rate: '1 Point Per $1 · Free to Join',
+      perks: [
+        'Earn 1 point per $1 on every shop service and grooming product',
+        'Complimentary birthday Travel-Size Tonic or Beard Trim upgrade',
+        'Unlock rewards starting at just 150 points',
+        'Walk-ins always welcome and neck shaves always free'
+      ]
+    },
+    gentleman: {
+      rate: '1.25 Points Per $1 · $300 Annual Spend · Current Tier',
+      perks: [
+        '1.25× points on every haircut, shave, package, and grooming product',
+        'Complimentary birthday Straight Razor Shave or $20 grooming credit',
+        'Priority weekend reservation window 14 days ahead',
+        'Member-exclusive Double Points Days every month',
+        'Walk-ins always welcome and neck shaves always free'
+      ]
+    },
+    reserve: {
+      rate: '1.5 Points Per $1 · $600 Annual Spend',
+      perks: [
+        '1.5× points multiplier on every reservation and product purchase',
+        'Quarterly complimentary hot-towel Facial & Massage add-on',
+        'Free shipping on all vbarbershop.com orders with no minimum',
+        'Annual complimentary Haircut & Shave voucher on your membership date',
+        'First access to limited-edition apparel and Groom University™ drops'
+      ]
+    }
+  };
+  var statusTabs = document.querySelectorAll('[data-status-tier]');
+  statusTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var data = statusTiers[btn.dataset.statusTier];
+      statusTabs.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      document.getElementById('statusRate').textContent = data.rate;
+      document.getElementById('statusPerks').innerHTML = data.perks.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+    });
+  });
+
+  /* Bonus offer activation buttons */
+  document.querySelectorAll('[data-offer-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var active = btn.dataset.activated === 'true';
+      btn.dataset.activated = String(!active);
+      btn.textContent = active ? 'Activate Offer' : 'Offer Activated ✓';
+      btn.classList.toggle('vs-btn-primary', !active);
+      btn.classList.toggle('vs-btn-outline-green', active);
+      btn.classList.toggle('vs-btn-outline-tan', false);
+      showToast(active ? 'Offer removed' : 'Bonus offer activated on your Patron Card');
+    });
+  });
+
+  /* Patron barcode modal */
+  var patronModal = document.getElementById('patronModal');
+  function closeModal() {
+    patronModal.classList.remove('open');
+    patronModal.setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('openPatronCard').addEventListener('click', function () {
+    patronModal.classList.add('open');
+    patronModal.setAttribute('aria-hidden', 'false');
+  });
+  document.getElementById('closePatronCard').addEventListener('click', closeModal);
+  patronModal.addEventListener('click', function (e) {
+    if (e.target === patronModal) closeModal();
+  });
+
+  renderRewards();
 })();
 </script>
 </body>
