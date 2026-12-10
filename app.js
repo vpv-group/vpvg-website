@@ -4339,12 +4339,13 @@ boot();
     const ind = bar.querySelector('.m-tab-indicator');
     const tabs = [...bar.querySelectorAll('.m-tab')];
     const setActive = (key) => {
-      const t = tabs.find(x => x.dataset.mTab === key) || tabs[0];
+      const i = Math.max(0, tabs.findIndex(x => x.dataset.mTab === key));
+      const t = tabs[i];
       tabs.forEach(x => x.toggleAttribute('aria-current', x === t)); t.setAttribute('aria-current', 'page');
-      const br = bar.getBoundingClientRect(), r = t.getBoundingClientRect();
-      if (!br.width) return;
-      ind.style.width = r.width + 'px'; ind.style.transform = `translateX(${r.left - br.left}px)`; ind.style.opacity = '1';
+      bar.style.setProperty('--tab-i', String(i));
+      ind.style.opacity = '1';
     };
+    const setCompact = (on) => document.documentElement.classList.toggle('m-nav-compact', !!on);
     let pinned = null;   // a tab that opened a sheet stays selected until the sheet closes
     const fromScroll = () => {
       if (pinned) return;
@@ -4353,9 +4354,27 @@ boot();
       const inNews = nr && nr.top < innerHeight * 0.6 && nr.bottom > innerHeight * 0.35;
       setActive(inNews ? 'newsletter' : 'home');
     };
+    let lastY = Math.max(0, window.scrollY), accum = 0;
+    const onScrollDir = () => {
+      if (!isPhone() || document.documentElement.classList.contains('sheet-open')) return;
+      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { setCompact(false); return; }
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const rawY = window.scrollY;
+      // Ignore iOS elastic rubber-band overscroll past the bottom edge
+      if (rawY > maxY) { lastY = maxY; accum = 0; return; }
+      const y = Math.max(0, rawY);
+      if (y <= 32) { setCompact(false); lastY = y; accum = 0; return; }
+      const dy = y - lastY;
+      lastY = y;
+      if (!dy) return;
+      if ((dy > 0 && accum < 0) || (dy < 0 && accum > 0)) accum = 0;
+      accum += dy;
+      if (accum >= 18 && y > 48) { setCompact(true); accum = 0; }
+      else if (accum <= -12) { setCompact(false); accum = 0; }
+    };
     tabs.forEach(t => t.addEventListener('click', (e) => {
       const k = t.dataset.mTab;
-      if (k === 'home') { e.preventDefault(); pinned = null; window.scrollTo({ top: 0, behavior: 'smooth' }); setActive('home'); }
+      if (k === 'home') { e.preventDefault(); pinned = null; setCompact(false); window.scrollTo({ top: 0, behavior: 'smooth' }); setActive('home'); }
       else if (k === 'newsletter') { e.preventDefault(); pinned = null; document.getElementById('newsletter').scrollIntoView({ behavior: 'smooth', block: 'start' }); setActive('newsletter'); }
       else { pinned = k; setActive(k); }
     }));
@@ -4363,13 +4382,17 @@ boot();
     new MutationObserver(() => { if (!document.documentElement.classList.contains('sheet-open') && pinned) { pinned = null; fromScroll(); } })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     addEventListener('scroll', fromScroll, { passive: true });
-    addEventListener('resize', fromScroll);
+    addEventListener('scroll', onScrollDir, { passive: true });
+    addEventListener('resize', () => { fromScroll(); if (!isPhone()) setCompact(false); });
     setTimeout(fromScroll, 300);
     // The glass circle opens the existing menu (the header hamburger is hidden on phones)
     if (more && menuBtn) {
       more.addEventListener('click', (e) => { e.stopPropagation(); menuBtn.click(); });
-      new MutationObserver(() => more.setAttribute('aria-expanded', menuBtn.getAttribute('aria-expanded') || 'false'))
-        .observe(menuBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
+      new MutationObserver(() => {
+        const exp = menuBtn.getAttribute('aria-expanded') || 'false';
+        more.setAttribute('aria-expanded', exp);
+        if (exp === 'true') setCompact(false);
+      }).observe(menuBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
     }
   })();
 
